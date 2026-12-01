@@ -86,6 +86,15 @@ local C = {
 local accent = Color3.fromRGB(130,
     100,
     255)
+local themeId = "aura"
+local themes = {
+    aura = {name = "Aura Style", bg = Color3.fromRGB(8, 11, 20), bar = Color3.fromRGB(14, 19, 32), card = Color3.fromRGB(20, 28, 44), card2 = Color3.fromRGB(29, 40, 62), card3 = Color3.fromRGB(24, 34, 54), border = Color3.fromRGB(66, 86, 124), text = Color3.fromRGB(239, 245, 255), sub = Color3.fromRGB(155, 172, 201), off = Color3.fromRGB(43, 56, 80), bad = Color3.fromRGB(255, 103, 124), good = Color3.fromRGB(105, 224, 183), warn = Color3.fromRGB(246, 194, 112), softBlue = Color3.fromRGB(106, 205, 255), accent = Color3.fromRGB(132, 126, 255)},
+    hell = {name = "Hell Style", bg = Color3.fromRGB(9, 4, 8), bar = Color3.fromRGB(20, 7, 12), card = Color3.fromRGB(34, 10, 18), card2 = Color3.fromRGB(51, 14, 23), card3 = Color3.fromRGB(42, 11, 19), border = Color3.fromRGB(117, 36, 45), text = Color3.fromRGB(255, 239, 232), sub = Color3.fromRGB(194, 132, 130), off = Color3.fromRGB(68, 22, 31), bad = Color3.fromRGB(255, 69, 57), good = Color3.fromRGB(255, 183, 103), warn = Color3.fromRGB(255, 111, 57), softBlue = Color3.fromRGB(255, 153, 87), accent = Color3.fromRGB(255, 66, 55)},
+    love = {name = "Love Style", bg = Color3.fromRGB(15, 7, 19), bar = Color3.fromRGB(27, 12, 32), card = Color3.fromRGB(41, 17, 47), card2 = Color3.fromRGB(58, 24, 62), card3 = Color3.fromRGB(49, 20, 55), border = Color3.fromRGB(126, 56, 112), text = Color3.fromRGB(255, 241, 250), sub = Color3.fromRGB(207, 158, 198), off = Color3.fromRGB(75, 33, 72), bad = Color3.fromRGB(255, 104, 145), good = Color3.fromRGB(133, 232, 198), warn = Color3.fromRGB(255, 178, 202), softBlue = Color3.fromRGB(194, 145, 255), accent = Color3.fromRGB(255, 91, 177)},
+    winter = {name = "Winter Style", bg = Color3.fromRGB(4, 13, 24), bar = Color3.fromRGB(9, 23, 38), card = Color3.fromRGB(15, 36, 54), card2 = Color3.fromRGB(23, 51, 72), card3 = Color3.fromRGB(18, 43, 62), border = Color3.fromRGB(63, 124, 154), text = Color3.fromRGB(239, 251, 255), sub = Color3.fromRGB(151, 190, 211), off = Color3.fromRGB(34, 68, 87), bad = Color3.fromRGB(255, 115, 145), good = Color3.fromRGB(118, 240, 226), warn = Color3.fromRGB(255, 218, 161), softBlue = Color3.fromRGB(171, 240, 255), accent = Color3.fromRGB(105, 220, 255)},
+    summer = {name = "Summer Style", bg = Color3.fromRGB(18, 13, 7), bar = Color3.fromRGB(30, 23, 12), card = Color3.fromRGB(43, 33, 17), card2 = Color3.fromRGB(59, 45, 22), card3 = Color3.fromRGB(50, 38, 19), border = Color3.fromRGB(133, 105, 47), text = Color3.fromRGB(255, 249, 230), sub = Color3.fromRGB(211, 189, 132), off = Color3.fromRGB(78, 61, 29), bad = Color3.fromRGB(255, 105, 83), good = Color3.fromRGB(176, 222, 128), warn = Color3.fromRGB(255, 196, 79), softBlue = Color3.fromRGB(106, 218, 202), accent = Color3.fromRGB(255, 190, 67)}
+}
+local accentReg, gradReg = {}, {}
 local reg, conns, trReg, ctl = {}, {}, {}, {}
 local rainbow, hue = false, 0
 local lang = "English"
@@ -837,7 +846,14 @@ do
         ["Ошибка загрузки"] = {"Loading error", "Error de carga"},
         ["Ошибка запуска аудио"] = {"Audio playback error", "Error al iniciar el audio"},
         ["Ошибка локального ресурса"] = {"Local asset error", "Error del recurso local"},
-        ["Папка Delta/workspace · расширения MP3 / OGG / WAV / FLAC; M4A экспериментально"] = {"Delta/workspace folder · MP3 / OGG / WAV / FLAC; M4A experimental", "Carpeta Delta/workspace · MP3 / OGG / WAV / FLAC; M4A experimental"},
+        ["Папка Delta/workspace · поддерживаются MP3 / OGG / WAV / FLAC"] = {"Delta/workspace folder · MP3 / OGG / WAV / FLAC supported", "Carpeta Delta/workspace · compatibles MP3 / OGG / WAV / FLAC"},
+        ["Поиск по локальной библиотеке..."] = {"Search local library...", "Buscar en la biblioteca local..."},
+        ["Укажите папку и нажмите «Сканировать»"] = {"Choose a folder and press Scan", "Elige una carpeta y pulsa Escanear"},
+        ["Путь к папке"] = {"Folder path", "Ruta de la carpeta"},
+        ["Совпадений"] = {"Matches", "Coincidencias"},
+        ["Ничего не найдено"] = {"No matches found", "No se encontraron coincidencias"},
+        ["Файлы не найдены"] = {"No files found", "No se encontraron archivos"},
+        ["Достигнут лимит сканирования"] = {"Scan limit reached", "Se alcanzó el límite de búsqueda"},
         ["Поиск информации о треке..."] = {"Looking up track information...", "Buscando información de la pista..."},
         ["Поиск по меню..."] = {"Search the menu...", "Buscar en el menú..."},
         ["Формат не поддержан или файл недоступен"] = {"Unsupported format or file unavailable", "Formato no compatible o archivo no disponible"},
@@ -871,7 +887,49 @@ local RU = {
     ["Assist"] = "Помощь",
     ["Aura"] = "Аура",
     ["Noclip"] = "Прохождение сквозь стены",
+    ["Поиск по локальной библиотеке..."] = "Поиск по локальной библиотеке...",
+    ["Укажите папку и нажмите «Сканировать»"] = "Укажите папку и нажмите «Сканировать»",
+    ["Путь к папке"] = "Путь к папке",
+    ["Совпадений"] = "Совпадений",
+    ["Ничего не найдено"] = "Ничего не найдено",
+    ["Файлы не найдены"] = "Файлы не найдены",
+    ["Достигнут лимит сканирования"] = "Достигнут лимит сканирования",
 }
+
+
+EN["EMBER / HEAT"] = "EMBER / HEAT"; RU["EMBER / HEAT"] = "ЖАР / УГОЛЬЯ"; ES["EMBER / HEAT"] = "BRASA / CALOR"
+EN["SOFT / BLOOM"] = "SOFT / BLOOM"; RU["SOFT / BLOOM"] = "НЕЖНОСТЬ / ЦВЕТЕНИЕ"; ES["SOFT / BLOOM"] = "SUAVE / FLORACIÓN"
+EN["FROST / AURORA"] = "FROST / AURORA"; RU["FROST / AURORA"] = "ЛЁД / СИЯНИЕ"; ES["FROST / AURORA"] = "HIELO / AURORA"
+EN["SUN / GOLD"] = "SUN / GOLD"; RU["SUN / GOLD"] = "СОЛНЦЕ / ЗОЛОТО"; ES["SUN / GOLD"] = "SOL / DORADO"
+EN["NEON / FLOW"] = "NEON / FLOW"; RU["NEON / FLOW"] = "НЕОН / ПОТОК"; ES["NEON / FLOW"] = "NEÓN / FLUJO"
+EN["THEMES"] = "THEMES"; RU["THEMES"] = "ТЕМЫ"; ES["THEMES"] = "TEMAS"
+EN["Aura Style"] = "Aura Style"; RU["Aura Style"] = "Стиль Aura"; ES["Aura Style"] = "Estilo Aura"
+EN["Hell Style"] = "Hell Style"; RU["Hell Style"] = "Адский стиль"; ES["Hell Style"] = "Estilo infernal"
+EN["Love Style"] = "Love Style"; RU["Love Style"] = "Романтический стиль"; ES["Love Style"] = "Estilo romántico"
+EN["Winter Style"] = "Winter Style"; RU["Winter Style"] = "Зимний стиль"; ES["Winter Style"] = "Estilo invernal"
+EN["Summer Style"] = "Summer Style"; RU["Summer Style"] = "Летний стиль"; ES["Summer Style"] = "Estilo de verano"
+EN["RELEASE NOTES"] = "RELEASE NOTES"; RU["RELEASE NOTES"] = "ОБНОВЛЕНИЯ"; ES["RELEASE NOTES"] = "NOVEDADES"
+EN["There will be something here in the future"] = "There will be something here in the future"; RU["There will be something here in the future"] = "Здесь в будущем появится информация."; ES["There will be something here in the future"] = "Aquí aparecerá información en el futuro."
+EN["VERSION"] = "VERSION"; RU["VERSION"] = "ВЕРСИЯ"; ES["VERSION"] = "VERSIÓN"
+EN["RELEASED"] = "RELEASED"; RU["RELEASED"] = "ВЫПУЩЕНО"; ES["RELEASED"] = "PUBLICADO"
+EN["NEW"] = "NEW"; RU["NEW"] = "НОВОЕ"; ES["NEW"] = "NUEVO"
+EN["01  /  RELEASE"] = "01  /  RELEASE"; RU["01  /  RELEASE"] = "01  /  ВЫПУСК"; ES["01  /  RELEASE"] = "01  /  LANZAMIENTO"
+EN["TRACK ANALYSIS"] = "TRACK ANALYSIS"; RU["TRACK ANALYSIS"] = "АНАЛИЗ ТРЕКА"; ES["TRACK ANALYSIS"] = "ANÁLISIS DE PISTA"
+EN["Waiting for a track"] = "Waiting for a track"; RU["Waiting for a track"] = "Ожидание трека"; ES["Waiting for a track"] = "Esperando una pista"
+EN["Analyzing full track"] = "Analyzing full track"; RU["Analyzing full track"] = "Полный анализ трека"; ES["Analyzing full track"] = "Analizando la pista completa"
+EN["Full track analyzed"] = "Full track analyzed"; RU["Full track analyzed"] = "Трек полностью проанализирован"; ES["Full track analyzed"] = "Análisis completo"
+EN["Live signal only"] = "Live signal only"; RU["Live signal only"] = "Только анализ сигнала"; ES["Live signal only"] = "Solo análisis de señal"
+EN["Live spectrum only"] = "Live spectrum only"; RU["Live spectrum only"] = "Только живой спектр"; ES["Live spectrum only"] = "Solo espectro en vivo"
+EN["Calm"] = "Calm"; RU["Calm"] = "Спокойный"; ES["Calm"] = "Tranquilo"
+EN["Balanced"] = "Balanced"; RU["Balanced"] = "Сбалансированный"; ES["Balanced"] = "Equilibrado"
+EN["Intense"] = "Intense"; RU["Intense"] = "Энергичный"; ES["Intense"] = "Intenso"
+EN["Energy"] = "Energy"; RU["Energy"] = "Энергия"; ES["Energy"] = "Energía"
+EN["LOW"] = "LOW"; RU["LOW"] = "НИЗ"; ES["LOW"] = "GRAVE"
+EN["MID"] = "MID"; RU["MID"] = "СРЕД"; ES["MID"] = "MEDIO"
+EN["HIGH"] = "HIGH"; RU["HIGH"] = "ВЕРХ"; ES["HIGH"] = "AGUDO"
+EN["BPM"] = "BPM"; RU["BPM"] = "BPM"; ES["BPM"] = "BPM"
+EN["LIVE SPECTRUM"] = "LIVE SPECTRUM"; RU["LIVE SPECTRUM"] = "СПЕКТР В РЕАЛЬНОМ ВРЕМЕНИ"; ES["LIVE SPECTRUM"] = "ESPECTRO EN VIVO"
+EN["LEVEL RESPONSE"] = "LEVEL RESPONSE"; RU["LEVEL RESPONSE"] = "РЕАКЦИЯ НА ГРОМКОСТЬ"; ES["LEVEL RESPONSE"] = "RESPUESTA DE NIVEL"
 
 local function T(s)
     if lang == "English" then return EN[s] or s end
@@ -980,11 +1038,12 @@ function __AuraFixUtil.acc(o,
     get)
 	get = get or function() return accent end
 	o[prop] = get()
-	reg[#reg + 1] = function(instant)
-		if instant then o[prop] = get() else tw(o,
-		    {[prop] = get()},
-		    .35) end
-	end
+    local function update(instant)
+        if not o.Parent then return end
+        if instant then o[prop] = get() else tw(o, {[prop] = get()}, .68, EASE.Quint, DIR.Out) end
+    end
+	reg[#reg + 1] = update
+    accentReg[#accentReg + 1] = update
 end
 
 function __AuraFixUtil.light(c) return c:Lerp(WHITE,
@@ -1017,7 +1076,18 @@ function __AuraFixUtil.grad(parent,
 	    props or {},
 	    parent)
 	g.Color = mk()
-	reg[#reg + 1] = function() g.Color = mk() end
+    local function update(smooth)
+        if not g.Parent then return end
+        local target = mk()
+        if smooth then
+            local ok = pcall(function() tw(g, {Color = target}, .78, EASE.Quint, DIR.Out) end)
+            if not ok then g.Color = target end
+        else
+            g.Color = target
+        end
+    end
+	reg[#reg + 1] = function() update(false) end
+    gradReg[#gradReg + 1] = update
 	return g
 end
 
@@ -1132,9 +1202,12 @@ function __AuraFixUtil.saveCfg()
 	    HttpService:JSONEncode(cfg)) end)
 end
 __AuraFixUtil.loadCfg()
-if type(cfg.accent) == "table" and cfg.accent[3] then accent = Color3.new(cfg.accent[1],
-    cfg.accent[2],
-    cfg.accent[3]) end
+themeId = themes[cfg.theme] and cfg.theme or "aura"
+for key, value in pairs(themes[themeId]) do
+    if key ~= "name" and key ~= "accent" and C[key] ~= nil then C[key] = value end
+end
+accent = themes[themeId].accent
+if cfg.customAccent == true and type(cfg.accent) == "table" and cfg.accent[3] then accent = Color3.new(cfg.accent[1], cfg.accent[2], cfg.accent[3]) end
 rainbow = cfg.rainbow == true
 lang = cfg.lang == 1 and "Русский" or (cfg.lang == 3 and "Español" or "English")
 
@@ -1388,6 +1461,154 @@ local main = __AuraFixUtil.new("CanvasGroup",
     Visible = false,
     ClipsDescendants = true},
     holder)
+local themeFxRoot = __AuraFixUtil.new("Frame", {Name = "ThemeAtmosphere", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ClipsDescendants = true}, main)
+local themeFxLayers = {}
+local function buildThemeFx(id)
+    local palette = themes[id]
+    local layer = __AuraFixUtil.new("CanvasGroup", {Name = "Theme_" .. id, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = id == themeId and 0 or 1, Visible = id == themeId, ClipsDescendants = true}, themeFxRoot)
+    themeFxLayers[id] = layer
+    local function glow(x, y, w, h, color, transparency, rotation)
+        local f = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, h), Rotation = rotation or 0, BackgroundColor3 = color, BackgroundTransparency = transparency, BorderSizePixel = 0}, layer)
+        __AuraFixUtil.round(f, 100)
+        __AuraFixUtil.new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, .18), NumberSequenceKeypoint.new(1, 1)})}, f)
+        return f
+    end
+    local function dot(x, y, size, color, alpha)
+        local f = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(x, y), Size = UDim2.fromOffset(size, size), BackgroundColor3 = color, BackgroundTransparency = alpha or .3}, layer)
+        __AuraFixUtil.round(f, size)
+        return f
+    end
+    if id == "aura" then
+        local a = glow(.28, .28, 1.1, .22, palette.accent, .93, -18)
+        local b = glow(.77, .72, 1.0, .19, palette.softBlue, .95, 16)
+        TS:Create(a, TweenInfo.new(11, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.62, .42), Rotation = -8}):Play()
+        TS:Create(b, TweenInfo.new(14, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.38, .58), Rotation = 24}):Play()
+        for i = 1, 12 do
+            local f = dot((i * .173) % .96 + .02, (i * .317) % .9 + .05, i % 3 + 1, i % 2 == 0 and palette.softBlue or palette.accent, .72)
+            TS:Create(f, TweenInfo.new(4 + i % 4, EASE.Sine, DIR.InOut, -1, true), {Position = f.Position + UDim2.fromScale((i % 2 == 0 and .035 or -.035), -.045), BackgroundTransparency = .92}):Play()
+        end
+    elseif id == "hell" then
+        local lava = glow(.5, .99, 1.45, .25, palette.accent, .9, 0)
+        local emberGlow = glow(.18, .76, .62, .12, palette.warn, .92, -8)
+        TS:Create(lava, TweenInfo.new(3.8, EASE.Sine, DIR.InOut, -1, true), {BackgroundTransparency = .96, Size = UDim2.fromScale(1.55, .3)}):Play()
+        TS:Create(emberGlow, TweenInfo.new(5.2, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.72, .84), BackgroundTransparency = .97}):Play()
+        local heatLine = glow(.5, .62, 1.55, .055, palette.warn, .965, -2)
+        local heatLine2 = glow(.5, .74, 1.45, .04, palette.accent, .972, 2)
+        TS:Create(heatLine, TweenInfo.new(5.2, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.5, .55), Rotation = 3, BackgroundTransparency = .985}):Play()
+        TS:Create(heatLine2, TweenInfo.new(6.4, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.5, .8), Rotation = -3, BackgroundTransparency = .985}):Play()
+        local seal = new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.88, .18), Size = UDim2.fromOffset(76, 76), BackgroundTransparency = 1, Rotation = 18}, layer)
+        __AuraFixUtil.round(seal, 40)
+        local sealStroke = __AuraFixUtil.stroke(seal, 1.2, palette.warn, .72)
+        local sealInner = new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(48, 48), BackgroundTransparency = 1}, seal)
+        __AuraFixUtil.round(sealInner, 30)
+        __AuraFixUtil.stroke(sealInner, 1, palette.accent, .78)
+        TS:Create(seal, TweenInfo.new(18, EASE.Linear, DIR.InOut, -1), {Rotation = 378}):Play()
+        TS:Create(sealStroke, TweenInfo.new(2.6, EASE.Sine, DIR.InOut, -1, true), {Transparency = .42}):Play()
+        for i = 1, 14 do
+            local f = dot((i * .137) % .94 + .03, .86 + (i % 4) * .035, i % 3 + 1, i % 3 == 0 and palette.warn or palette.accent, .38)
+            task.spawn(function()
+                while f.Parent do
+                    if layer.Visible then
+                        f.Position = UDim2.fromScale(.04 + ((i * .113 + math.random() * .7) % .92), .96)
+                        f.BackgroundTransparency = .24
+                        local t = TS:Create(f, TweenInfo.new(3.1 + (i % 5) * .55, EASE.Quad, DIR.Out), {Position = f.Position - UDim2.fromScale(.018, .78), BackgroundTransparency = 1, Size = UDim2.fromOffset(1, 1)})
+                        t:Play(); t.Completed:Wait()
+                    else task.wait(.55) end
+                end
+            end)
+        end
+    elseif id == "love" then
+        glow(.5, .88, 1.4, .2, palette.accent, .94, 0)
+        local halo = glow(.76, .2, .7, .35, palette.softBlue, .95, 24)
+        TS:Create(halo, TweenInfo.new(8, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.22, .28), Rotation = -18}):Play()
+        local blush = glow(.18, .35, .72, .42, palette.accent, .965, -24)
+        local pearl = glow(.83, .76, .68, .34, palette.softBlue, .97, 18)
+        TS:Create(blush, TweenInfo.new(10, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.32, .45), Rotation = -12, BackgroundTransparency = .985}):Play()
+        TS:Create(pearl, TweenInfo.new(12, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.67, .64), Rotation = 26, BackgroundTransparency = .985}):Play()
+        for i = 1, 7 do
+            local bokeh = dot((i * .193) % .9 + .05, (i * .271) % .8 + .1, 5 + i % 3 * 3, i % 2 == 0 and palette.softBlue or palette.accent, .88)
+            TS:Create(bokeh, TweenInfo.new(5 + i, EASE.Sine, DIR.InOut, -1, true), {Position = bokeh.Position + UDim2.fromScale((i % 2 == 0 and .045 or -.045), -.06), BackgroundTransparency = .96, Size = UDim2.fromOffset(10 + i % 3 * 3, 10 + i % 3 * 3)}):Play()
+        end
+        for i = 1, 11 do
+            local h = __AuraFixUtil.new("TextLabel", {BackgroundTransparency = 1, Text = i % 3 == 0 and "✧" or (i % 2 == 0 and "♡" or "♥"), Font = Enum.Font.Gotham, TextSize = 9 + i % 4 * 2, TextColor3 = i % 2 == 0 and palette.accent or palette.softBlue, TextTransparency = .72, AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale((i * .139) % .94 + .03, .96), Size = UDim2.fromOffset(18, 18)}, layer)
+            task.spawn(function()
+                while h.Parent do
+                    if layer.Visible then
+                        h.Position = UDim2.fromScale(.04 + ((i * .121 + math.random() * .76) % .92), 1.02)
+                        h.TextTransparency = .7
+                        local t = TS:Create(h, TweenInfo.new(7 + i % 3 * 1.4, EASE.Sine, DIR.Out), {Position = h.Position - UDim2.fromScale(.02, .96), TextTransparency = 1, Rotation = (i % 2 == 0 and 18 or -18)})
+                        t:Play(); t.Completed:Wait()
+                    else task.wait(.6) end
+                end
+            end)
+        end
+    elseif id == "winter" then
+        local frost = glow(.5, .02, 1.35, .18, palette.softBlue, .91, 0)
+        local frost2 = glow(.5, .98, 1.25, .14, palette.accent, .94, 0)
+        TS:Create(frost, TweenInfo.new(10, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.5, .12), BackgroundTransparency = .96}):Play()
+        TS:Create(frost2, TweenInfo.new(13, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.5, .88)}):Play()
+        local auroraOne = glow(.5, .12, 1.55, .12, Color3.fromRGB(84, 255, 218), .972, -8)
+        local auroraTwo = glow(.42, .2, 1.35, .09, palette.softBlue, .976, 8)
+        TS:Create(auroraOne, TweenInfo.new(14, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.6, .22), Rotation = 5, BackgroundTransparency = .986}):Play()
+        TS:Create(auroraTwo, TweenInfo.new(17, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.36, .28), Rotation = -4, BackgroundTransparency = .988}):Play()
+        local cornerPoints = {{.035, .08, 0}, {.965, .08, 90}, {.035, .92, -90}, {.965, .92, 180}}
+        for _, point in ipairs(cornerPoints) do
+            local corner = new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(point[1], point[2]), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Rotation = point[3]}, layer)
+            new("Frame", {Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(12, 1), BackgroundColor3 = palette.softBlue, BackgroundTransparency = .55}, corner)
+            new("Frame", {Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(1, 12), BackgroundColor3 = palette.softBlue, BackgroundTransparency = .55}, corner)
+        end
+        for i = 1, 12 do
+            local f = dot((i * .157) % .95 + .02, (i * .227) % .9 + .05, i % 3 + 1, WHITE, .3 + (i % 4) * .1)
+            task.spawn(function()
+                while f.Parent do
+                    if layer.Visible then
+                        f.Position = UDim2.fromScale(.02 + ((i * .137 + math.random() * .72) % .96), -.04)
+                        local t = TS:Create(f, TweenInfo.new(6 + i % 5, EASE.Linear), {Position = f.Position + UDim2.fromScale(.04 * math.sin(i), 1.1), BackgroundTransparency = .9})
+                        t:Play(); t.Completed:Wait()
+                    else task.wait(.5) end
+                end
+            end)
+        end
+        for i = 1, 5 do
+            local flake = new("TextLabel", {BackgroundTransparency = 1, Text = "❄", Font = Enum.Font.Gotham, TextSize = 12 + i % 3 * 4, TextColor3 = palette.softBlue, TextTransparency = .78, AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(i * .18, -.05), Size = UDim2.fromOffset(24, 24)}, layer)
+            task.spawn(function()
+                while flake.Parent do
+                    if layer.Visible then
+                        flake.Position = UDim2.fromScale(.04 + ((i * .17 + math.random() * .7) % .92), -.06)
+                        local move = TS:Create(flake, TweenInfo.new(8 + i, EASE.Linear), {Position = flake.Position + UDim2.fromScale(.05 * math.sin(i), 1.12), Rotation = 180, TextTransparency = .94})
+                        move:Play(); move.Completed:Wait()
+                    else task.wait(.6) end
+                end
+            end)
+        end
+    elseif id == "summer" then
+        local sun = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.9, .12), Size = UDim2.fromOffset(150, 150), BackgroundColor3 = palette.warn, BackgroundTransparency = .94}, layer)
+        __AuraFixUtil.round(sun, 100)
+        __AuraFixUtil.new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, .12), NumberSequenceKeypoint.new(1, 1)})}, sun)
+        local ring = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.9, .12), Size = UDim2.fromOffset(102, 102), BackgroundTransparency = 1}, layer)
+        __AuraFixUtil.round(ring, 100)
+        local ringStroke = __AuraFixUtil.stroke(ring, 1.2, palette.accent, .7)
+        local rayGroup = new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.9, .12), Size = UDim2.fromOffset(194, 194), BackgroundTransparency = 1}, layer)
+        for i = 1, 16 do
+            local ray = new("Frame", {AnchorPoint = Vector2.new(.5, 1), Position = UDim2.new(.5, 0, .5, -78), Size = UDim2.fromOffset(i % 2 == 0 and 2 or 1, 19 + i % 3 * 5), Rotation = (i - 1) * 22.5, BackgroundColor3 = palette.warn, BackgroundTransparency = .8}, rayGroup)
+            new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.7, .28), NumberSequenceKeypoint.new(1, 1)})}, ray)
+        end
+        TS:Create(rayGroup, TweenInfo.new(38, EASE.Linear, DIR.InOut, -1), {Rotation = 360}):Play()
+        TS:Create(sun, TweenInfo.new(5.5, EASE.Sine, DIR.InOut, -1, true), {Size = UDim2.fromOffset(174, 174), BackgroundTransparency = .97}):Play()
+        TS:Create(ring, TweenInfo.new(15, EASE.Linear, DIR.InOut, -1), {Rotation = 360}):Play()
+        TS:Create(ringStroke, TweenInfo.new(3.2, EASE.Sine, DIR.InOut, -1, true), {Transparency = .4, Thickness = 1.8}):Play()
+        for i = 1, 3 do
+            local wave = glow(.5, .64 + i * .1, 1.5, .07, i == 2 and palette.softBlue or palette.accent, .94, i % 2 == 0 and -5 or 5)
+            TS:Create(wave, TweenInfo.new(8 + i * 2, EASE.Sine, DIR.InOut, -1, true), {Position = UDim2.fromScale(.5, .61 + i * .1), Rotation = i % 2 == 0 and 3 or -3}):Play()
+        end
+        for i = 1, 8 do
+            local f = dot((i * .193) % .94 + .02, (i * .279) % .88 + .06, 2, palette.warn, .72)
+            TS:Create(f, TweenInfo.new(5 + i % 4, EASE.Sine, DIR.InOut, -1, true), {Position = f.Position + UDim2.fromScale(.025, -.05), BackgroundTransparency = .94}):Play()
+        end
+    end
+    return layer
+end
+for _, id in ipairs({"aura", "hell", "love", "winter", "summer"}) do buildThemeFx(id) end
 __AuraFixUtil.round(main,
     12)
 local mscale = __AuraFixUtil.new("UIScale",
@@ -2075,11 +2296,99 @@ function __AuraFixUtil.setAccent(col,
     idx,
     instant)
 	accent = col
+    cfg.customAccent = true
 	cfg.accent = {col.R,
 	    col.G,
 	    col.B}
 	for _, f in ipairs(reg) do f(instant) end
 	__AuraFixUtil.mark(idx)
+end
+
+local themeCards = {}
+local function applyTheme(id)
+    local target = themes[id]
+    if not target or (id == themeId and not cfg.customAccent and not rainbow) then return end
+    local previous = {}
+    for key, value in pairs(C) do previous[key] = value end
+    local oldAccent = accent
+    for key, value in pairs(target) do
+        if key ~= "name" and key ~= "accent" and C[key] ~= nil then C[key] = value end
+    end
+    accent = target.accent
+    themeId = id
+    local function remapColor(value)
+        if value == oldAccent then return target.accent end
+        for key, oldValue in pairs(previous) do
+            if typeof(oldValue) == "Color3" and value == oldValue and target[key] then return target[key] end
+        end
+        return value
+    end
+    for _, object in ipairs(gui:GetDescendants()) do
+        if not object:IsDescendantOf(themeFxRoot) and (not __AuraFix_themeGrid or not object:IsDescendantOf(__AuraFix_themeGrid)) then
+            if object:IsA("GuiObject") then
+                local old = object.BackgroundColor3
+                local nextColor = remapColor(old)
+                if nextColor ~= old then tw(object, {BackgroundColor3 = nextColor}, .82, EASE.Quint, DIR.InOut) end
+            end
+            if object:IsA("TextLabel") or object:IsA("TextButton") or object:IsA("TextBox") then
+                local old = object.TextColor3
+                local nextColor = remapColor(old)
+                if nextColor ~= old then tw(object, {TextColor3 = nextColor}, .82, EASE.Quint, DIR.InOut) end
+                local oldStroke = object.TextStrokeColor3
+                local nextStroke = remapColor(oldStroke)
+                if nextStroke ~= oldStroke then tw(object, {TextStrokeColor3 = nextStroke}, .82, EASE.Quint, DIR.InOut) end
+            end
+            if object:IsA("ImageLabel") or object:IsA("ImageButton") then
+                local old = object.ImageColor3
+                local nextColor = remapColor(old)
+                if nextColor ~= old then tw(object, {ImageColor3 = nextColor}, .82, EASE.Quint, DIR.InOut) end
+            end
+            if object:IsA("UIStroke") then
+                local old = object.Color
+                local nextColor = remapColor(old)
+                if nextColor ~= old then tw(object, {Color = nextColor}, .82, EASE.Quint, DIR.InOut) end
+            elseif object:IsA("UIGradient") then
+                local keys = object.Color.Keypoints
+                local mapped = {}
+                for _, keypoint in ipairs(keys) do mapped[#mapped + 1] = ColorSequenceKeypoint.new(keypoint.Time, remapColor(keypoint.Value)) end
+                local nextSequence = ColorSequence.new(mapped)
+                local okGradient = pcall(function() tw(object, {Color = nextSequence}, .82, EASE.Quint, DIR.InOut) end)
+                if not okGradient then object.Color = nextSequence end
+            end
+        end
+    end
+    for _, update in ipairs(accentReg) do update(false) end
+    for _, update in ipairs(gradReg) do update(true) end
+    if __AuraFixUtil.mark then __AuraFixUtil.mark(0) end
+    for name, layer in pairs(themeFxLayers) do
+        if name == id then
+            layer.Visible = true
+            layer.GroupTransparency = 1
+            tw(layer, {GroupTransparency = 0}, 1.05, EASE.Quint, DIR.Out)
+        else
+            if layer.Visible then
+                tw(layer, {GroupTransparency = 1}, .72, EASE.Quint, DIR.In)
+                task.delay(.76, function() if layer.Parent and name ~= themeId then layer.Visible = false end end)
+            end
+        end
+    end
+    for key, item in pairs(themeCards) do
+        tw(item.button, {BackgroundColor3 = themes[key].card}, .82, EASE.Quint)
+        tw(item.stroke, {Color = themes[key].accent, Transparency = key == id and .06 or .62, Thickness = key == id and 1.9 or 1}, .82, EASE.Quint)
+        tw(item.label, {TextColor3 = themes[key].text}, .82, EASE.Quint)
+        tw(item.subtitle, {TextColor3 = themes[key].sub}, .82, EASE.Quint)
+        tw(item.iconBack, {BackgroundColor3 = themes[key].card2}, .82, EASE.Quint)
+        item.mark.Visible = key == id
+        tw(item.mark, {BackgroundColor3 = themes[key].accent}, .62, EASE.Quint)
+    end
+    cfg.theme = id
+    cfg.customAccent = false
+    cfg.accent = {accent.R, accent.G, accent.B}
+    rainbow = false
+    cfg.rainbow = false
+    pcall(__AuraFixUtil.saveCfg)
+    __AuraFixUtil.playUiSound("click")
+    __AuraFixUtil.toast(T(target.name), accent)
 end
 
 function __AuraFixUtil.card(p,
@@ -2669,6 +2978,9 @@ function __AuraFixUtil.applyAudio()
 end
 
 local nameL, statusL, box, play, artL, metaL, libraryStatus, libraryList
+local localTrackFiles = {}
+local localLibraryRoot = nil
+local localLibraryError = false
 local playTok = 0
 local knownTitles = {}
 local queueItems = {}
@@ -2677,6 +2989,153 @@ local queueAutoPlay = true
 local visualizerStyle = 1
 local musicAccentPulse = true
 local touched, trackOK, endedF = false, false, false
+local spectrumSource, spectrumAnalyzer, spectrumWire
+local audioAnalysis = {state = "idle", energy = 0, bpm = nil, mood = "Balanced", sections = nil, realSpectrum = false, variance = 0}
+local function clearAudioAnalyzer()
+    if spectrumSource then pcall(function() spectrumSource:Stop() end) end
+    for _, object in pairs({spectrumWire, spectrumAnalyzer, spectrumSource}) do
+        if object and object.Parent then pcall(function() object:Destroy() end) end
+    end
+    spectrumWire, spectrumAnalyzer, spectrumSource = nil, nil, nil
+    audioAnalysis.realSpectrum = false
+end
+local function analyzeWaveform(source, token)
+    if not source or token ~= playTok then return end
+    local length = 0
+    pcall(function() length = source.TimeLength end)
+    if length <= 0 then
+        if token == playTok then audioAnalysis.state = "live" end
+        return
+    end
+    local ok, samples = pcall(function() return source:GetWaveformAsync(NumberRange.new(0, length), 16384) end)
+    if not ok or type(samples) ~= "table" or #samples < 64 or token ~= playTok then
+        if token == playTok then audioAnalysis.state = "live" end
+        return
+    end
+    local count = #samples
+    local sumSquares, peak = 0, 0
+    for i = 1, count do
+        local value = math.abs(tonumber(samples[i]) or 0)
+        sumSquares += value * value
+        if value > peak then peak = value end
+    end
+    local rms = math.sqrt(sumSquares / count)
+    local windows = math.clamp(math.floor(length * 8), 128, 1024)
+    local block = math.max(1, math.ceil(count / windows))
+    local envelope = {}
+    local sections = {}
+    for first = 1, count, block do
+        local localSum, localCount = 0, 0
+        for index = first, math.min(count, first + block - 1) do
+            local value = tonumber(samples[index]) or 0
+            localSum += value * value
+            localCount += 1
+        end
+        envelope[#envelope + 1] = math.sqrt(localSum / math.max(1, localCount))
+    end
+    for index = 1, math.min(128, #envelope) do
+        local sourceIndex = math.floor((index - 1) / math.max(1, math.min(128, #envelope) - 1) * (#envelope - 1)) + 1
+        sections[index] = envelope[sourceIndex]
+    end
+    local envMean, envSq = 0, 0
+    for _, value in ipairs(envelope) do envMean += value; envSq += value * value end
+    envMean /= math.max(1, #envelope)
+    local deviation = math.sqrt(math.max(0, envSq / math.max(1, #envelope) - envMean * envMean))
+    local interval = length / math.max(1, #envelope)
+    local minGap = math.max(1, math.floor(.23 / math.max(interval, .001)))
+    local lastPeak, beatIntervals, beatCount = -1000, {}, 0
+    local threshold = envMean + deviation * .45
+    for i = 2, #envelope - 1 do
+        if envelope[i] > threshold and envelope[i] >= envelope[i - 1] and envelope[i] > envelope[i + 1] and i - lastPeak >= minGap then
+            if lastPeak > 0 then
+                local gap = (i - lastPeak) * interval
+                if gap >= .25 and gap <= 1.5 then beatIntervals[#beatIntervals + 1] = gap end
+            end
+            lastPeak = i
+            beatCount += 1
+        end
+    end
+    local bpm = nil
+    if #beatIntervals >= 2 then
+        table.sort(beatIntervals)
+        local median = beatIntervals[math.floor((#beatIntervals + 1) / 2)]
+        if median and median > 0 then
+            bpm = 60 / median
+            if bpm < 72 then bpm *= 2 elseif bpm > 168 then bpm /= 2 end
+            bpm = math.floor(math.clamp(bpm, 55, 190) + .5)
+        end
+    end
+    local energy = math.clamp(rms * 3.1, 0, 1)
+    local variation = math.clamp(deviation * 4.5, 0, 1)
+    local mood = energy < .17 and (not bpm or bpm < 112) and "Calm" or ((energy > .48 or (bpm and bpm > 138)) and "Intense" or "Balanced")
+    if token ~= playTok then return end
+    audioAnalysis.energy = energy
+    audioAnalysis.bpm = bpm
+    audioAnalysis.mood = mood
+    audioAnalysis.variance = variation
+    audioAnalysis.sections = sections
+    audioAnalysis.state = "complete"
+    audioAnalysis.peak = peak
+    audioAnalysis.beatCount = beatCount
+end
+local function setupAudioAnalyzer(id, token)
+    clearAudioAnalyzer()
+    audioAnalysis.state = "loading"
+    audioAnalysis.sections = nil
+    audioAnalysis.energy = 0
+    audioAnalysis.bpm = nil
+    audioAnalysis.mood = "Balanced"
+    local okSource, source = pcall(Instance.new, "AudioPlayer")
+    local okAnalyzer, analyzer = pcall(Instance.new, "AudioAnalyzer")
+    local okWire, wire = pcall(Instance.new, "Wire")
+    if not okSource or not okAnalyzer or not okWire then
+        if okSource and source then pcall(function() source:Destroy() end) end
+        if okAnalyzer and analyzer then pcall(function() analyzer:Destroy() end) end
+        if okWire and wire then pcall(function() wire:Destroy() end) end
+        audioAnalysis.state = "live"
+        return
+    end
+    spectrumSource, spectrumAnalyzer, spectrumWire = source, analyzer, wire
+    local configured = pcall(function()
+        source.Name = "AuraTrackAnalysis"
+        source.Parent = SoundService
+        source.AutoLoad = true
+        source.Asset = "rbxassetid://" .. tostring(id)
+        analyzer.Name = "AuraSpectrumAnalyzer"
+        analyzer.SpectrumEnabled = true
+        local values = Enum.AudioWindowSize:GetEnumItems()
+        table.sort(values, function(a, b) return a.Value < b.Value end)
+        if #values > 0 then analyzer.WindowSize = values[#values] end
+        analyzer.Parent = SoundService
+        wire.Name = "AuraAnalysisWire"
+        wire.Parent = SoundService
+        wire.SourceInstance = source
+        wire.SourceName = "Output"
+        wire.TargetInstance = analyzer
+        wire.TargetName = "Input"
+    end)
+    if not configured then
+        clearAudioAnalyzer()
+        audioAnalysis.state = "live"
+        return
+    end
+    task.spawn(function()
+        local started = os.clock()
+        while token == playTok and source.Parent and not source.IsReady and os.clock() - started < 12 do task.wait(.12) end
+        if token ~= playTok then return end
+        if not source.Parent or not source.IsReady then
+            clearAudioAnalyzer()
+            audioAnalysis.state = "live"
+            return
+        end
+        pcall(function() source.TimePosition = math.clamp(sound.TimePosition, 0, math.max(0, source.TimeLength - .05)) end)
+        local okPlay = pcall(function() source:Play() end)
+        if not okPlay then clearAudioAnalyzer(); audioAnalysis.state = "live"; return end
+        audioAnalysis.realSpectrum = true
+        audioAnalysis.state = "analyzing"
+        task.spawn(analyzeWaveform, source, token)
+    end)
+end
 
 function __AuraFixUtil.setStatus(t,
     col)
@@ -2804,6 +3263,12 @@ function play(raw, mode, suppliedTitle, suppliedArtist)
 	local id, sourcePath, title, artist
 	if mode == "file" then
 		sourcePath = tostring(raw or "")
+        local localExtension = sourcePath:match("%.([%w]+)$")
+        localExtension = localExtension and localExtension:lower()
+        if not localExtension or not ({mp3 = true, ogg = true, wav = true, flac = true})[localExtension] then
+            __AuraFixUtil.setStatus(T("Формат не поддержан или файл недоступен"), C.bad)
+            return
+        end
 		local assetLoader = getcustomasset or getsynasset
 		if type(assetLoader) ~= "function" then
 			__AuraFixUtil.setStatus(T("Этот исполнитель не поддерживает локальные аудиофайлы"), C.bad)
@@ -2824,6 +3289,9 @@ function play(raw, mode, suppliedTitle, suppliedArtist)
 	touched, trackOK, endedF = true, false, false
 	playTok += 1
 	local my = playTok
+    clearAudioAnalyzer()
+    audioAnalysis = {state = mode == "file" and "live" or "loading", energy = 0, bpm = nil, mood = "Balanced", sections = nil, realSpectrum = false, variance = 0}
+    __AuraFix_audioMeter = {prev = 0, low = 0, mid = 0, high = 0, beat = 0, flux = 0, beatTimes = {}, lastBeat = 0, lastLow = 0, spectrumClock = 0, bpm = nil}
 	if artL then artL.Visible = false; artL.Image = "" end
 	nameL.Text = title or id
 	metaL.Text = artist or T("Поиск информации о треке...")
@@ -2843,6 +3311,7 @@ function play(raw, mode, suppliedTitle, suppliedArtist)
 	if mode == "file" then
 		task.spawn(lookupTrackMetadata, title, artist, my)
 	else
+        task.spawn(setupAudioAnalyzer, id, my)
 		task.spawn(function()
 			local okInfo, info = pcall(function() return MPS:GetProductInfo(tonumber(id)) end)
 			if my ~= playTok then return end
@@ -3502,6 +3971,7 @@ local fpsA, fpsN = 0, 0
 
 local __AuraE = {}
 function __AuraFixUtil.unload()
+    pcall(clearAudioAnalyzer)
 	pcall(function() RS:UnbindFromRenderStep("AuraMenuLoop") end)
 	if __AuraFix_activeTweens then for _, records in pairs(__AuraFix_activeTweens) do for _, record in ipairs(records) do pcall(function() record.tween:Cancel() end) end end; table.clear(__AuraFix_activeTweens) end
 	for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
@@ -3943,84 +4413,207 @@ local __AuraFix_folderBox = __AuraFixUtil.new("TextBox",
     TextSize = 11,
     TextColor3 = C.text,
     PlaceholderColor3 = C.sub,
+    PlaceholderText = T("Путь к папке"),
     BackgroundColor3 = C.card2,
     TextXAlignment = Enum.TextXAlignment.Left,
     Position = UDim2.fromOffset(6, 6),
     Size = UDim2.new(1, -88, 1, -12)},
     __AuraFix_folderCard)
-__AuraFixUtil.round(__AuraFix_folderBox, 6)
-__AuraFixUtil.new("UIPadding", {PaddingLeft = UDim.new(0, 8)}, __AuraFix_folderBox)
+__AuraFixUtil.round(__AuraFix_folderBox, 7)
+__AuraFixUtil.new("UIPadding", {PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 5)}, __AuraFix_folderBox)
 local __AuraFix_scanButton = __AuraFixUtil.button(__AuraFix_folderCard,
     "Сканировать",
-    function()
-        local path = __AuraFix_folderBox.Text:gsub("^%s+", ""):gsub("%s+$", "")
-        local root = path ~= "" and path or "."
-        local files = {}
-        if type(listfiles) ~= "function" or type(getcustomasset) ~= "function" and type(getsynasset) ~= "function" then
-            libraryStatus.Text = T("Нужны listfiles и getcustomasset в исполнителе")
-            __AuraFix_clearGenerated(libraryList)
-            return
-        end
-        local allowed = {mp3 = true, ogg = true, wav = true, flac = true, m4a = true}
-        local seen = {}
-        local function walk(folder, depth)
-            if depth > 3 or #files >= 300 then return end
-            local ok, entries = pcall(listfiles, folder)
-            if not ok or type(entries) ~= "table" then return end
-            for _, entry in ipairs(entries) do
-                if #files >= 300 then break end
-                local pathValue = tostring(entry)
-                local isDir = false
-                if type(isfolder) == "function" then
-                    local dirOK, dirValue = pcall(isfolder, pathValue)
-                    isDir = dirOK and dirValue == true
-                end
-                if isDir then
-                    walk(pathValue, depth + 1)
-                else
-                    local ext = pathValue:match("%.([%w]+)$")
-                    ext = ext and ext:lower()
-                    if ext and allowed[ext] and not seen[pathValue] then
-                        seen[pathValue] = true
-                        table.insert(files, {path = pathValue, ext = ext})
-                    end
-                end
-            end
-        end
-        walk(root, 0)
-        table.sort(files, function(a, b) return a.path:lower() < b.path:lower() end)
-        localTrackFiles = files
-        __AuraFix_clearGenerated(libraryList)
-        libraryStatus.Text = T("Найдено файлов") .. ": " .. tostring(#files) .. " · " .. root
-        if #files == 0 then
-            local empty = __AuraFixUtil.lbl(libraryList, T("В папке нет аудиофайлов"), 11, C.sub, {Size = UDim2.new(1, 0, 0, 30)})
-        end
-        for index, item in ipairs(files) do
-            local rowFrame = __AuraFixUtil.new("Frame", {Size = UDim2.new(1, 0, 0, 40), BackgroundColor3 = C.card, BackgroundTransparency = .05}, libraryList)
-            __AuraFixUtil.round(rowFrame, 7)
-            local titleText, artistText = splitTrackName(item.path)
-            local titleLabel = __AuraFixUtil.lbl(rowFrame, titleText, 11, C.text, {Position = UDim2.fromOffset(9, 3), Size = UDim2.new(1, -112, 0, 17), Font = Enum.Font.GothamBold})
-            local subLabel = __AuraFixUtil.lbl(rowFrame, item.ext:upper() .. " · " .. item.path, 9, C.sub, {Position = UDim2.fromOffset(9, 21), Size = UDim2.new(1, -112, 0, 14)})
-            local playLocal = __AuraFixUtil.new("TextButton", {Text = "▶", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = WHITE, AutoButtonColor = false, BackgroundColor3 = accent, AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -7, .5, 0), Size = UDim2.fromOffset(30, 28)}, rowFrame)
-            __AuraFixUtil.round(playLocal, 6)
-            __AuraFixUtil.press(playLocal, true)
-            cn(playLocal.Activated, function() play(item.path, "file", titleText, artistText) end)
-            local addLocal = __AuraFixUtil.new("TextButton", {Text = "+", Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C.text, AutoButtonColor = false, BackgroundColor3 = C.card2, AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -42, .5, 0), Size = UDim2.fromOffset(28, 28)}, rowFrame)
-            __AuraFixUtil.round(addLocal, 6)
-            __AuraFixUtil.press(addLocal, true)
-            cn(addLocal.Activated, function()
-                table.insert(queueItems, {path = item.path, title = titleText, artist = artistText})
-                __AuraFix_renderQueue()
-                __AuraFixUtil.toast(T("Добавлено в очередь"), C.good)
-            end)
-        end
-    end,
+    function() end,
     true,
     UDim2.new(0, 76, 1, -12))
 __AuraFix_scanButton.Position = UDim2.new(1, -82, 0, 6)
-libraryStatus = __AuraFixUtil.lbl(__AuraFix_pg, T("Папка Delta/workspace · расширения MP3 / OGG / WAV / FLAC; M4A экспериментально"), 10, C.sub, {Size = UDim2.new(1, 0, 0, 20)})
+
+local __AuraFix_librarySearchCard = __AuraFixUtil.card(__AuraFix_pg, 36)
+local __AuraFix_librarySearch = __AuraFixUtil.new("TextBox", {Text = "", ClearTextOnFocus = false, Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = C.text, PlaceholderColor3 = C.sub, PlaceholderText = T("Поиск по локальной библиотеке..."), BackgroundTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -44, 1, 0)}, __AuraFix_librarySearchCard)
+local __AuraFix_libraryClear = __AuraFixUtil.new("TextButton", {Text = "×", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -5, .5, 0), Size = UDim2.fromOffset(27, 27)}, __AuraFix_librarySearchCard)
+
+libraryStatus = __AuraFixUtil.lbl(__AuraFix_pg, T("Укажите папку и нажмите «Сканировать»"), 10, C.sub, {Size = UDim2.new(1, 0, 0, 20)})
 libraryList = __AuraFixUtil.new("Frame", {Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1}, __AuraFix_pg)
 __AuraFixUtil.new("UIListLayout", {Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder}, libraryList)
+
+local function __AuraFix_normalizeLibraryText(value)
+    local text = tostring(value or ""):lower():gsub("\\", "/")
+    text = text:gsub("%.[%w]+$", "")
+    text = text:gsub("[%c]", " "):gsub("%s+", " ")
+    return text:gsub("^%s+", ""):gsub("%s+$", "")
+end
+
+local function __AuraFix_compactLibraryText(value)
+    return __AuraFix_normalizeLibraryText(value):gsub("[%s%p_%-]", "")
+end
+
+local function __AuraFix_libraryMatch(item, query)
+    local q = __AuraFix_normalizeLibraryText(query)
+    if q == "" then return true, 0 end
+    local title, artist = splitTrackName(item.path)
+    local base = tostring(item.path or ""):gsub("\\", "/"):match("([^/]+)$") or tostring(item.path or "")
+    local haystack = __AuraFix_normalizeLibraryText(table.concat({base, title or "", artist or "", item.ext or ""}, " "))
+    if haystack:find(q, 1, true) then return true, 0 end
+    local compactQuery = __AuraFix_compactLibraryText(q)
+    local compactHaystack = __AuraFix_compactLibraryText(haystack)
+    if compactQuery ~= "" and compactHaystack:find(compactQuery, 1, true) then return true, 1 end
+    local allTokens = true
+    for token in q:gmatch("%S+") do
+        if not haystack:find(token, 1, true) then allTokens = false break end
+    end
+    if allTokens then return true, 2 end
+    if #compactQuery >= 3 then
+        local cursor = 1
+        for index = 1, #compactQuery do
+            local character = compactQuery:sub(index, index)
+            local found = compactHaystack:find(character, cursor, true)
+            if not found then return false, 99 end
+            cursor = found + 1
+        end
+        return true, 3
+    end
+    return false, 99
+end
+
+local function __AuraFix_renderLibrary()
+    if not libraryList then return end
+    __AuraFix_clearGenerated(libraryList)
+    local query = __AuraFix_librarySearch and __AuraFix_librarySearch.Text or ""
+    if localLibraryError then
+        libraryStatus.Text = T("Нужны listfiles и getcustomasset в исполнителе")
+        __AuraFixUtil.lbl(libraryList, T("Нужны listfiles и getcustomasset в исполнителе"), 10, C.sub, {Size = UDim2.new(1, 0, 0, 30)})
+        return
+    end
+    local filtered = {}
+    for _, item in ipairs(localTrackFiles) do
+        local match, score = __AuraFix_libraryMatch(item, query)
+        if match then table.insert(filtered, {item = item, score = score}) end
+    end
+    table.sort(filtered, function(a, b)
+        if a.score ~= b.score then return a.score < b.score end
+        return tostring(a.item.path):lower() < tostring(b.item.path):lower()
+    end)
+    if not localLibraryRoot then
+        libraryStatus.Text = T("Укажите папку и нажмите «Сканировать»")
+    elseif query:gsub("%s", "") ~= "" then
+        libraryStatus.Text = T("Совпадений") .. ": " .. tostring(#filtered) .. " / " .. tostring(#localTrackFiles) .. " · " .. localLibraryRoot
+    elseif #localTrackFiles == 0 then
+        libraryStatus.Text = T("Файлы не найдены") .. " · " .. localLibraryRoot
+    else
+        libraryStatus.Text = T("Найдено файлов") .. ": " .. tostring(#localTrackFiles) .. " · " .. localLibraryRoot
+    end
+    if #filtered == 0 then
+        local message = query:gsub("%s", "") == "" and "В папке нет аудиофайлов" or "Ничего не найдено"
+        __AuraFixUtil.lbl(libraryList, T(message), 11, C.sub, {Size = UDim2.new(1, 0, 0, 30)})
+        return
+    end
+    for index, result in ipairs(filtered) do
+        local item = result.item
+        local rowFrame = __AuraFixUtil.new("Frame", {Size = UDim2.new(1, 0, 0, 43), BackgroundColor3 = C.card, BackgroundTransparency = .035, LayoutOrder = index}, libraryList)
+        __AuraFixUtil.round(rowFrame, 8)
+        local rowStroke = __AuraFixUtil.stroke(rowFrame, 1, C.border, .76)
+        local titleText, artistText = splitTrackName(item.path)
+        local titleLabel = __AuraFixUtil.lbl(rowFrame, titleText, 11, C.text, {Position = UDim2.fromOffset(10, 4), Size = UDim2.new(1, -116, 0, 17), Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd})
+        local shortPath = tostring(item.path):gsub("\\", "/")
+        if #shortPath > 68 then shortPath = "…" .. shortPath:sub(-65) end
+        local subLabel = __AuraFixUtil.lbl(rowFrame, item.ext:upper() .. " · " .. shortPath, 9, C.sub, {Position = UDim2.fromOffset(10, 22), Size = UDim2.new(1, -116, 0, 14), TextTruncate = Enum.TextTruncate.AtEnd})
+        local playLocal = __AuraFixUtil.new("TextButton", {Text = "▶", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = WHITE, AutoButtonColor = false, BackgroundColor3 = accent, AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -7, .5, 0), Size = UDim2.fromOffset(31, 29)}, rowFrame)
+        __AuraFixUtil.round(playLocal, 7)
+        __AuraFixUtil.press(playLocal, true)
+        cn(playLocal.Activated, function() play(item.path, "file", titleText, artistText) end)
+        local addLocal = __AuraFixUtil.new("TextButton", {Text = "+", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text, AutoButtonColor = false, BackgroundColor3 = C.card2, AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -43, .5, 0), Size = UDim2.fromOffset(29, 29)}, rowFrame)
+        __AuraFixUtil.round(addLocal, 7)
+        __AuraFixUtil.press(addLocal, true)
+        cn(addLocal.Activated, function()
+            local duplicate = false
+            for _, queued in ipairs(queueItems) do if queued.path == item.path then duplicate = true break end end
+            if duplicate then __AuraFixUtil.toast("Уже в очереди", C.warn) return end
+            table.insert(queueItems, {path = item.path, title = titleText, artist = artistText})
+            __AuraFix_renderQueue()
+            __AuraFixUtil.toast(T("Добавлено в очередь"), C.good)
+        end)
+        cn(rowFrame.MouseEnter, function() tw(rowFrame, {BackgroundColor3 = C.card2}, .16); tw(rowStroke, {Transparency = .48}, .16) end)
+        cn(rowFrame.MouseLeave, function() tw(rowFrame, {BackgroundColor3 = C.card}, .2); tw(rowStroke, {Transparency = .76}, .2) end)
+    end
+end
+
+local function __AuraFix_scanLibrary()
+    local root = __AuraFix_folderBox.Text:gsub("^%s+", ""):gsub("%s+$", "")
+    if root == "" then root = "." end
+    localLibraryRoot = root
+    localLibraryError = false
+    if type(listfiles) ~= "function" or (type(getcustomasset) ~= "function" and type(getsynasset) ~= "function") then
+        localTrackFiles = {}
+        localLibraryError = true
+        __AuraFix_renderLibrary()
+        return
+    end
+    local allowed = {mp3 = true, ogg = true, wav = true, flac = true}
+    local found, seen, visited = {}, {}, {}
+    local maxFiles, maxDepth = 300, 6
+    local function canonical(value)
+        return tostring(value or ""):gsub("\\", "/"):gsub("/+", "/"):gsub("/$", "")
+    end
+    local function walk(folder, depth)
+        if depth > maxDepth or #found >= maxFiles then return end
+        local folderKey = canonical(folder):lower()
+        if visited[folderKey] then return end
+        visited[folderKey] = true
+        local ok, entries = pcall(listfiles, folder)
+        if not ok or type(entries) ~= "table" then return end
+        for _, entry in ipairs(entries) do
+            if #found >= maxFiles then break end
+            local rawPath = tostring(entry)
+            local pathValue = canonical(rawPath)
+            if pathValue ~= "" then
+                local ext = pathValue:match("%.([%w]+)$")
+                ext = ext and ext:lower()
+                if ext and allowed[ext] then
+                    local key = pathValue:lower()
+                    if not seen[key] then
+                        seen[key] = true
+                        table.insert(found, {path = rawPath, ext = ext})
+                    end
+                else
+                    local isDir = false
+                    if type(isfolder) == "function" then
+                        local dirOK, dirValue = pcall(isfolder, rawPath)
+                        isDir = dirOK and dirValue == true
+                    end
+                    if not isDir then
+                        local nestedOK, nestedEntries = pcall(listfiles, rawPath)
+                        isDir = nestedOK and type(nestedEntries) == "table"
+                    end
+                    if isDir then walk(rawPath, depth + 1) end
+                end
+            end
+        end
+    end
+    walk(root, 0)
+    table.sort(found, function(a, b) return tostring(a.path):lower() < tostring(b.path):lower() end)
+    localTrackFiles = found
+    __AuraFix_renderLibrary()
+    if #found >= maxFiles then libraryStatus.Text = libraryStatus.Text .. " · " .. T("Достигнут лимит сканирования") end
+end
+
+local __AuraFix_librarySearchToken = 0
+cn(__AuraFix_scanButton.Activated, __AuraFix_scanLibrary)
+cn(__AuraFix_librarySearch:GetPropertyChangedSignal("Text"), function()
+    __AuraFix_librarySearchToken += 1
+    local token = __AuraFix_librarySearchToken
+    task.delay(.075, function()
+        if token == __AuraFix_librarySearchToken then __AuraFix_renderLibrary() end
+    end)
+end)
+cn(__AuraFix_libraryClear.Activated, function()
+    __AuraFix_librarySearch.Text = ""
+    __AuraFix_librarySearch:CaptureFocus()
+end)
+trReg[#trReg + 1] = function()
+    if __AuraFix_librarySearch.Parent then __AuraFix_librarySearch.PlaceholderText = T("Поиск по локальной библиотеке...") end
+    if __AuraFix_folderBox.Parent then __AuraFix_folderBox.PlaceholderText = T("Путь к папке") end
+    if libraryList.Parent then __AuraFix_renderLibrary() end
+end
 
 __AuraFix_vc = __AuraFixUtil.card(__AuraFix_pg,
     56)
@@ -4065,6 +4658,28 @@ for n = 1, 28 do
 	    c = cap,
 	    h = 0,
 	    p = 0}
+end
+__AuraFix_analysisCard = __AuraFixUtil.card(__AuraFix_pg, 62)
+local __AuraFix_analysisTitle = __AuraFixUtil.lbl(__AuraFix_analysisCard, "TRACK ANALYSIS", 8, C.sub, {Position = UDim2.fromOffset(9, 4), Size = UDim2.new(1, -18, 0, 12), Font = Enum.Font.GothamBold})
+bind(__AuraFix_analysisTitle, "TRACK ANALYSIS")
+__AuraFix_analysisMood = __AuraFixUtil.lbl(__AuraFix_analysisCard, T("Waiting for a track"), 10, C.text, {Position = UDim2.fromOffset(9, 17), Size = UDim2.new(1, -94, 0, 16), Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd})
+local __AuraFix_analysisBpm = __AuraFixUtil.lbl(__AuraFix_analysisCard, "BPM  —", 9, accent, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -9, 0, 16), Size = UDim2.fromOffset(80, 16), TextXAlignment = Enum.TextXAlignment.Right, Font = Enum.Font.GothamBold})
+__AuraFixUtil.acc(__AuraFix_analysisBpm, "TextColor3")
+__AuraFix_analysisEnergyLabel = __AuraFixUtil.lbl(__AuraFix_analysisCard, "Energy", 6, C.sub, {Position = UDim2.fromOffset(9, 34), Size = UDim2.fromOffset(46, 8), Font = Enum.Font.GothamBold})
+__AuraFix_analysisTrack = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(9, 44), Size = UDim2.new(1, -18, 0, 2), BackgroundColor3 = C.card2}, __AuraFix_analysisCard)
+__AuraFixUtil.round(__AuraFix_analysisTrack, 2)
+__AuraFix_analysisFill = __AuraFixUtil.new("Frame", {Size = UDim2.fromScale(0, 1), BackgroundColor3 = accent}, __AuraFix_analysisTrack)
+__AuraFixUtil.round(__AuraFix_analysisFill, 2)
+__AuraFixUtil.acc(__AuraFix_analysisFill, "BackgroundColor3")
+local __AuraFix_bandFills = {}
+for index, data in ipairs({{"LOW", 0, accent}, {"MID", .34, C.softBlue}, {"HIGH", .68, C.warn}}) do
+    local slot = __AuraFixUtil.new("Frame", {Position = UDim2.new(data[2], 0, 0, 53), Size = UDim2.new(index == 1 and .31 or (index == 2 and .31 or .32), -3, 0, 2), BackgroundColor3 = C.card2}, __AuraFix_analysisCard)
+    __AuraFixUtil.round(slot, 2)
+    local fill = __AuraFixUtil.new("Frame", {Size = UDim2.fromScale(0, 1), BackgroundColor3 = data[3]}, slot)
+    __AuraFixUtil.round(fill, 2)
+    local label = __AuraFixUtil.lbl(__AuraFix_analysisCard, data[1], 5, C.sub, {Position = UDim2.new(data[2], 0, 0, 56), Size = UDim2.new(.31, -2, 0, 6), Font = Enum.Font.GothamBold})
+    __AuraFix_bandFills[index] = fill
+    if index == 1 then __AuraFixUtil.acc(fill, "BackgroundColor3") elseif index == 2 then __AuraFixUtil.acc(fill, "BackgroundColor3", function() return C.softBlue end) else __AuraFixUtil.acc(fill, "BackgroundColor3", function() return C.warn end) end
 end
 __AuraSL.prog = __AuraFixUtil.slider(__AuraFix_pg,
     "Трек",
@@ -5164,6 +5779,46 @@ __AuraFixUtil.toggle(__AuraFix_pm,
     function(v) rejoinOn = v end,
     "rejoin")
 __AuraFix_ps = __AuraFixUtil.page("Настройки")
+__AuraFixUtil.section(__AuraFix_ps, "THEMES")
+__AuraFix_themeGrid = __AuraFixUtil.new("Frame", {Size = UDim2.new(1, 0, 0, 166), BackgroundTransparency = 1}, __AuraFix_ps)
+__AuraFixUtil.new("UIGridLayout", {CellSize = UDim2.new(.5, -5, 0, 49), CellPadding = UDim2.fromOffset(8, 7), FillDirectionMaxCells = 2, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder}, __AuraFix_themeGrid)
+local themeGlyphs = {aura = "✦", hell = "♨", love = "♡", winter = "❄", summer = "☼"}
+for _, id in ipairs({"aura", "hell", "love", "winter", "summer"}) do
+    local palette = themes[id]
+    local button = __AuraFixUtil.new("TextButton", {Name = "Theme_" .. id, Text = "", AutoButtonColor = false, BackgroundColor3 = palette.card, Size = UDim2.new(.5, -5, 0, 49), ClipsDescendants = true}, __AuraFix_themeGrid)
+    __AuraFixUtil.round(button, 10)
+    local gradient = __AuraFixUtil.new("UIGradient", {Rotation = id == "winter" and 90 or 24, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, palette.card2), ColorSequenceKeypoint.new(.55, palette.card), ColorSequenceKeypoint.new(1, palette.bg)})}, button)
+    local stroke = __AuraFixUtil.stroke(button, id == themeId and 1.8 or 1, palette.accent, id == themeId and .08 or .62)
+    local iconBack = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(7, 7), Size = UDim2.fromOffset(34, 34), BackgroundColor3 = palette.card2, BackgroundTransparency = .12}, button)
+    __AuraFixUtil.round(iconBack, 9)
+    local iconGlow = __AuraFixUtil.new("UIGradient", {Rotation = 45, Color = ColorSequence.new(palette.accent, palette.softBlue)}, iconBack)
+    local icon = __AuraFixUtil.lbl(iconBack, themeGlyphs[id], 17, WHITE, {Size = UDim2.fromScale(1, 1), Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center})
+    local label = __AuraFixUtil.lbl(button, T(palette.name), 10, palette.text, {Position = UDim2.fromOffset(49, 7), Size = UDim2.new(1, -59, 0, 17), Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd})
+    local subtitleKey = id == "hell" and "EMBER / HEAT" or (id == "love" and "SOFT / BLOOM" or (id == "winter" and "FROST / AURORA" or (id == "summer" and "SUN / GOLD" or "NEON / FLOW")))
+    local subtitle = __AuraFixUtil.lbl(button, T(subtitleKey), 7, palette.sub, {Position = UDim2.fromOffset(50, 25), Size = UDim2.new(1, -60, 0, 12), Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd})
+    local mark = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -7, .5, 0), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = palette.accent, Visible = id == themeId}, button)
+    __AuraFixUtil.round(mark, 5)
+    themeCards[id] = {button = button, stroke = stroke, label = label, mark = mark, gradient = gradient, icon = icon, iconBack = iconBack, subtitle = subtitle}
+    trReg[#trReg + 1] = function() if label.Parent then label.Text = T(palette.name) end end
+    trReg[#trReg + 1] = function() if subtitle.Parent then subtitle.Text = T(subtitleKey) end end
+    cn(button.Activated, function()
+        if themeId ~= id or cfg.customAccent == true or rainbow then
+            local ripple = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(3, 3), BackgroundColor3 = palette.accent, BackgroundTransparency = .3}, button)
+            __AuraFixUtil.round(ripple, 30)
+            TS:Create(ripple, TweenInfo.new(.65, EASE.Quint, DIR.Out), {Size = UDim2.fromOffset(190, 190), BackgroundTransparency = 1}):Play()
+            task.delay(.68, function() if ripple.Parent then ripple:Destroy() end end)
+            tw(iconBack, {BackgroundColor3 = palette.accent}, .25, EASE.Quint)
+            task.delay(.28, function() if iconBack.Parent then tw(iconBack, {BackgroundColor3 = palette.card2}, .5, EASE.Quint) end end)
+            applyTheme(id)
+        end
+    end)
+    cn(button.MouseEnter, function()
+        if themeId ~= id then tw(button, {BackgroundColor3 = palette.card2}, .22); tw(stroke, {Transparency = .28}, .22); tw(iconBack, {BackgroundTransparency = .02}, .22) end
+    end)
+    cn(button.MouseLeave, function()
+        tw(button, {BackgroundColor3 = palette.card}, .28); tw(stroke, {Transparency = themeId == id and .08 or .62}, .28); tw(iconBack, {BackgroundTransparency = .12}, .28)
+    end)
+end
 __AuraFixUtil.section(__AuraFix_ps,
     "ЦВЕТ АКЦЕНТА")
 __AuraFix_swc = __AuraFixUtil.card(__AuraFix_ps,
@@ -5400,10 +6055,8 @@ __AuraFixUtil.button(__AuraFix_settingsQuick,
 	if ctl.envBloomStrength then ctl.envBloomStrength.Set(60,
 	    true) end
 	__AuraFixUtil.applyEnvironmentPreset(0)
-	__AuraFixUtil.setAccent(Color3.fromRGB(130,
-	    100,
-	    255),
-	    1)
+	__AuraFixUtil.setAccent(themes[themeId].accent, 1)
+    cfg.customAccent = false
 	pcall(__AuraFixUtil.saveCfg)
 	__AuraFixUtil.toast("Всё сброшено",
 	    C.warn)
@@ -8157,6 +8810,42 @@ cn(__AuraFix_searchButton.Activated, function()
     end
 end)
 
+local __AuraFix_updatesButton = __AuraFixUtil.topBtn("✧", 4)
+__AuraFixUtil.acc(__AuraFix_updatesButton, "TextColor3")
+local __AuraFix_updatesBadge = __AuraFixUtil.new("TextLabel", {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 2, 0, -3), Size = UDim2.fromOffset(23, 9), BackgroundColor3 = accent, Text = "NEW", TextColor3 = WHITE, TextSize = 5, Font = Enum.Font.GothamBlack, ZIndex = 4}, __AuraFix_updatesButton)
+__AuraFixUtil.round(__AuraFix_updatesBadge, 5)
+bind(__AuraFix_updatesBadge, "NEW")
+__AuraFixUtil.acc(__AuraFix_updatesBadge, "BackgroundColor3")
+local __AuraFix_updatesPanel = __AuraFixUtil.new("Frame", {Name = "ReleaseNotes", Position = CPOS, Size = UDim2.new(1, -SB - 18, 1, -TOP - 14), BackgroundColor3 = C.bg, BackgroundTransparency = .015, Visible = false, ZIndex = 60}, main)
+__AuraFixUtil.round(__AuraFix_updatesPanel, 10)
+local __AuraFix_updatesStroke = __AuraFixUtil.stroke(__AuraFix_updatesPanel, 1, accent, .25)
+__AuraFixUtil.acc(__AuraFix_updatesStroke, "Color")
+local __AuraFix_updatesTitle = __AuraFixUtil.lbl(__AuraFix_updatesPanel, "RELEASE NOTES", 11, C.text, {Position = UDim2.fromOffset(11, 9), Size = UDim2.new(1, -48, 0, 18), Font = Enum.Font.GothamBlack, ZIndex = 61})
+bind(__AuraFix_updatesTitle, "RELEASE NOTES")
+local __AuraFix_updatesClose = __AuraFixUtil.new("TextButton", {Text = "×", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6, 0, 4), Size = UDim2.fromOffset(27, 25), ZIndex = 62}, __AuraFix_updatesPanel)
+local __AuraFix_releaseCard = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(8, 36), Size = UDim2.new(1, -16, 0, 118), BackgroundColor3 = C.card, ZIndex = 61}, __AuraFix_updatesPanel)
+__AuraFixUtil.round(__AuraFix_releaseCard, 8)
+local __AuraFix_releaseVersion = __AuraFixUtil.lbl(__AuraFix_releaseCard, "AURA  /  V2.0.0", 11, accent, {Position = UDim2.fromOffset(10, 8), Size = UDim2.new(1, -20, 0, 18), Font = Enum.Font.GothamBlack, ZIndex = 62})
+__AuraFixUtil.acc(__AuraFix_releaseVersion, "TextColor3")
+local __AuraFix_releaseDate = __AuraFixUtil.lbl(__AuraFix_releaseCard, "01.12.2026  ·  18:21 (UTC+02:00)", 8, C.sub, {Position = UDim2.fromOffset(10, 27), Size = UDim2.new(1, -20, 0, 15), Font = Enum.Font.GothamBold, ZIndex = 62})
+local __AuraFix_releaseTag = __AuraFixUtil.lbl(__AuraFix_releaseCard, "01  /  RELEASE", 8, C.sub, {Position = UDim2.fromOffset(10, 47), Size = UDim2.new(1, -20, 0, 13), Font = Enum.Font.GothamBold, ZIndex = 62})
+bind(__AuraFix_releaseTag, "01  /  RELEASE")
+local __AuraFix_releaseBody = __AuraFixUtil.lbl(__AuraFix_releaseCard, "There will be something here in the future", 10, C.text, {Position = UDim2.fromOffset(10, 65), Size = UDim2.new(1, -20, 0, 43), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 62})
+bind(__AuraFix_releaseBody, "There will be something here in the future")
+cn(__AuraFix_updatesClose.Activated, function() tw(__AuraFix_updatesPanel, {BackgroundTransparency = 1}, .16); task.delay(.17, function() __AuraFix_updatesPanel.Visible = false; __AuraFix_updatesPanel.BackgroundTransparency = .015 end) end)
+cn(__AuraFix_updatesButton.Activated, function()
+    __AuraFix_searchPanel.Visible = false
+    __AuraFix_updatesPanel.Visible = not __AuraFix_updatesPanel.Visible
+    if __AuraFix_updatesPanel.Visible then
+        __AuraFix_updatesPanel.BackgroundTransparency = 1
+        tw(__AuraFix_updatesPanel, {BackgroundTransparency = .015}, .22, EASE.Quint)
+        tw(__AuraFix_updatesPanel, {Position = CPOS + UDim2.fromOffset(0, 0)}, .28, EASE.Back)
+    end
+end)
+
+cn(sound.Stopped, function()
+    if spectrumSource then pcall(function() spectrumSource:Stop() end) end
+end)
 cn(sound.Ended,
     function()
 	if sound.Looped then return end
@@ -8245,37 +8934,124 @@ RS:BindToRenderStep("AuraMenuLoop",
 		end
 	end
 
-	local playing = sound.IsPlaying
-    
-    local rawLoud = playing and math.clamp(sound.PlaybackLoudness / 420,
-        0,
-        1) or 0
-    __AuraFix_audioMeter = __AuraFix_audioMeter or {prev = 0,
-        low = 0,
-        mid = 0,
-        high = 0,
-        beat = 0,
-        flux = 0}
+
+    local playing = sound.IsPlaying
+    local rawLoud = playing and math.clamp(sound.PlaybackLoudness / 420, 0, 1) or 0
+    __AuraFix_audioMeter = __AuraFix_audioMeter or {prev = 0, low = 0, mid = 0, high = 0, beat = 0, flux = 0, beatTimes = {}, lastBeat = 0, lastLow = 0, spectrumClock = 0, bpm = nil}
     local meter = __AuraFix_audioMeter
-    local attack = math.max(0,
-        rawLoud - meter.prev)
-    meter.low += (rawLoud - meter.low) * math.min(1,
-        dt * 3.2)
-    meter.mid += (rawLoud - meter.mid) * math.min(1,
-        dt * 8.5)
-    meter.high += (rawLoud - meter.high) * math.min(1,
-        dt * 17)
-    meter.flux += ((attack * 2.2) - meter.flux) * math.min(1,
-        dt * 12)
-    meter.beat = math.max(0,
-        meter.beat - dt * 2.8)
-    if attack > .075 and rawLoud > .12 then meter.beat = math.clamp(attack * 5.5,
-        .18,
-        1) end
+    meter.syncClock = meter.syncClock or 0
+    meter.beatTimes = meter.beatTimes or {}
+    meter.lastBeat = meter.lastBeat or 0
+    meter.lastLow = meter.lastLow or 0
+    meter.spectrumClock = meter.spectrumClock or 0
+    local hasSpectrum = false
+    local spectrumLow, spectrumMid, spectrumHigh = rawLoud, rawLoud, rawLoud
+    meter.syncClock += dt
+    if spectrumSource and spectrumSource.Parent and meter.syncClock >= .18 then
+        meter.syncClock = 0
+        if playing then
+            pcall(function()
+                if not spectrumSource.IsPlaying then
+                    spectrumSource.TimePosition = math.clamp(sound.TimePosition, 0, math.max(0, spectrumSource.TimeLength - .05))
+                    spectrumSource:Play()
+                elseif math.abs(spectrumSource.TimePosition - sound.TimePosition) > .32 then
+                    spectrumSource.TimePosition = math.clamp(sound.TimePosition, 0, math.max(0, spectrumSource.TimeLength - .05))
+                end
+            end)
+        elseif spectrumSource.IsPlaying then
+            pcall(function() spectrumSource:Stop() end)
+        end
+    end
+    if playing and spectrumAnalyzer and audioAnalysis.realSpectrum then
+        meter.spectrumClock += dt
+        if meter.spectrumClock >= .035 then
+            meter.spectrumClock = 0
+            local okSpectrum, bins = pcall(function() return spectrumAnalyzer:GetSpectrum() end)
+            if okSpectrum and type(bins) == 'table' and #bins > 8 then
+                local function band(minHz, maxHz)
+                    local first = math.max(1, math.floor(minHz / 24000 * #bins) + 1)
+                    local last = math.min(#bins, math.max(first, math.ceil(maxHz / 24000 * #bins)))
+                    local total, count = 0, 0
+                    for i = first, last do total += math.max(0, tonumber(bins[i]) or 0); count += 1 end
+                    return math.clamp(total / math.max(1, count) * 8.5, 0, 1)
+                end
+                spectrumLow = band(35, 250)
+                spectrumMid = band(250, 4200)
+                spectrumHigh = band(4200, 15000)
+                meter.spectrumBands = {spectrumLow, spectrumMid, spectrumHigh}
+                meter.spectrumAt = os.clock()
+            end
+        end
+        if meter.spectrumBands and os.clock() - (meter.spectrumAt or 0) < .2 then
+            spectrumLow, spectrumMid, spectrumHigh = meter.spectrumBands[1], meter.spectrumBands[2], meter.spectrumBands[3]
+            hasSpectrum = true
+        end
+        local analyzerLevel = 0
+        pcall(function() analyzerLevel = math.clamp(spectrumAnalyzer.RmsLevel * 3.5, 0, 1) end)
+        rawLoud = math.max(rawLoud, analyzerLevel)
+    end
+    local targetLow = hasSpectrum and spectrumLow or rawLoud * .8
+    local targetMid = hasSpectrum and spectrumMid or rawLoud
+    local targetHigh = hasSpectrum and spectrumHigh or rawLoud * .62
+    local attack = math.max(0, rawLoud - meter.prev, (targetLow - meter.lastLow) * (hasSpectrum and 1.7 or 1))
+    meter.low += (targetLow - meter.low) * math.min(1, dt * (hasSpectrum and 13 or 3.2))
+    meter.mid += (targetMid - meter.mid) * math.min(1, dt * (hasSpectrum and 11 or 8.5))
+    meter.high += (targetHigh - meter.high) * math.min(1, dt * (hasSpectrum and 16 or 17))
+    meter.flux += ((attack * 2.2) - meter.flux) * math.min(1, dt * 12)
+    meter.beat = math.max(0, meter.beat - dt * 2.8)
+    local now = os.clock()
+    local beatThreshold = math.max(.065, (meter.avg or 0) * .42)
+    if playing and attack > beatThreshold and rawLoud > .11 and now - (meter.lastBeat or 0) > .22 then
+        meter.beat = math.clamp(attack * 5.5, .18, 1)
+        if meter.lastBeat and meter.lastBeat > 0 then
+            local gap = now - meter.lastBeat
+            if gap >= .25 and gap <= 1.5 then
+                table.insert(meter.beatTimes, gap)
+                while #meter.beatTimes > 9 do table.remove(meter.beatTimes, 1) end
+                if #meter.beatTimes >= 3 then
+                    local sorted = table.clone(meter.beatTimes)
+                    table.sort(sorted)
+                    local interval = sorted[math.floor((#sorted + 1) / 2)]
+                    local bpm = interval and 60 / interval or nil
+                    if bpm then
+                        if bpm < 72 then bpm *= 2 elseif bpm > 168 then bpm /= 2 end
+                        meter.bpm = math.floor(math.clamp(bpm, 55, 190) + .5)
+                    end
+                end
+            end
+        end
+        meter.lastBeat = now
+    end
+    meter.avg = (meter.avg or 0) + (rawLoud - (meter.avg or 0)) * math.min(1, dt * 1.1)
     meter.prev = rawLoud
-    local loud = math.clamp(meter.low * .35 + meter.mid * .4 + meter.high * .25 + meter.beat * .18,
-        0,
-        1)
+    meter.lastLow = targetLow
+    meter.realSpectrum = hasSpectrum
+    local loud = math.clamp(meter.low * .35 + meter.mid * .4 + meter.high * .25 + meter.beat * .18, 0, 1)
+    if audioAnalysis.sections and sound.TimeLength > 0 then
+        local sectionIndex = math.clamp(math.floor(sound.TimePosition / sound.TimeLength * #audioAnalysis.sections) + 1, 1, #audioAnalysis.sections)
+        local sectionValue = audioAnalysis.sections[sectionIndex] or 0
+        loud = math.clamp(loud * (.82 + sectionValue * .42), 0, 1)
+    end
+    if __AuraFix_analysisMood and __AuraFix_analysisMood.Parent then
+        if not touched or not trackOK then
+            __AuraFix_analysisMood.Text = T('Waiting for a track')
+            __AuraFix_analysisBpm.Text = 'BPM  —'
+            tw(__AuraFix_analysisFill, {Size = UDim2.fromScale(0, 1)}, .25)
+        else
+            local mood = (loud > .56 or (meter.bpm and meter.bpm > 145) or meter.beat > .72) and 'Intense' or (loud < .17 and (not meter.bpm or meter.bpm < 112) and 'Calm' or 'Balanced')
+            local analysisLabel = audioAnalysis.state == 'complete' and 'Full track analyzed' or (audioAnalysis.state == 'analyzing' and 'Analyzing full track' or (audioAnalysis.realSpectrum and 'Live spectrum only' or 'Live signal only'))
+            __AuraFix_analysisMood.Text = T(mood) .. '  ·  ' .. T(analysisLabel)
+            local bpm = meter.bpm or audioAnalysis.bpm
+            __AuraFix_analysisBpm.Text = 'BPM  ' .. (bpm and ('~' .. tostring(bpm)) or '—')
+            __AuraFix_analysisFill.Size = UDim2.fromScale(math.clamp(audioAnalysis.state == 'complete' and (audioAnalysis.energy * .28 + loud * .72) or loud, 0, 1), 1)
+            local bandValues = {meter.low, meter.mid, meter.high}
+            for index, value in ipairs(bandValues) do
+                local fill = __AuraFix_bandFills and __AuraFix_bandFills[index]
+                if fill and fill.Parent then fill.Size = UDim2.fromScale(math.clamp(value, 0, 1), 1) end
+            end
+        end
+    end
+
 	
     if __AuraE.envOn and __AuraE.envPreset == 6 and __AuraE.envStrength > 0 then
         if __AuraE.envSkyIsActive and __AuraE.envSky.Parent == Lighting then
@@ -8371,55 +9147,88 @@ __AuraFix_selectTab(order[1], true)
 __AuraFixUtil.setOpen(false)
 
 local safeProfile = false
-local intro = __AuraFixUtil.new("Frame", {Name = "AuraWelcome", Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.bg, BackgroundTransparency = .04, Active = true, ZIndex = 300}, gui)
-local introGradient = __AuraFixUtil.new("UIGradient", {Rotation = 35, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C.bg), ColorSequenceKeypoint.new(.55, C.bar), ColorSequenceKeypoint.new(1, C.bg)})}, intro)
-local introGlow = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(440, 440), BackgroundColor3 = accent, BackgroundTransparency = .94, ZIndex = 300}, intro)
-__AuraFixUtil.round(introGlow, 220)
-local introGlowScale = __AuraFixUtil.new("UIScale", {Scale = .82}, introGlow)
-TS:Create(introGlowScale, TweenInfo.new(4, EASE.Sine, DIR.InOut, -1, true), {Scale = 1.08}):Play()
-local introCard = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(420, 360), BackgroundColor3 = C.bar, BackgroundTransparency = .035, ZIndex = 301}, intro)
-__AuraFixUtil.round(introCard, 18)
-__AuraFixUtil.stroke(introCard, 1.2, accent, .42)
-local introScale = __AuraFixUtil.new("UIScale", {Scale = math.clamp(math.min((vp.X - 24) / 420, (vp.Y - 24) / 360), .68, 1)}, introCard)
-local introTopLine = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(22, 20), Size = UDim2.fromOffset(34, 3), BackgroundColor3 = accent, ZIndex = 302}, introCard)
+local intro = __AuraFixUtil.new("Frame", {Name = "AuraWelcome", Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.bg, BackgroundTransparency = .015, Active = true, ZIndex = 300}, gui)
+local introGradient = __AuraFixUtil.new("UIGradient", {Rotation = 32, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C.bg), ColorSequenceKeypoint.new(.46, C.bar), ColorSequenceKeypoint.new(1, C.bg)})}, intro)
+TS:Create(introGradient, TweenInfo.new(28, EASE.Linear, DIR.InOut, -1), {Rotation = 392}):Play()
+local introGlow = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .48), Size = UDim2.fromOffset(560, 560), BackgroundColor3 = accent, BackgroundTransparency = .962, ZIndex = 300}, intro)
+__AuraFixUtil.round(introGlow, 300)
+__AuraFixUtil.new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, .12), NumberSequenceKeypoint.new(1, 1)})}, introGlow)
+local introGlowScale = __AuraFixUtil.new("UIScale", {Scale = .84}, introGlow)
+TS:Create(introGlowScale, TweenInfo.new(5.5, EASE.Sine, DIR.InOut, -1, true), {Scale = 1.12}):Play()
+local introOrbit = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .48), Size = UDim2.fromOffset(310, 310), BackgroundTransparency = 1, ZIndex = 300}, intro)
+__AuraFixUtil.round(introOrbit, 170)
+local introOrbitStroke = __AuraFixUtil.stroke(introOrbit, 1, accent, .86)
+TS:Create(introOrbit, TweenInfo.new(42, EASE.Linear, DIR.InOut, -1), {Rotation = 360}):Play()
+TS:Create(introOrbitStroke, TweenInfo.new(4.2, EASE.Sine, DIR.InOut, -1, true), {Transparency = .72, Thickness = 1.5}):Play()
+local introOrbitInner = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .48), Size = UDim2.fromOffset(230, 230), BackgroundTransparency = 1, ZIndex = 300}, intro)
+__AuraFixUtil.round(introOrbitInner, 130)
+__AuraFixUtil.stroke(introOrbitInner, 1, themes.aura.softBlue, .9)
+TS:Create(introOrbitInner, TweenInfo.new(32, EASE.Linear, DIR.InOut, -1), {Rotation = -360}):Play()
+for i = 1, 18 do
+    local starSize = i % 5 == 0 and 3 or 2
+    local star = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale((i * .173) % .94 + .03, (i * .293) % .9 + .05), Size = UDim2.fromOffset(starSize, starSize), BackgroundColor3 = i % 2 == 0 and accent or themes.aura.softBlue, BackgroundTransparency = .7, ZIndex = 300}, intro)
+    __AuraFixUtil.round(star, 4)
+    TS:Create(star, TweenInfo.new(3.5 + i % 5, EASE.Sine, DIR.InOut, -1, true), {Position = star.Position + UDim2.fromScale((i % 2 == 0 and .025 or -.025), -.055), BackgroundTransparency = .94, Size = UDim2.fromOffset(starSize + 1, starSize + 1)}):Play()
+end
+local introCard = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .515), Size = UDim2.fromOffset(420, 376), BackgroundColor3 = C.bar, BackgroundTransparency = .07, ZIndex = 301}, intro)
+__AuraFixUtil.round(introCard, 20)
+local introCardStroke = __AuraFixUtil.stroke(introCard, 1.25, accent, .38)
+local introCardGradient = __AuraFixUtil.new("UIGradient", {Rotation = 115, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C.card2), ColorSequenceKeypoint.new(.5, C.bar), ColorSequenceKeypoint.new(1, C.bg)})}, introCard)
+local introScale = __AuraFixUtil.new("UIScale", {Scale = math.min(math.clamp(math.min((vp.X - 24) / 420, (vp.Y - 24) / 376), .62, 1), .94)}, introCard)
+local introTopLine = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(24, 22), Size = UDim2.fromOffset(42, 2), BackgroundColor3 = accent, ZIndex = 302}, introCard)
 __AuraFixUtil.round(introTopLine, 2)
-local introBrand = __AuraFixUtil.lbl(introCard, "AURA", 32, WHITE, {Position = UDim2.fromOffset(22, 42), Size = UDim2.new(1, -44, 0, 42), Font = Enum.Font.GothamBlack, ZIndex = 302})
-local introBrandGradient = __AuraFixUtil.new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, accent), ColorSequenceKeypoint.new(.5, WHITE), ColorSequenceKeypoint.new(1, accent)})}, introBrand)
-local introKicker = __AuraFixUtil.lbl(introCard, "AURA / INTERFACE", 9, C.sub, {Position = UDim2.fromOffset(24, 85), Size = UDim2.new(1, -48, 0, 16), Font = Enum.Font.GothamBold, ZIndex = 302})
-local introTitle = __AuraFixUtil.lbl(introCard, "Loading interface", 13, C.text, {Position = UDim2.fromOffset(24, 124), Size = UDim2.new(1, -48, 0, 22), ZIndex = 302})
-local introLineBg = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(24, 158), Size = UDim2.new(1, -48, 0, 3), BackgroundColor3 = C.card2, ZIndex = 302}, introCard)
-__AuraFixUtil.round(introLineBg, 2)
+local introBrand = __AuraFixUtil.lbl(introCard, "AURA", 36, WHITE, {TextTransparency = 1, AnchorPoint = Vector2.new(.5, 0), Position = UDim2.new(.5, 0, 0, 72), Size = UDim2.new(1, -48, 0, 48), Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 302})
+local introBrandGradient = __AuraFixUtil.new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, themes.aura.softBlue), ColorSequenceKeypoint.new(.48, WHITE), ColorSequenceKeypoint.new(1, accent)})}, introBrand)
+TS:Create(introBrandGradient, TweenInfo.new(8, EASE.Linear, DIR.InOut, -1), {Rotation = 360}):Play()
+local introBrandStroke = __AuraFixUtil.new("UIStroke", {Color = accent, Thickness = 1, Transparency = .9}, introBrand)
+local introKicker = __AuraFixUtil.lbl(introCard, "AURA / INTERFACE", 9, C.sub, {TextTransparency = 1, AnchorPoint = Vector2.new(.5, 0), Position = UDim2.new(.5, 0, 0, 124), Size = UDim2.new(1, -48, 0, 16), Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 302})
+local introTitle = __AuraFixUtil.lbl(introCard, "Loading interface", 13, C.text, {TextTransparency = 1, AnchorPoint = Vector2.new(.5, 0), Position = UDim2.new(.5, 0, 0, 174), Size = UDim2.new(1, -48, 0, 22), TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 302})
+local introLineBg = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(46, 214), Size = UDim2.new(1, -92, 0, 3), BackgroundColor3 = C.card2, ZIndex = 302}, introCard)
+__AuraFixUtil.round(introLineBg, 3)
 local introLine = __AuraFixUtil.new("Frame", {Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = accent, ZIndex = 303}, introLineBg)
-__AuraFixUtil.round(introLine, 2)
-local introFoot = __AuraFixUtil.lbl(introCard, "01  —  03", 9, C.sub, {Position = UDim2.new(0, 24, 1, -35), Size = UDim2.new(1, -48, 0, 14), ZIndex = 302})
-local introWelcome = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(0, 0), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 302}, introCard)
+__AuraFixUtil.round(introLine, 3)
+__AuraFixUtil.new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, themes.aura.softBlue), ColorSequenceKeypoint.new(1, accent)})}, introLine)
+local introLineGlow = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.new(1, 0, .5, 0), Size = UDim2.fromOffset(12, 12), BackgroundColor3 = WHITE, BackgroundTransparency = .25, ZIndex = 304}, introLine)
+__AuraFixUtil.round(introLineGlow, 8)
+local introFoot = __AuraFixUtil.lbl(introCard, "01  —  03", 9, C.sub, {TextTransparency = 1, Position = UDim2.new(0, 46, 0, 234), Size = UDim2.new(1, -92, 0, 14), TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 302})
+local introWelcome = __AuraFixUtil.new("CanvasGroup", {Position = UDim2.fromOffset(0, 0), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1, Visible = false, ZIndex = 302}, introCard)
 local welcomeTitle = __AuraFixUtil.lbl(introWelcome, "Welcome to AURA", 21, C.text, {Position = UDim2.fromOffset(24, 44), Size = UDim2.new(1, -48, 0, 32), Font = Enum.Font.GothamBold, ZIndex = 303})
 local welcomeSub = __AuraFixUtil.lbl(introWelcome, "A calmer, cleaner control space.", 11, C.sub, {Position = UDim2.fromOffset(24, 77), Size = UDim2.new(1, -48, 0, 20), ZIndex = 303})
-local chooseTitle = __AuraFixUtil.lbl(introWelcome, "Choose your experience", 10, C.sub, {Position = UDim2.fromOffset(24, 103), Size = UDim2.new(1, -48, 0, 18), Font = Enum.Font.GothamBold, ZIndex = 303})
+local chooseTitle = __AuraFixUtil.lbl(introWelcome, "Choose your experience", 10, accent, {Position = UDim2.fromOffset(24, 105), Size = UDim2.new(1, -48, 0, 18), Font = Enum.Font.GothamBold, ZIndex = 303})
 local function profileCard(y, titleText, descText, tagText, accentColor)
-    local card = __AuraFixUtil.new("TextButton", {Position = UDim2.fromOffset(22, y), Size = UDim2.new(1, -44, 0, 82), BackgroundColor3 = C.card, AutoButtonColor = false, Text = "", ZIndex = 303}, introWelcome)
-    __AuraFixUtil.round(card, 11)
-    local stroke = __AuraFixUtil.stroke(card, 1, accentColor, .52)
-    local tag = __AuraFixUtil.lbl(card, tagText, 9, accentColor, {Position = UDim2.fromOffset(13, 9), Size = UDim2.new(1, -26, 0, 14), Font = Enum.Font.GothamBold, ZIndex = 304})
-    local title = __AuraFixUtil.lbl(card, titleText, 13, C.text, {Position = UDim2.fromOffset(13, 25), Size = UDim2.new(1, -26, 0, 19), Font = Enum.Font.GothamBold, ZIndex = 304})
-    local desc = __AuraFixUtil.lbl(card, descText, 9, C.sub, {Position = UDim2.fromOffset(13, 47), Size = UDim2.new(1, -26, 0, 28), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.None, ZIndex = 304})
-    cn(card.MouseEnter, function() tw(card, {BackgroundColor3 = C.card2}, .18); tw(stroke, {Transparency = .12}, .18) end)
-    cn(card.MouseLeave, function() tw(card, {BackgroundColor3 = C.card}, .2); tw(stroke, {Transparency = .52}, .2) end)
+    local card = __AuraFixUtil.new("TextButton", {Position = UDim2.fromOffset(22, y), Size = UDim2.new(1, -44, 0, 82), BackgroundColor3 = C.card, BackgroundTransparency = .06, AutoButtonColor = false, Text = "", ZIndex = 303}, introWelcome)
+    __AuraFixUtil.round(card, 12)
+    local stroke = __AuraFixUtil.stroke(card, 1.1, accentColor, .48)
+    local edge = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(0, 10), Size = UDim2.fromOffset(2, 62), BackgroundColor3 = accentColor, BackgroundTransparency = .08, ZIndex = 304}, card)
+    __AuraFixUtil.round(edge, 2)
+    local tag = __AuraFixUtil.lbl(card, tagText, 9, accentColor, {Position = UDim2.fromOffset(14, 9), Size = UDim2.new(1, -42, 0, 14), Font = Enum.Font.GothamBold, ZIndex = 304})
+    local title = __AuraFixUtil.lbl(card, titleText, 13, C.text, {Position = UDim2.fromOffset(14, 25), Size = UDim2.new(1, -42, 0, 19), Font = Enum.Font.GothamBold, ZIndex = 304})
+    local desc = __AuraFixUtil.lbl(card, descText, 9, C.sub, {Position = UDim2.fromOffset(14, 47), Size = UDim2.new(1, -42, 0, 28), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.None, ZIndex = 304})
+    local arrow = __AuraFixUtil.lbl(card, "›", 22, accentColor, {AnchorPoint = Vector2.new(1, .5), Position = UDim2.new(1, -10, .5, 0), Size = UDim2.fromOffset(20, 28), Font = Enum.Font.GothamMedium, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 304})
+    cn(card.MouseEnter, function() tw(card, {BackgroundColor3 = C.card2, BackgroundTransparency = 0}, .2); tw(stroke, {Transparency = .12, Thickness = 1.5}, .2); tw(arrow, {Position = UDim2.new(1, -6, .5, 0)}, .2) end)
+    cn(card.MouseLeave, function() tw(card, {BackgroundColor3 = C.card, BackgroundTransparency = .06}, .24); tw(stroke, {Transparency = .48, Thickness = 1.1}, .24); tw(arrow, {Position = UDim2.new(1, -10, .5, 0)}, .24) end)
+    cn(card.Activated, function() tw(card, {BackgroundColor3 = C.card2}, .12); tw(stroke, {Transparency = 0, Thickness = 1.8}, .12) end)
     return card
 end
-local safeCard = profileCard(126, "SAFE VERSION", "A focused set of music, effects and visual customization. No ESP, aim tools or movement exploits.", "01  /  RECOMMENDED", C.good)
-local fullCard = profileCard(218, "FULL VERSION", "All available tabs and features, including advanced player and combat tools.", "02  /  UNRESTRICTED", accent)
-local welcomeFoot = __AuraFixUtil.lbl(introWelcome, "Your choice is saved in the local config.", 9, C.sub, {Position = UDim2.fromOffset(24, 314), Size = UDim2.new(1, -48, 0, 16), ZIndex = 303})
+local safeCard = profileCard(132, "SAFE VERSION", "A focused set of music, effects and visual customization. No ESP, aim tools or movement exploits.", "01  /  RECOMMENDED", C.good)
+local fullCard = profileCard(222, "FULL VERSION", "All available tabs and features, including advanced player and combat tools.", "02  /  UNRESTRICTED", accent)
+local welcomeFoot = __AuraFixUtil.lbl(introWelcome, "Your choice is saved in the local config.", 9, C.sub, {Position = UDim2.fromOffset(24, 326), Size = UDim2.new(1, -48, 0, 16), ZIndex = 303})
 local languageBar = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -22, 0, 18), Size = UDim2.fromOffset(104, 24), BackgroundTransparency = 1, ZIndex = 304}, introCard)
 local refreshWelcomeLanguage
 for index, code in ipairs({"EN", "RU", "ES"}) do
     local activeCode = lang == "English" and "EN" or (lang == "Русский" and "RU" or "ES")
     local langButton = __AuraFixUtil.new("TextButton", {Position = UDim2.fromOffset((index - 1) * 35, 0), Size = UDim2.fromOffset(31, 22), BackgroundColor3 = C.card2, Text = code, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = code == activeCode and WHITE or C.sub, AutoButtonColor = false, ZIndex = 305}, languageBar)
-    __AuraFixUtil.round(langButton, 6)
+    __AuraFixUtil.round(langButton, 7)
+    local langStroke = __AuraFixUtil.stroke(langButton, 1, accent, code == activeCode and .25 or .8)
     cn(langButton.Activated, function()
         setLang(index == 1 and 2 or (index == 2 and 1 or 3))
         for _, item in ipairs(languageBar:GetChildren()) do
-            if item:IsA("TextButton") then item.TextColor3 = item == langButton and WHITE or C.sub end
+            if item:IsA("TextButton") then
+                local selected = item == langButton
+                tw(item, {TextColor3 = selected and WHITE or C.sub, BackgroundColor3 = selected and C.card3 or C.card2}, .2)
+                local stroke = item:FindFirstChildOfClass("UIStroke")
+                if stroke then tw(stroke, {Transparency = selected and .25 or .8}, .2) end
+            end
         end
         refreshWelcomeLanguage()
     end)
@@ -8536,7 +9345,7 @@ local function refreshDeviceLayout()
     startPos = UDim2.new(.5, 0, 0, math.max(6, (viewport.Y - WIN_H * baseScale) / 2))
     holder.Position = startPos
     if intro.Parent then
-        introScale.Scale = math.clamp(math.min((viewport.X - 24) / 420, (viewport.Y - 24) / 360), .62, 1)
+        introScale.Scale = math.clamp(math.min((viewport.X - 24) / 420, (viewport.Y - 24) / 376), .62, 1)
     end
 end
 local activeLayoutCamera
@@ -8551,14 +9360,23 @@ cn(workspace:GetPropertyChangedSignal("CurrentCamera"), watchLayoutCamera)
 watchLayoutCamera()
 
 introTitle.Text = T("Loading interface")
-TS:Create(introLine, TweenInfo.new(1.35, EASE.Quint, DIR.Out), {Size = UDim2.new(1, 0, 1, 0)}):Play()
-TS:Create(introBrand, TweenInfo.new(.8, EASE.Quint, DIR.Out), {TextTransparency = 0}):Play()
-task.delay(1.45, function()
+introCard.BackgroundTransparency = .12
+introScale.Scale = math.min(introScale.Scale, .91)
+TS:Create(introCard, TweenInfo.new(.72, EASE.Quint, DIR.Out), {Position = UDim2.fromScale(.5, .5), BackgroundTransparency = .035}):Play()
+TS:Create(introCardStroke, TweenInfo.new(.9, EASE.Quint, DIR.Out), {Transparency = .2, Thickness = 1.5}):Play()
+TS:Create(introScale, TweenInfo.new(.9, EASE.Back, DIR.Out), {Scale = math.min(math.clamp(math.min((vp.X - 24) / 420, (vp.Y - 24) / 376), .62, 1), .96)}):Play()
+TS:Create(introLine, TweenInfo.new(1.48, EASE.Quint, DIR.Out), {Size = UDim2.new(1, 0, 1, 0)}):Play()
+TS:Create(introBrand, TweenInfo.new(.95, EASE.Quint, DIR.Out), {TextTransparency = 0}):Play()
+TS:Create(introBrandStroke, TweenInfo.new(1.1, EASE.Quint, DIR.Out), {Transparency = .72}):Play()
+TS:Create(introKicker, TweenInfo.new(.8, EASE.Quint, DIR.Out), {TextTransparency = 0}):Play()
+TS:Create(introTitle, TweenInfo.new(.9, EASE.Quint, DIR.Out), {TextTransparency = 0}):Play()
+TS:Create(introFoot, TweenInfo.new(.9, EASE.Quint, DIR.Out), {TextTransparency = 0}):Play()
+task.delay(1.7, function()
     if not intro.Parent then return end
-    introTitle.Text = T("Welcome to AURA")
-    introFoot.Text = "02  —  03"
     introWelcome.Visible = true
-    introBrand.TextSize = 22
+    introWelcome.GroupTransparency = 1
+    introBrand.TextSize = 21
+    introBrand.TextXAlignment = Enum.TextXAlignment.Left
     introBrand.Position = UDim2.fromOffset(22, 8)
     introBrand.Size = UDim2.fromOffset(120, 30)
     introTopLine.Visible = false
@@ -8566,7 +9384,10 @@ task.delay(1.45, function()
     introTitle.Visible = false
     introLineBg.Visible = false
     introFoot.Visible = false
-    TS:Create(introScale, TweenInfo.new(.42, EASE.Back, DIR.Out), {Scale = math.clamp(math.min((vp.X - 24) / 420, (vp.Y - 24) / 360), .68, 1)}):Play()
+    introBrandGradient.Rotation = 0
+    TS:Create(introWelcome, TweenInfo.new(.72, EASE.Quint, DIR.Out), {GroupTransparency = 0}):Play()
+    TS:Create(introScale, TweenInfo.new(.65, EASE.Quint, DIR.Out), {Scale = math.min(math.clamp(math.min((vp.X - 24) / 420, (vp.Y - 24) / 376), .62, 1), .96)}):Play()
+    TS:Create(introCardStroke, TweenInfo.new(.8, EASE.Quint, DIR.Out), {Transparency = .34, Thickness = 1.2}):Play()
     refreshWelcomeLanguage()
 end)
 __AuraFixUtil.toast("AURA загружено")
