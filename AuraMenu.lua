@@ -931,6 +931,39 @@ EN["BPM"] = "BPM"; RU["BPM"] = "BPM"; ES["BPM"] = "BPM"
 EN["LIVE SPECTRUM"] = "LIVE SPECTRUM"; RU["LIVE SPECTRUM"] = "СПЕКТР В РЕАЛЬНОМ ВРЕМЕНИ"; ES["LIVE SPECTRUM"] = "ESPECTRO EN VIVO"
 EN["LEVEL RESPONSE"] = "LEVEL RESPONSE"; RU["LEVEL RESPONSE"] = "РЕАКЦИЯ НА ГРОМКОСТЬ"; ES["LEVEL RESPONSE"] = "RESPUESTA DE NIVEL"
 
+EN["WIDGETS"] = "WIDGETS"; RU["WIDGETS"] = "ВИДЖЕТЫ"; ES["WIDGETS"] = "WIDGETS"
+EN["AURA / YOUR SPACE"] = "AURA / YOUR SPACE"; RU["AURA / YOUR SPACE"] = "AURA / ТВОЁ ПРОСТРАНСТВО"; ES["AURA / YOUR SPACE"] = "AURA / TU ESPACIO"
+EN["AURA Identity"] = "AURA Identity"; RU["AURA Identity"] = "Идентичность AURA"; ES["AURA Identity"] = "Identidad AURA"
+EN["AURA Signal Found"] = "AURA Signal Found"; RU["AURA Signal Found"] = "Сигнал AURA найден"; ES["AURA Signal Found"] = "Señal AURA encontrada"
+EN["You found a little secret. Welcome to the quiet side of AURA."] = "You found a little secret. Welcome to the quiet side of AURA."; RU["You found a little secret. Welcome to the quiet side of AURA."] = "Ты нашёл маленький секрет. Добро пожаловать на тихую сторону AURA."; ES["You found a little secret. Welcome to the quiet side of AURA."] = "Encontraste un pequeño secreto. Bienvenido al lado tranquilo de AURA."
+EN["Afterglow Unlocked"] = "Afterglow Unlocked"; RU["Afterglow Unlocked"] = "Скрытый режим найден"; ES["Afterglow Unlocked"] = "Resplandor secreto desbloqueado"
+EN["A little extra light, just for those who notice the details."] = "A little extra light, just for those who notice the details."; RU["A little extra light, just for those who notice the details."] = "Немного дополнительного света — для тех, кто замечает детали."; ES["A little extra light, just for those who notice the details."] = "Un poco de luz extra para quienes notan los detalles."
+EN["LOCAL TIME"] = "LOCAL TIME"; RU["LOCAL TIME"] = "МЕСТНОЕ ВРЕМЯ"; ES["LOCAL TIME"] = "HORA LOCAL"
+EN["NOW PLAYING"] = "NOW PLAYING"; RU["NOW PLAYING"] = "СЕЙЧАС ИГРАЕТ"; ES["NOW PLAYING"] = "REPRODUCIENDO"
+EN["PERFORMANCE"] = "PERFORMANCE"; RU["PERFORMANCE"] = "ПРОИЗВОДИТЕЛЬНОСТЬ"; ES["PERFORMANCE"] = "RENDIMIENTO"
+EN["ACTIVE THEME"] = "ACTIVE THEME"; RU["ACTIVE THEME"] = "ТЕКУЩАЯ ТЕМА"; ES["ACTIVE THEME"] = "TEMA ACTUAL"
+EN["ACTIVE PROFILE"] = "ACTIVE PROFILE"; RU["ACTIVE PROFILE"] = "АКТИВНЫЙ ПРОФИЛЬ"; ES["ACTIVE PROFILE"] = "PERFIL ACTIVO"
+EN["SESSION"] = "SESSION"; RU["SESSION"] = "СЕАНС"; ES["SESSION"] = "SESIÓN"
+EN["DEVICE CLOCK"] = "DEVICE CLOCK"; RU["DEVICE CLOCK"] = "ЧАСЫ УСТРОЙСТВА"; ES["DEVICE CLOCK"] = "RELOJ DEL DISPOSITIVO"
+EN["TRACK STATUS"] = "TRACK STATUS"; RU["TRACK STATUS"] = "СОСТОЯНИЕ ТРЕКА"; ES["TRACK STATUS"] = "ESTADO DE LA PISTA"
+EN["FPS / NETWORK"] = "FPS / NETWORK"; RU["FPS / NETWORK"] = "FPS / СЕТЬ"; ES["FPS / RED"] = "FPS / RED"
+EN["CURRENT APPEARANCE"] = "CURRENT APPEARANCE"; RU["CURRENT APPEARANCE"] = "ТЕКУЩЕЕ ОФОРМЛЕНИЕ"; ES["CURRENT APPEARANCE"] = "ASPECTO ACTUAL"
+EN["SAFE EXPERIENCE"] = "SAFE EXPERIENCE"; RU["SAFE EXPERIENCE"] = "БЕЗОПАСНЫЙ РЕЖИМ"; ES["SAFE EXPERIENCE"] = "MODO SEGURO"
+EN["FULL EXPERIENCE"] = "FULL EXPERIENCE"; RU["FULL EXPERIENCE"] = "ПОЛНЫЙ РЕЖИМ"; ES["FULL EXPERIENCE"] = "MODO COMPLETO"
+EN["TIME SINCE LAUNCH"] = "TIME SINCE LAUNCH"; RU["TIME SINCE LAUNCH"] = "ВРЕМЯ С ЗАПУСКА"; ES["TIME SINCE LAUNCH"] = "TIEMPO DESDE EL INICIO"
+EN["ADD WIDGET"] = "ADD WIDGET"; RU["ADD WIDGET"] = "ДОБАВИТЬ ВИДЖЕТ"; ES["ADD WIDGET"] = "AÑADIR WIDGET"
+EN["DONE"] = "DONE"; RU["DONE"] = "ГОТОВО"; ES["DONE"] = "LISTO"
+EN["Choose widgets for your dashboard"] = "Choose widgets for your dashboard"; RU["Choose widgets for your dashboard"] = "Выбери виджеты для своей панели"; ES["Choose widgets for your dashboard"] = "Elige widgets para tu panel"
+EN["All widgets are already visible"] = "All widgets are already visible"; RU["All widgets are already visible"] = "Все виджеты уже отображаются"; ES["All widgets are already visible"] = "Todos los widgets ya están visibles"
+EN["Nothing playing"] = "Nothing playing"; RU["Nothing playing"] = "Ничего не играет"; ES["Nothing playing"] = "Nada se está reproduciendo"
+EN["PLAYING"] = "PLAYING"; RU["PLAYING"] = "ВОСПРОИЗВЕДЕНИЕ"; ES["PLAYING"] = "REPRODUCIENDO"
+EN["PAUSED"] = "PAUSED"; RU["PAUSED"] = "ПАУЗА"; ES["PAUSED"] = "EN PAUSA"
+EN["STOPPED"] = "STOPPED"; RU["STOPPED"] = "ОСТАНОВЛЕНО"; ES["STOPPED"] = "DETENIDO"
+EN["SAFE"] = "SAFE"; RU["SAFE"] = "БЕЗОПАСНЫЙ"; ES["SAFE"] = "SEGURO"
+EN["FULL"] = "FULL"; RU["FULL"] = "ПОЛНЫЙ"; ES["FULL"] = "COMPLETO"
+EN["AURA / PERSONAL SPACE"] = "AURA / PERSONAL SPACE"; RU["AURA / PERSONAL SPACE"] = "AURA / ЛИЧНОЕ ПРОСТРАНСТВО"; ES["AURA / PERSONAL SPACE"] = "AURA / ESPACIO PERSONAL"
+EN["AURA signature"] = "AURA signature"; RU["AURA signature"] = "Фирменный звук AURA"; ES["AURA signature"] = "Firma sonora de AURA"
+
 local function T(s)
     if lang == "English" then return EN[s] or s end
     if lang == "Español" then return ES[s] or EN[s] or s end
@@ -1202,6 +1235,8 @@ function __AuraFixUtil.saveCfg()
 	    HttpService:JSONEncode(cfg)) end)
 end
 __AuraFixUtil.loadCfg()
+if type(cfg.widgets) ~= "table" then cfg.widgets = {} end
+if type(cfg.widgetOrder) ~= "table" then cfg.widgetOrder = {} end
 themeId = themes[cfg.theme] and cfg.theme or "aura"
 for key, value in pairs(themes[themeId]) do
     if key ~= "name" and key ~= "accent" and C[key] ~= nil then C[key] = value end
@@ -1974,6 +2009,16 @@ __AuraFixUtil.loop(__AuraFixUtil.grad(title,
     {Offset = Vector2.new(.5,
     0)},
     1.8)
+title.Active = true
+local brandDivider = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(65, 9), Size = UDim2.fromOffset(1, 18), BackgroundColor3 = C.border, BackgroundTransparency = .25}, top)
+local brandTag = __AuraFixUtil.lbl(top, "AURA / PERSONAL SPACE", 6, C.sub, {Position = UDim2.fromOffset(72, 1), Size = UDim2.fromOffset(112, TOP - 2), Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left})
+bind(brandTag, "AURA / PERSONAL SPACE")
+brandTag.TextTransparency = .08
+brandTag.Active = true
+local brandDot = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(72, TOP - 7), Size = UDim2.fromOffset(3, 3), BackgroundColor3 = accent, BackgroundTransparency = .08}, top)
+__AuraFixUtil.round(brandDot, 3)
+local brandDotScale = __AuraFixUtil.new("UIScale", {Scale = 1}, brandDot)
+TS:Create(brandDotScale, TweenInfo.new(1.4, EASE.Sine, DIR.InOut, -1, true), {Scale = 1.8}):Play()
 local line = __AuraFixUtil.new("Frame",
     {Position = UDim2.new(0,
     0,
@@ -2006,7 +2051,7 @@ local miniF = __AuraFixUtil.new("Frame",
     AnchorPoint = Vector2.new(1,
     .5),
     Position = UDim2.new(1,
-    -122,
+    -188,
     .5,
     0),
     Size = UDim2.fromOffset(16,
@@ -8732,6 +8777,8 @@ for i, name in ipairs(order) do
 	end)
 end
 
+local __AuraFix_updatesPanel
+local __AuraFix_widgetPanel
 local __AuraFix_searchButton = __AuraFixUtil.topBtn("⌕", 3)
 local __AuraFix_searchPanel = __AuraFixUtil.new("Frame", {Position = CPOS, Size = UDim2.new(1, -SB - 18, 1, -TOP - 14), BackgroundColor3 = C.bg, BackgroundTransparency = .02, Visible = false, ZIndex = 50}, main)
 __AuraFixUtil.round(__AuraFix_searchPanel, 9)
@@ -8803,6 +8850,8 @@ end
 cn(__AuraFix_searchInput:GetPropertyChangedSignal("Text"), function() __AuraFix_runSearch(__AuraFix_searchInput.Text) end)
 cn(__AuraFix_searchClose.Activated, function() __AuraFix_searchPanel.Visible = false end)
 cn(__AuraFix_searchButton.Activated, function()
+    __AuraFix_widgetPanel.Visible = false
+    __AuraFix_updatesPanel.Visible = false
     __AuraFix_searchPanel.Visible = not __AuraFix_searchPanel.Visible
     if __AuraFix_searchPanel.Visible then
         __AuraFix_searchInput.Text = ""
@@ -8816,7 +8865,7 @@ local __AuraFix_updatesBadge = __AuraFixUtil.new("TextLabel", {AnchorPoint = Vec
 __AuraFixUtil.round(__AuraFix_updatesBadge, 5)
 bind(__AuraFix_updatesBadge, "NEW")
 __AuraFixUtil.acc(__AuraFix_updatesBadge, "BackgroundColor3")
-local __AuraFix_updatesPanel = __AuraFixUtil.new("Frame", {Name = "ReleaseNotes", Position = CPOS, Size = UDim2.new(1, -SB - 18, 1, -TOP - 14), BackgroundColor3 = C.bg, BackgroundTransparency = .015, Visible = false, ZIndex = 60}, main)
+__AuraFix_updatesPanel = __AuraFixUtil.new("Frame", {Name = "ReleaseNotes", Position = CPOS, Size = UDim2.new(1, -SB - 18, 1, -TOP - 14), BackgroundColor3 = C.bg, BackgroundTransparency = .015, Visible = false, ZIndex = 60}, main)
 __AuraFixUtil.round(__AuraFix_updatesPanel, 10)
 local __AuraFix_updatesStroke = __AuraFixUtil.stroke(__AuraFix_updatesPanel, 1, accent, .25)
 __AuraFixUtil.acc(__AuraFix_updatesStroke, "Color")
@@ -8835,11 +8884,322 @@ bind(__AuraFix_releaseBody, "There will be something here in the future")
 cn(__AuraFix_updatesClose.Activated, function() tw(__AuraFix_updatesPanel, {BackgroundTransparency = 1}, .16); task.delay(.17, function() __AuraFix_updatesPanel.Visible = false; __AuraFix_updatesPanel.BackgroundTransparency = .015 end) end)
 cn(__AuraFix_updatesButton.Activated, function()
     __AuraFix_searchPanel.Visible = false
+    __AuraFix_widgetPanel.Visible = false
     __AuraFix_updatesPanel.Visible = not __AuraFix_updatesPanel.Visible
     if __AuraFix_updatesPanel.Visible then
         __AuraFix_updatesPanel.BackgroundTransparency = 1
         tw(__AuraFix_updatesPanel, {BackgroundTransparency = .015}, .22, EASE.Quint)
         tw(__AuraFix_updatesPanel, {Position = CPOS + UDim2.fromOffset(0, 0)}, .28, EASE.Back)
+    end
+end)
+
+local __AuraFix_widgetButton = __AuraFixUtil.topBtn("▦", 5)
+__AuraFix_widgetButton.Name = "WidgetDashboardButton"
+__AuraFix_widgetButton:SetAttribute("AuraHint", "WIDGETS")
+__AuraFixUtil.acc(__AuraFix_widgetButton, "TextColor3")
+__AuraFix_widgetPanel = __AuraFixUtil.new("Frame", {Name = "WidgetDashboard", Position = CPOS, Size = UDim2.new(1, -SB - 18, 1, -TOP - 14), BackgroundColor3 = C.bg, BackgroundTransparency = .015, Visible = false, ZIndex = 70}, main)
+__AuraFixUtil.round(__AuraFix_widgetPanel, 10)
+local __AuraFix_widgetStroke = __AuraFixUtil.stroke(__AuraFix_widgetPanel, 1, accent, .28)
+__AuraFixUtil.acc(__AuraFix_widgetStroke, "Color")
+local __AuraFix_widgetTitle = __AuraFixUtil.lbl(__AuraFix_widgetPanel, "WIDGETS", 11, C.text, {Position = UDim2.fromOffset(11, 8), Size = UDim2.new(1, -72, 0, 18), Font = Enum.Font.GothamBlack, ZIndex = 71})
+bind(__AuraFix_widgetTitle, "WIDGETS")
+local __AuraFix_widgetSubtitle = __AuraFixUtil.lbl(__AuraFix_widgetPanel, "AURA / YOUR SPACE", 7, C.sub, {Position = UDim2.fromOffset(11, 26), Size = UDim2.new(1, -24, 0, 13), Font = Enum.Font.GothamBold, ZIndex = 71})
+bind(__AuraFix_widgetSubtitle, "AURA / YOUR SPACE")
+local __AuraFix_widgetClose = __AuraFixUtil.new("TextButton", {Text = "×", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6, 0, 4), Size = UDim2.fromOffset(27, 25), ZIndex = 72}, __AuraFix_widgetPanel)
+local __AuraFix_widgetGrid = __AuraFixUtil.new("ScrollingFrame", {Position = UDim2.fromOffset(8, 45), Size = UDim2.new(1, -16, 1, -88), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = accent, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 71}, __AuraFix_widgetPanel)
+local __AuraFix_widgetLayout = __AuraFixUtil.new("UIGridLayout", {CellSize = UDim2.new(.5, -5, 0, 76), CellPadding = UDim2.fromOffset(8, 8), SortOrder = Enum.SortOrder.LayoutOrder}, __AuraFix_widgetGrid)
+local __AuraFix_widgetFooter = __AuraFixUtil.new("TextButton", {Text = T("ADD WIDGET"), Font = Enum.Font.GothamBold, TextSize = 8, TextColor3 = WHITE, BackgroundColor3 = C.card2, AutoButtonColor = false, Position = UDim2.new(0, 8, 1, -35), Size = UDim2.new(1, -16, 0, 27), ZIndex = 72}, __AuraFix_widgetPanel)
+bind(__AuraFix_widgetFooter, "ADD WIDGET")
+__AuraFixUtil.round(__AuraFix_widgetFooter, 7)
+__AuraFixUtil.stroke(__AuraFix_widgetFooter, 1, accent, .42)
+__AuraFixUtil.acc(__AuraFix_widgetFooter, "TextColor3")
+local __AuraFix_widgetPicker = __AuraFixUtil.new("Frame", {Position = UDim2.fromOffset(7, 43), Size = UDim2.new(1, -14, 1, -50), BackgroundColor3 = C.bar, Visible = false, ZIndex = 75}, __AuraFix_widgetPanel)
+__AuraFixUtil.round(__AuraFix_widgetPicker, 8)
+__AuraFixUtil.stroke(__AuraFix_widgetPicker, 1, accent, .35)
+local __AuraFix_pickerTitle = __AuraFixUtil.lbl(__AuraFix_widgetPicker, "Choose widgets for your dashboard", 9, C.sub, {Position = UDim2.fromOffset(10, 8), Size = UDim2.new(1, -20, 0, 18), Font = Enum.Font.GothamMedium, ZIndex = 76})
+bind(__AuraFix_pickerTitle, "Choose widgets for your dashboard")
+local __AuraFix_pickerList = __AuraFixUtil.new("ScrollingFrame", {Position = UDim2.fromOffset(8, 31), Size = UDim2.new(1, -16, 1, -70), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 2, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ZIndex = 76}, __AuraFix_widgetPicker)
+__AuraFixUtil.new("UIListLayout", {Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder}, __AuraFix_pickerList)
+local __AuraFix_pickerDone = __AuraFixUtil.new("TextButton", {Text = T("DONE"), Font = Enum.Font.GothamBold, TextSize = 8, TextColor3 = WHITE, BackgroundColor3 = C.card2, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -8, 1, -7), Size = UDim2.fromOffset(74, 25), ZIndex = 77}, __AuraFix_widgetPicker)
+bind(__AuraFix_pickerDone, "DONE")
+__AuraFixUtil.round(__AuraFix_pickerDone, 7)
+__AuraFixUtil.acc(__AuraFix_pickerDone, "TextColor3")
+local __AuraFix_widgetDefs = {
+    {key = "clock", title = "LOCAL TIME", detail = "DEVICE CLOCK", page = "Система"},
+    {key = "music", title = "NOW PLAYING", detail = "TRACK STATUS", page = "Музыка"},
+    {key = "performance", title = "PERFORMANCE", detail = "FPS / NETWORK", page = "Система"},
+    {key = "theme", title = "ACTIVE THEME", detail = "CURRENT APPEARANCE", page = "Настройки"},
+    {key = "profile", title = "ACTIVE PROFILE", detail = "SAFE EXPERIENCE", page = "Настройки"},
+    {key = "session", title = "SESSION", detail = "TIME SINCE LAUNCH", page = "Система"}
+}
+local __AuraFix_widgetOrderMap = {}
+local __AuraFix_widgetKnown, __AuraFix_widgetNormalized = {}, {}
+for _, def in ipairs(__AuraFix_widgetDefs) do __AuraFix_widgetKnown[def.key] = true end
+for _, key in ipairs(cfg.widgetOrder) do
+    if __AuraFix_widgetKnown[key] and not __AuraFix_widgetOrderMap[key] then
+        __AuraFix_widgetNormalized[#__AuraFix_widgetNormalized + 1] = key
+        __AuraFix_widgetOrderMap[key] = #__AuraFix_widgetNormalized
+    end
+end
+for _, def in ipairs(__AuraFix_widgetDefs) do
+    if not __AuraFix_widgetOrderMap[def.key] then
+        __AuraFix_widgetNormalized[#__AuraFix_widgetNormalized + 1] = def.key
+        __AuraFix_widgetOrderMap[def.key] = #__AuraFix_widgetNormalized
+    end
+end
+cfg.widgetOrder = __AuraFix_widgetNormalized
+local __AuraFix_widgetCards = {}
+local __AuraFix_sessionStart = os.clock()
+local __AuraFix_widgetUpdateElapsed = 0
+local __AuraFix_widgetPickerRows = {}
+local __AuraFix_refreshWidgetCards
+local function __AuraFix_widgetValue(key)
+    if key == "clock" then
+        local ok, value = pcall(os.date, "%H:%M:%S")
+        return ok and value or "--:--:--", T("DEVICE CLOCK")
+    elseif key == "music" then
+        local current = ""
+        pcall(function() current = tostring(nameL.Text or "") end)
+        if not trackOK or current == "" then current = T("Nothing playing") end
+        local status = sound.IsPlaying and T("PLAYING") or (trackOK and sound.TimePosition > 0 and T("PAUSED") or T("STOPPED"))
+        return current, status
+    elseif key == "performance" then
+        local value = V.fps and tostring(fpsL.Text ~= "" and fpsL.Text or "-- FPS · -- ms") or "-- FPS · -- ms"
+        return value, T("FPS / NETWORK")
+    elseif key == "theme" then
+        return themes[themeId] and themes[themeId].name or "Aura Style", T("CURRENT APPEARANCE")
+    elseif key == "profile" then
+        return __AuraSafeMode and T("SAFE") or T("FULL"), __AuraSafeMode and T("SAFE EXPERIENCE") or T("FULL EXPERIENCE")
+    elseif key == "session" then
+        local elapsed = math.max(0, math.floor(os.clock() - __AuraFix_sessionStart))
+        return string.format("%02d:%02d:%02d", math.floor(elapsed / 3600), math.floor(elapsed / 60) % 60, elapsed % 60), T("TIME SINCE LAUNCH")
+    end
+    return "—", ""
+end
+local function __AuraFix_refreshWidgetPicker()
+    for _, child in ipairs(__AuraFix_pickerList:GetChildren()) do if child:IsA("GuiObject") then child:Destroy() end end
+    table.clear(__AuraFix_widgetPickerRows)
+    local count = 0
+    for _, def in ipairs(__AuraFix_widgetDefs) do
+        if cfg.widgets[def.key] == false then
+            count += 1
+            local row = __AuraFixUtil.new("TextButton", {Text = "+   " .. T(def.title), Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = C.text, TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.card, AutoButtonColor = false, Size = UDim2.new(1, -2, 0, 30), ZIndex = 77}, __AuraFix_pickerList)
+            trReg[#trReg + 1] = function() if row.Parent then row.Text = "+   " .. T(def.title) end end
+            __AuraFixUtil.round(row, 6)
+            __AuraFixUtil.new("UIPadding", {PaddingLeft = UDim.new(0, 10)}, row)
+            __AuraFix_widgetPickerRows[def.key] = row
+            cn(row.Activated, function()
+                cfg.widgets[def.key] = true
+                if not __AuraFix_widgetOrderMap[def.key] then
+                    cfg.widgetOrder[#cfg.widgetOrder + 1] = def.key
+                    __AuraFix_widgetOrderMap[def.key] = #cfg.widgetOrder
+                end
+                pcall(__AuraFixUtil.saveCfg)
+                __AuraFix_widgetPicker.Visible = false
+                __AuraFix_widgetGrid.Visible = true
+                __AuraFix_widgetFooter.Visible = true
+                if __AuraFix_refreshWidgetCards then __AuraFix_refreshWidgetCards() end
+                __AuraFix_refreshWidgetPicker()
+            end)
+        end
+    end
+    if count == 0 then
+        local empty = __AuraFixUtil.lbl(__AuraFix_pickerList, "All widgets are already visible", 9, C.sub, {Size = UDim2.new(1, -4, 0, 34), TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 77})
+        bind(empty, "All widgets are already visible")
+    end
+end
+__AuraFix_refreshWidgetCards = function()
+    for _, child in ipairs(__AuraFix_widgetGrid:GetChildren()) do
+        if child:IsA("GuiObject") and child ~= __AuraFix_widgetLayout then child:Destroy() end
+    end
+    table.clear(__AuraFix_widgetCards)
+    local order = 0
+    local orderedDefs = table.clone(__AuraFix_widgetDefs)
+    table.sort(orderedDefs, function(a, b) return (__AuraFix_widgetOrderMap[a.key] or 999) < (__AuraFix_widgetOrderMap[b.key] or 999) end)
+    for _, def in ipairs(orderedDefs) do
+        if cfg.widgets[def.key] ~= false then
+            order += 1
+            local card = __AuraFixUtil.new("TextButton", {Name = "Widget_" .. def.key, Text = "", AutoButtonColor = false, BackgroundColor3 = C.card, Size = UDim2.new(.5, -5, 0, 76), LayoutOrder = order, ZIndex = 72}, __AuraFix_widgetGrid)
+            __AuraFixUtil.round(card, 8)
+            local stroke = __AuraFixUtil.stroke(card, 1, accent, .78)
+            local label = __AuraFixUtil.lbl(card, T(def.title), 7, C.sub, {Position = UDim2.fromOffset(9, 8), Size = UDim2.new(1, -66, 0, 13), Font = Enum.Font.GothamBold, ZIndex = 73})
+            bind(label, def.title)
+            local value = __AuraFixUtil.lbl(card, "—", 13, C.text, {Position = UDim2.fromOffset(9, 25), Size = UDim2.new(1, -17, 0, 23), Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 73})
+            local detail = __AuraFixUtil.lbl(card, T(def.detail), 6, C.sub, {Position = UDim2.fromOffset(9, 52), Size = UDim2.new(1, -17, 0, 12), Font = Enum.Font.GothamMedium, ZIndex = 73})
+            bind(detail, def.detail)
+            local moveUp = __AuraFixUtil.new("TextButton", {Text = "↑", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -39, 0, 2), Size = UDim2.fromOffset(15, 17), ZIndex = 74}, card)
+            local moveDown = __AuraFixUtil.new("TextButton", {Text = "↓", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -22, 0, 2), Size = UDim2.fromOffset(15, 17), ZIndex = 74}, card)
+            local hide = __AuraFixUtil.new("TextButton", {Text = "×", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.sub, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -3, 0, 1), Size = UDim2.fromOffset(20, 20), ZIndex = 74}, card)
+            cn(moveUp.Activated, function() __AuraFix_reorderWidget(def.key, -1) end)
+            cn(moveDown.Activated, function() __AuraFix_reorderWidget(def.key, 1) end)
+            cn(hide.Activated, function()
+                cfg.widgets[def.key] = false
+                pcall(__AuraFixUtil.saveCfg)
+                __AuraFix_refreshWidgetCards()
+                __AuraFix_refreshWidgetPicker()
+            end)
+            cn(card.Activated, function()
+                if pages[def.page] and not pages[def.page]:GetAttribute("AuraModeHidden") then
+                    __AuraFix_widgetPanel.Visible = false
+                    __AuraFix_selectTab(def.page)
+                else
+                    __AuraFixUtil.toast(T("SAFE EXPERIENCE"), C.sub)
+                end
+            end)
+            __AuraFix_widgetCards[def.key] = {card = card, label = label, value = value, detail = detail, stroke = stroke, def = def}
+        end
+    end
+    __AuraFix_widgetGrid.CanvasSize = UDim2.fromOffset(0, __AuraFix_widgetLayout.AbsoluteContentSize.Y + 4)
+end
+local function __AuraFix_reorderWidget(key, delta)
+    local ordered = {}
+    for _, def in ipairs(__AuraFix_widgetDefs) do
+        if cfg.widgets[def.key] ~= false then ordered[#ordered + 1] = def.key end
+    end
+    table.sort(ordered, function(a, b) return (__AuraFix_widgetOrderMap[a] or 999) < (__AuraFix_widgetOrderMap[b] or 999) end)
+    local index
+    for i, value in ipairs(ordered) do if value == key then index = i break end end
+    local target = index and index + delta
+    if not target or target < 1 or target > #ordered then return end
+    ordered[index], ordered[target] = ordered[target], ordered[index]
+    cfg.widgetOrder = ordered
+    table.clear(__AuraFix_widgetOrderMap)
+    for i, value in ipairs(ordered) do __AuraFix_widgetOrderMap[value] = i end
+    pcall(__AuraFixUtil.saveCfg)
+    __AuraFix_refreshWidgetCards()
+end
+local function __AuraFix_updateWidgetValues()
+    for key, item in pairs(__AuraFix_widgetCards) do
+        if item.value and item.value.Parent then
+            local value, detail = __AuraFix_widgetValue(key)
+            item.value.Text = tostring(value)
+            item.detail.Text = tostring(detail)
+        end
+    end
+end
+__AuraFix_refreshWidgetCards()
+__AuraFix_refreshWidgetPicker()
+__AuraFix_updateWidgetValues()
+cn(__AuraFix_widgetClose.Activated, function() __AuraFix_widgetPanel.Visible = false end)
+cn(__AuraFix_widgetFooter.Activated, function()
+    __AuraFix_refreshWidgetPicker()
+    __AuraFix_widgetGrid.Visible = false
+    __AuraFix_widgetFooter.Visible = false
+    __AuraFix_widgetPicker.Visible = true
+end)
+cn(__AuraFix_pickerDone.Activated, function()
+    __AuraFix_widgetPicker.Visible = false
+    __AuraFix_widgetGrid.Visible = true
+    __AuraFix_widgetFooter.Visible = true
+end)
+cn(__AuraFix_widgetButton.Activated, function()
+    __AuraFix_searchPanel.Visible = false
+    __AuraFix_updatesPanel.Visible = false
+    __AuraFix_widgetPanel.Visible = not __AuraFix_widgetPanel.Visible
+    if __AuraFix_widgetPanel.Visible then
+        __AuraFix_updateWidgetValues()
+        __AuraFix_widgetPanel.BackgroundTransparency = 1
+        tw(__AuraFix_widgetPanel, {BackgroundTransparency = .015}, .24, EASE.Quint)
+        __AuraFixUtil.playUiSound("click")
+    end
+end)
+
+local __AuraFix_identityBusy = false
+local __AuraFix_identitySounds = {}
+for index, speed in ipairs({0.84, 1.06, 1.28}) do
+    local note = Instance.new("Sound")
+    note.Name = "AuraSignature" .. tostring(index)
+    note.SoundId = "rbxassetid://178104975"
+    note.Volume = .09
+    note.PlaybackSpeed = speed
+    note.Parent = uiSfxFolder
+    __AuraFix_identitySounds[index] = note
+end
+local function __AuraFix_identityChime()
+    if __AuraFix_identityBusy or cfg.uiSounds == false then return end
+    __AuraFix_identityBusy = true
+    for index, audio in ipairs(__AuraFix_identitySounds) do
+        task.delay((index - 1) * .105, function()
+            if gui.Parent and cfg.uiSounds ~= false then
+                pcall(function()
+                    audio:Stop()
+                    audio.TimePosition = 0
+                    audio:Play()
+                end)
+            end
+            if index == #__AuraFix_identitySounds then task.delay(.22, function() __AuraFix_identityBusy = false end) end
+        end)
+    end
+end
+local __AuraFix_eggPanel = __AuraFixUtil.new("Frame", {Name = "HiddenSignal", AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(226, 132), BackgroundColor3 = C.card, Visible = false, ZIndex = 95}, main)
+__AuraFixUtil.round(__AuraFix_eggPanel, 11)
+local __AuraFix_eggStroke = __AuraFixUtil.stroke(__AuraFix_eggPanel, 1.5, accent, .16)
+__AuraFixUtil.acc(__AuraFix_eggStroke, "Color")
+local __AuraFix_eggScale = __AuraFixUtil.new("UIScale", {Scale = .82}, __AuraFix_eggPanel)
+local __AuraFix_eggRing = __AuraFixUtil.new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.new(.5, 0, 0, 25), Size = UDim2.fromOffset(32, 32), BackgroundTransparency = 1, ZIndex = 95}, __AuraFix_eggPanel)
+__AuraFixUtil.round(__AuraFix_eggRing, 18)
+__AuraFixUtil.stroke(__AuraFix_eggRing, 1, accent, .55)
+local __AuraFix_eggGlyph = __AuraFixUtil.lbl(__AuraFix_eggPanel, "✦", 24, accent, {Position = UDim2.fromOffset(0, 9), Size = UDim2.new(1, 0, 0, 31), Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 96})
+local __AuraFix_eggTitle = __AuraFixUtil.lbl(__AuraFix_eggPanel, "AURA SIGNAL FOUND", 10, C.text, {Position = UDim2.fromOffset(10, 46), Size = UDim2.new(1, -20, 0, 18), Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 96})
+bind(__AuraFix_eggTitle, "AURA Signal Found")
+local __AuraFix_eggBody = __AuraFixUtil.lbl(__AuraFix_eggPanel, "You found a little secret. Welcome to the quiet side of AURA.", 8, C.sub, {Position = UDim2.fromOffset(15, 67), Size = UDim2.new(1, -30, 0, 34), TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 96})
+bind(__AuraFix_eggBody, "You found a little secret. Welcome to the quiet side of AURA.")
+local __AuraFix_eggClose = __AuraFixUtil.new("TextButton", {Text = "OK", Font = Enum.Font.GothamBold, TextSize = 8, TextColor3 = WHITE, BackgroundColor3 = C.card2, AutoButtonColor = false, AnchorPoint = Vector2.new(.5, 1), Position = UDim2.new(.5, 0, 1, -8), Size = UDim2.fromOffset(72, 22), ZIndex = 97}, __AuraFix_eggPanel)
+bind(__AuraFix_eggClose, "DONE")
+__AuraFixUtil.round(__AuraFix_eggClose, 6)
+__AuraFixUtil.acc(__AuraFix_eggClose, "TextColor3")
+local function __AuraFix_revealEgg(kind)
+    cfg.easterEggFound = true
+    cfg.easterEggs = type(cfg.easterEggs) == "table" and cfg.easterEggs or {}
+    cfg.easterEggs[kind or "signal"] = true
+    pcall(__AuraFixUtil.saveCfg)
+    __AuraFix_widgetPanel.Visible = false
+    __AuraFix_searchPanel.Visible = false
+    __AuraFix_updatesPanel.Visible = false
+    __AuraFix_eggTitle.Text = T(kind == "afterglow" and "Afterglow Unlocked" or "AURA Signal Found")
+    __AuraFix_eggBody.Text = T(kind == "afterglow" and "A little extra light, just for those who notice the details." or "You found a little secret. Welcome to the quiet side of AURA.")
+    __AuraFix_eggPanel.Visible = true
+    __AuraFix_eggScale.Scale = .82
+    __AuraFix_eggPanel.BackgroundTransparency = .18
+    tw(__AuraFix_eggScale, {Scale = 1}, .48, EASE.Back)
+    tw(__AuraFix_eggPanel, {BackgroundTransparency = 0}, .35, EASE.Quint)
+    tw(__AuraFix_eggGlyph, {TextColor3 = __AuraFixUtil.light(accent), Rotation = 360}, .8, EASE.Quint)
+    tw(__AuraFix_eggRing, {Rotation = 360}, 1.1, EASE.Quint)
+    __AuraFix_identityChime()
+end
+cn(__AuraFix_eggClose.Activated, function()
+    __AuraFix_eggTitle.Text = T("AURA Signal Found")
+    __AuraFix_eggBody.Text = T("You found a little secret. Welcome to the quiet side of AURA.")
+    tw(__AuraFix_eggScale, {Scale = .86}, .18, EASE.Quint)
+    tw(__AuraFix_eggPanel, {BackgroundTransparency = 1}, .18, EASE.Quint)
+    task.delay(.2, function() if __AuraFix_eggPanel.Parent then __AuraFix_eggPanel.Visible = false; __AuraFix_eggPanel.BackgroundTransparency = 0 end end)
+end)
+local __AuraFix_logoTapCount, __AuraFix_logoTapAt = 0, 0
+cn(title.InputBegan, function(input)
+    if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
+    local now = os.clock()
+    if now - __AuraFix_logoTapAt > 3.5 then __AuraFix_logoTapCount = 0 end
+    __AuraFix_logoTapAt = now
+    __AuraFix_logoTapCount += 1
+    tw(title, {TextSize = 18}, .1, EASE.Quad)
+    task.delay(.11, function() if title.Parent then tw(title, {TextSize = 16}, .22, EASE.Quint) end end)
+    if __AuraFix_logoTapCount >= 7 then
+        __AuraFix_logoTapCount = 0
+        __AuraFix_revealEgg("signal")
+    end
+end)
+local __AuraFix_brandTapCount, __AuraFix_brandTapAt = 0, 0
+cn(brandTag.InputBegan, function(input)
+    if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
+    local now = os.clock()
+    if now - __AuraFix_brandTapAt > 3.5 then __AuraFix_brandTapCount = 0 end
+    __AuraFix_brandTapAt = now
+    __AuraFix_brandTapCount += 1
+    tw(brandTag, {TextColor3 = __AuraFixUtil.light(accent)}, .12, EASE.Quad)
+    task.delay(.15, function() if brandTag.Parent then tw(brandTag, {TextColor3 = C.sub}, .24, EASE.Quint) end end)
+    if __AuraFix_brandTapCount >= 5 then
+        __AuraFix_brandTapCount = 0
+        __AuraFix_revealEgg("afterglow")
     end
 end)
 
@@ -8878,6 +9238,13 @@ RS:BindToRenderStep("AuraMenuLoop",
     Enum.RenderPriority.Camera.Value + 1,
     function(dt)
 	local t = os.clock()
+    if __AuraFix_widgetPanel and __AuraFix_widgetPanel.Visible then
+        __AuraFix_widgetUpdateElapsed += dt
+        if __AuraFix_widgetUpdateElapsed >= .5 then
+            __AuraFix_widgetUpdateElapsed = 0
+            __AuraFix_updateWidgetValues()
+        end
+    end
 	if rainbow then
 		hue = (hue + dt * .2) % 1
 		accent = Color3.fromHSV(hue,
@@ -9311,6 +9678,7 @@ local function applyProfile(isSafe)
 end
 local function enterProfile(isSafe)
     applyProfile(isSafe)
+    __AuraFix_identityChime()
     local titleText = T(isSafe and "SAFE PROFILE ACTIVE" or "FULL PROFILE ACTIVE")
     intro.Active = false
     safeCard.Active = false
