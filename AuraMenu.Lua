@@ -3698,6 +3698,8 @@ local function splitTrackName(path)
 	return base, nil
 end
 
+local prepareLyricsWidget
+
 function play(raw, mode, suppliedTitle, suppliedArtist, info)
 	local id, sourcePath, title, artist
 	if mode == "file" then
@@ -3741,6 +3743,13 @@ function play(raw, mode, suppliedTitle, suppliedArtist, info)
 	if artL then artL.Visible = false; artL.Image = "" end
 	nameL.Text = title or id
 	metaL.Text = artist or (mode == "file" and T("Локальный аудиофайл") or T("Roblox audio ID"))
+    if prepareLyricsWidget then
+        if mode == "file" and title and title ~= "" then
+            prepareLyricsWidget(title, artist, info, my)
+        else
+            prepareLyricsWidget(nil, nil, nil, my)
+        end
+    end
 	sound:Stop()
 	if mode == "file" then
 		local assetLoader = getcustomasset or getsynasset
@@ -4678,6 +4687,467 @@ artL = __AuraFixUtil.new("ImageLabel",
     __AuraFix_np)
 __AuraFixUtil.round(artL,
     8)
+
+-- Compact, top-centre lyrics widget. It is part of AuraMenu's ScreenGui so it
+-- survives closing the menu and is automatically removed by AuraUnload.
+local lyricWidget = __AuraFixUtil.new("Frame", {
+    Name = "AuraLyricsWidget",
+    AnchorPoint = Vector2.new(.5, 0),
+    Position = UDim2.new(.5, 0, 0, 44),
+    Size = UDim2.new(.92, 0, 0, 94),
+    BackgroundColor3 = Color3.fromRGB(14, 16, 25),
+    BackgroundTransparency = .12,
+    Visible = false,
+    ClipsDescendants = true,
+    ZIndex = 90,
+}, gui)
+__AuraFixUtil.round(lyricWidget, 15)
+local lyricWidgetConstraint = __AuraFixUtil.new("UISizeConstraint", {
+    MinSize = Vector2.new(270, 94),
+    MaxSize = Vector2.new(430, 94),
+}, lyricWidget)
+local lyricWidgetStroke = __AuraFixUtil.stroke(lyricWidget, 1.15, accent, .42)
+local lyricWidgetGradient = __AuraFixUtil.new("UIGradient", {
+    Rotation = 12,
+    Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(24, 28, 43)),
+        ColorSequenceKeypoint.new(.55, Color3.fromRGB(15, 18, 29)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(27, 19, 39)),
+    }),
+}, lyricWidget)
+local lyricCover = __AuraFixUtil.new("ImageLabel", {
+    Name = "Cover",
+    Position = UDim2.fromOffset(11, 12),
+    Size = UDim2.fromOffset(56, 56),
+    BackgroundColor3 = Color3.fromRGB(34, 35, 54),
+    BackgroundTransparency = 0,
+    Image = "",
+    ScaleType = Enum.ScaleType.Crop,
+    ZIndex = 92,
+}, lyricWidget)
+__AuraFixUtil.round(lyricCover, 11)
+local lyricCoverStroke = __AuraFixUtil.stroke(lyricCover, 1, WHITE, .78)
+local lyricCoverFallback = __AuraFixUtil.new("Frame", {
+    Name = "CoverFallback",
+    Size = UDim2.fromScale(1, 1),
+    BackgroundColor3 = Color3.fromRGB(39, 35, 65),
+    ZIndex = 93,
+}, lyricCover)
+__AuraFixUtil.round(lyricCoverFallback, 11)
+__AuraFixUtil.new("UIGradient", {
+    Rotation = 35,
+    Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(100, 83, 151)),
+        ColorSequenceKeypoint.new(.52, Color3.fromRGB(43, 55, 93)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(24, 28, 45)),
+    }),
+}, lyricCoverFallback)
+__AuraFixUtil.lbl(lyricCoverFallback, "♫", 26, Color3.fromRGB(229, 224, 255), {
+    Size = UDim2.fromScale(1, 1),
+    Font = Enum.Font.GothamMedium,
+    TextXAlignment = Enum.TextXAlignment.Center,
+    TextYAlignment = Enum.TextYAlignment.Center,
+    ZIndex = 94,
+})
+local lyricTitle = __AuraFixUtil.lbl(lyricWidget, "", 12, C.text, {
+    Position = UDim2.fromOffset(78, 10),
+    Size = UDim2.new(1, -132, 0, 17),
+    Font = Enum.Font.GothamBold,
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextTruncate = Enum.TextTruncate.AtEnd,
+    ZIndex = 92,
+})
+local lyricArtist = __AuraFixUtil.lbl(lyricWidget, "", 9, C.sub, {
+    Position = UDim2.fromOffset(78, 28),
+    Size = UDim2.new(1, -132, 0, 13),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextTruncate = Enum.TextTruncate.AtEnd,
+    ZIndex = 92,
+})
+local lyricPrev = __AuraFixUtil.lbl(lyricWidget, "", 8, C.sub, {
+    Position = UDim2.fromOffset(78, 47),
+    Size = UDim2.new(1, -96, 0, 12),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextTruncate = Enum.TextTruncate.AtEnd,
+    TextTransparency = .38,
+    ZIndex = 92,
+})
+local lyricCurrent = __AuraFixUtil.lbl(lyricWidget, "Ищем синхронизацию...", 11, C.text, {
+    Position = UDim2.fromOffset(78, 60),
+    Size = UDim2.new(1, -96, 0, 17),
+    Font = Enum.Font.GothamSemibold,
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextTruncate = Enum.TextTruncate.AtEnd,
+    TextTransparency = .03,
+    ZIndex = 92,
+})
+lyricCurrent.RichText = true
+local lyricStatus = __AuraFixUtil.lbl(lyricWidget, "LYRICS", 7, accent, {
+    AnchorPoint = Vector2.new(1, 0),
+    Position = UDim2.new(1, -12, 0, 13),
+    Size = UDim2.fromOffset(43, 12),
+    Font = Enum.Font.GothamBold,
+    TextXAlignment = Enum.TextXAlignment.Right,
+    ZIndex = 92,
+})
+local lyricProgressBack = __AuraFixUtil.new("Frame", {
+    Position = UDim2.fromOffset(78, 84),
+    Size = UDim2.new(1, -96, 0, 2),
+    BackgroundColor3 = Color3.fromRGB(68, 70, 88),
+    BackgroundTransparency = .42,
+    ZIndex = 92,
+}, lyricWidget)
+__AuraFixUtil.round(lyricProgressBack, 2)
+local lyricProgressFill = __AuraFixUtil.new("Frame", {
+    Size = UDim2.fromScale(0, 1),
+    BackgroundColor3 = accent,
+    ZIndex = 93,
+}, lyricProgressBack)
+__AuraFixUtil.round(lyricProgressFill, 2)
+local lyricLines, lyricTrackToken, lyricCurrentIndex = {}, 0, 0
+local lyricSwapToken = 0
+local lyricsCache = {}
+local lyricCurrentWord = -1
+local lyricAccentHex = string.format("#%02X%02X%02X", math.floor(accent.R * 255), math.floor(accent.G * 255), math.floor(accent.B * 255))
+
+local function escapeRichText(value)
+    return tostring(value or ""):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+end
+
+local function renderLyricWords(entry, position)
+    if not entry or type(entry.words) ~= "table" or #entry.words == 0 then
+        return escapeRichText(entry and entry.text or ""), -1
+    end
+    local active = 0
+    for i, word in ipairs(entry.words) do
+        if (tonumber(word.time) or 0) <= position + .02 then active = i else break end
+    end
+    local parts = {}
+    for i, word in ipairs(entry.words) do
+        local value = escapeRichText(word.text)
+        if i == active then
+            parts[#parts + 1] = '<font color="' .. lyricAccentHex .. '"><b>' .. value .. '</b></font>'
+        else
+            parts[#parts + 1] = '<font color="#ECEAF4">' .. value .. '</font>'
+        end
+    end
+    return table.concat(parts), active
+end
+
+local function parseSyncedLyrics(raw)
+    local out = {}
+    if type(raw) ~= "string" then return out end
+    for line in raw:gmatch("[^\r\n]+") do
+        local stamps = {}
+        for mm, ss, fraction in line:gmatch("%[(%d+):(%d%d)%.?(%d*)%]") do
+            local frac = tonumber("0." .. (fraction ~= "" and fraction or "0")) or 0
+            stamps[#stamps + 1] = tonumber(mm) * 60 + tonumber(ss) + frac
+        end
+        local clean = line:gsub("%[%d+:%d%d%.?%d*%]", ""):gsub("%b[]", "")
+        clean = clean:gsub("^%s+", ""):gsub("%s+$", "")
+        if clean ~= "" and #stamps > 0 then
+            for _, stamp in ipairs(stamps) do
+                out[#out + 1] = {time = math.max(0, stamp), text = clean}
+            end
+        end
+    end
+    table.sort(out, function(a, b) return a.time < b.time end)
+    local compact = {}
+    for _, entry in ipairs(out) do
+        local last = compact[#compact]
+        if not last or math.abs(last.time - entry.time) > .015 or last.text ~= entry.text then
+            compact[#compact + 1] = entry
+        end
+    end
+    return compact
+end
+
+local function decodeLyricsYamlText(value)
+    value = tostring(value or ""):gsub("%s+$", "")
+    if value == "" then return "" end
+    if value:sub(1, 1) == '"' then
+        local ok, decoded = pcall(function() return HttpService:JSONDecode(value) end)
+        if ok and type(decoded) == "string" then return decoded end
+        return value:gsub('^"', ""):gsub('"$', "")
+    elseif value:sub(1, 1) == "'" then
+        return value:gsub("^'", ""):gsub("'$", ""):gsub("''", "'")
+    end
+    return value:gsub("%s+#.*$", "")
+end
+
+-- Parse the small, documented Lyricsfile subset used by LRCLIB. This is not a
+-- general YAML parser; it reads only lines[].text/start_ms/words[].text/start_ms.
+local function parseWordSyncedLyrics(raw)
+    local out = {}
+    if type(raw) ~= "string" or raw == "" then return out end
+    local currentLine, currentWord = nil, nil
+    local insideLines, insideWords = false, false
+    for row in raw:gmatch("[^\r\n]+") do
+        local indent = #(row:match("^(%s*)") or "")
+        local content = row:gsub("^%s+", "")
+        if indent == 0 and content == "lines:" then
+            insideLines = true
+            insideWords = false
+        elseif insideLines then
+            local lineText = content:match("^%-%s+text:%s*(.*)$")
+            local wordText = content:match("^%-%s+text:%s*(.*)$")
+            if indent == 2 and lineText ~= nil then
+                currentLine = {text = decodeLyricsYamlText(lineText), time = nil, words = {}}
+                out[#out + 1] = currentLine
+                currentWord = nil
+                insideWords = false
+            elseif indent == 4 and content == "words:" then
+                insideWords = true
+                currentWord = nil
+            elseif indent == 6 and insideWords and wordText ~= nil and currentLine then
+                currentWord = {text = decodeLyricsYamlText(wordText), time = nil}
+                currentLine.words[#currentLine.words + 1] = currentWord
+            elseif indent == 4 and currentLine then
+                insideWords = false
+                local startMs = content:match("^start_ms:%s*(%-?%d+)")
+                if startMs then currentLine.time = math.max(0, tonumber(startMs) / 1000) end
+            elseif indent == 8 and insideWords and currentWord then
+                local startMs = content:match("^start_ms:%s*(%-?%d+)")
+                if startMs then currentWord.time = math.max(0, tonumber(startMs) / 1000) end
+            end
+        end
+    end
+    local valid = {}
+    for _, entry in ipairs(out) do
+        local words = {}
+        for _, word in ipairs(entry.words or {}) do
+            if word.time ~= nil and word.text and word.text ~= "" then
+                words[#words + 1] = word
+            end
+        end
+        table.sort(words, function(a, b) return a.time < b.time end)
+        if entry.time == nil and #words > 0 then entry.time = words[1].time end
+        if entry.text == "" and #words > 0 then
+            local pieces = {}
+            for _, word in ipairs(words) do pieces[#pieces + 1] = word.text end
+            entry.text = table.concat(pieces)
+        end
+        entry.words = #words > 0 and words or nil
+        if entry.time ~= nil and entry.text ~= "" then valid[#valid + 1] = entry end
+    end
+    table.sort(valid, function(a, b) return a.time < b.time end)
+    return valid
+end
+
+local function makeEstimatedLyrics(raw, duration)
+    local out = {}
+    if type(raw) ~= "string" then return out end
+    local lines = {}
+    for line in raw:gmatch("[^\r\n]+") do
+        line = line:gsub("^%s+", ""):gsub("%s+$", "")
+        if line ~= "" and not line:match("^%[.-%]$") then
+            lines[#lines + 1] = line
+        end
+        if #lines >= 500 then break end
+    end
+    if #lines == 0 then return out end
+    local total = tonumber(duration) or 0
+    local interval = total > 0 and (total / #lines) or 3.8
+    for i, line in ipairs(lines) do
+        out[#out + 1] = {time = (i - 1) * interval, text = line}
+    end
+    return out
+end
+
+local function getLyricsRecord(title, artist, duration)
+    local cacheKey = (tostring(title):lower() .. "|" .. tostring(artist or ""):lower())
+    if lyricsCache[cacheKey] then return lyricsCache[cacheKey] end
+    local headers = {
+        ["Accept"] = "application/json",
+        ["User-Agent"] = "AuraMenu-Lyrics/1.0 (https://github.com/goostyor-png/AuraMenu)",
+    }
+    local query = "https://lrclib.net/api/get?track_name=" .. HttpService:UrlEncode(title)
+        .. "&artist_name=" .. HttpService:UrlEncode(artist or "")
+    local numericDuration = tonumber(duration) or 0
+    if numericDuration >= 60 then query = query .. "&duration=" .. tostring(math.floor(numericDuration + .5)) end
+    local record = requestJson(query, headers)
+    if type(record) ~= "table" or not record.syncedLyrics then
+        local searchTerm = title .. (artist and artist ~= "" and (" " .. artist) or "")
+        local list = requestJson("https://lrclib.net/api/search?q=" .. HttpService:UrlEncode(searchTerm), headers)
+        if type(list) == "table" then
+            local best, bestScore = nil, -1
+            local matcher = __AuraFixUtil.txt
+            for _, candidate in ipairs(list) do
+                if type(candidate) == "table" then
+                    local titleScore, artistScore = 0, 0
+                    if matcher and type(matcher.sim) == "function" then
+                        local okTitle, scoreTitle = pcall(matcher.sim, candidate.trackName or candidate.name or "", title)
+                        if okTitle then titleScore = tonumber(scoreTitle) or 0 end
+                        if artist and artist ~= "" then
+                            local okArtist, scoreArtist = pcall(matcher.sim, candidate.artistName or "", artist)
+                            if okArtist then artistScore = tonumber(scoreArtist) or 0 end
+                        else
+                            artistScore = .65
+                        end
+                    else
+                        titleScore = (tostring(candidate.trackName or ""):lower() == title:lower()) and 1 or 0
+                        artistScore = (not artist or tostring(candidate.artistName or ""):lower() == artist:lower()) and .8 or 0
+                    end
+                    local score = titleScore * .7 + artistScore * .3 + (candidate.syncedLyrics and .08 or 0)
+                    if (candidate.syncedLyrics or candidate.plainLyrics) and score > bestScore then
+                        best, bestScore = candidate, score
+                    end
+                end
+            end
+            if best and bestScore >= .62 then record = best end
+        end
+    end
+    if type(record) == "table" and (record.syncedLyrics or record.plainLyrics) then
+        lyricsCache[cacheKey] = record
+        return record
+    end
+    -- Last lightweight fallback: Lyrics.ovh returns unsynchronised plain text.
+    if artist and artist ~= "" then
+        local fallbackUrl = "https://api.lyrics.ovh/v1/" .. HttpService:UrlEncode(artist) .. "/" .. HttpService:UrlEncode(title)
+        local fallback = requestJson(fallbackUrl, headers)
+        if type(fallback) == "table" and type(fallback.lyrics) == "string" and fallback.lyrics ~= "" then
+            local result = {plainLyrics = fallback.lyrics}
+            lyricsCache[cacheKey] = result
+            return result
+        end
+    end
+    return nil
+end
+
+prepareLyricsWidget = function(title, artist, info, token)
+    lyricTrackToken = token
+    lyricLines = {}
+    lyricCurrentIndex = 0
+    lyricCurrentWord = -1
+    lyricProgressFill.Size = UDim2.fromScale(0, 1)
+    lyricCover.Image = ""
+    lyricCoverFallback.Visible = true
+    lyricPrev.Text = ""
+    if not title or tostring(title):match("^%d+$") then
+        lyricWidget.Visible = false
+        return
+    end
+    local wasVisible = lyricWidget.Visible
+    lyricWidget.Visible = true
+    if not wasVisible then
+        lyricWidget.Position = UDim2.new(.5, 0, 0, 36)
+        lyricWidget.BackgroundTransparency = .46
+        TS:Create(lyricWidget, TweenInfo.new(.32, EASE.Quint, DIR.Out), {
+            Position = UDim2.new(.5, 0, 0, 44),
+            BackgroundTransparency = .12,
+        }):Play()
+    end
+    lyricTitle.Text = tostring(title)
+    lyricArtist.Text = (artist and artist ~= "" and tostring(artist)) or "Unknown artist"
+    lyricCurrent.Text = "Ищем текст песни..."
+    lyricCurrent.TextTransparency = .03
+    lyricStatus.Text = "SEARCH"
+    lyricSwapToken += 1
+    local duration = tonumber(info and info.dur) or 0
+    local myToken = token
+    task.spawn(function()
+        local record = getLyricsRecord(tostring(title), artist, duration)
+        if myToken ~= playTok or myToken ~= lyricTrackToken or not lyricWidget.Parent then return end
+        local wordSynced = record and parseWordSyncedLyrics(record.lyricsfile) or {}
+        local synced = record and parseSyncedLyrics(record.syncedLyrics) or {}
+        local lines = #wordSynced > 0 and wordSynced or synced
+        local hasWordSync = #wordSynced > 0
+        local estimated = false
+        if #lines == 0 and record and record.plainLyrics then
+            lines = makeEstimatedLyrics(record.plainLyrics, duration > 0 and duration or sound.TimeLength)
+            estimated = #lines > 0
+        end
+        if #lines == 0 then
+            lyricCurrent.Text = "Синхронный текст не найден"
+            lyricPrev.Text = "Можно попробовать другую версию трека"
+            lyricStatus.Text = "NO LYRICS"
+            return
+        end
+        lyricLines = lines
+        lyricCurrentIndex = 0
+        lyricCurrentWord = -1
+        lyricCurrent.Text = "Синхронизация готова"
+        lyricPrev.Text = #lines > 0 and (lines[1].text or "") or ""
+        lyricStatus.Text = hasWordSync and "WORD SYNC" or (estimated and "AUTO SYNC" or "SYNC")
+    end)
+end
+
+artL:GetPropertyChangedSignal("Image"):Connect(function()
+    if lyricWidget.Visible and artL.Visible and artL.Image ~= "" then
+        lyricCover.Image = artL.Image
+        lyricCoverFallback.Visible = false
+    end
+end)
+artL:GetPropertyChangedSignal("Visible"):Connect(function()
+    if lyricWidget.Visible then
+        if artL.Visible and artL.Image ~= "" then
+            lyricCover.Image = artL.Image
+            lyricCoverFallback.Visible = false
+        else
+            lyricCover.Image = ""
+            lyricCoverFallback.Visible = true
+        end
+    end
+end)
+
+-- A low-frequency clock is enough for lyric synchronization and avoids another
+-- per-frame workload on mobile devices.
+task.spawn(function()
+    while lyricWidget.Parent do
+        if lyricWidget.Visible and lyricTrackToken == playTok then
+            local length = tonumber(sound.TimeLength) or 0
+            local position = tonumber(sound.TimePosition) or 0
+            if length > 0 then
+                lyricProgressFill.Size = UDim2.fromScale(math.clamp(position / length, 0, 1), 1)
+            end
+            if #lyricLines > 0 then
+                local lo, hi, found = 1, #lyricLines, 0
+                while lo <= hi do
+                    local mid = math.floor((lo + hi) / 2)
+                    if lyricLines[mid].time <= position + .035 then
+                        found = mid
+                        lo = mid + 1
+                    else
+                        hi = mid - 1
+                    end
+                end
+                if found > 0 then
+                    local entry = lyricLines[found]
+                    if found ~= lyricCurrentIndex then
+                        lyricCurrentIndex = found
+                        lyricCurrentWord = -1
+                        lyricPrev.Text = found > 1 and lyricLines[found - 1].text or ""
+                        local nextText, wordIndex = renderLyricWords(entry, position)
+                        lyricCurrentWord = wordIndex
+                        lyricSwapToken += 1
+                        local swap = lyricSwapToken
+                        TS:Create(lyricCurrent, TweenInfo.new(.13, EASE.Sine, DIR.Out), {
+                            TextTransparency = .88,
+                            Position = UDim2.fromOffset(78, 63),
+                        }):Play()
+                        task.delay(.13, function()
+                            if swap ~= lyricSwapToken or not lyricCurrent.Parent then return end
+                            lyricCurrent.Text = nextText
+                            lyricCurrent.Position = UDim2.fromOffset(78, 63)
+                            TS:Create(lyricCurrent, TweenInfo.new(.24, EASE.Sine, DIR.Out), {
+                                TextTransparency = .03,
+                                Position = UDim2.fromOffset(78, 60),
+                            }):Play()
+                        end)
+                    elseif entry and entry.words and #entry.words > 0 then
+                        local wordText, wordIndex = renderLyricWords(entry, position)
+                        if wordIndex ~= lyricCurrentWord then
+                            lyricCurrentWord = wordIndex
+                            lyricCurrent.Text = wordText
+                        end
+                    end
+                end
+            end
+        end
+        task.wait(.08)
+    end
+end)
+
 trReg[#trReg + 1] = __AuraFixUtil.idle
 __AuraFixUtil.idle()
 __AuraFix_po = __AuraFixUtil.page("Онлайн")
