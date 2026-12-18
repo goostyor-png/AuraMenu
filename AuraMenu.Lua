@@ -35,7 +35,7 @@ if oldAuraClouds then pcall(function() oldAuraClouds:Destroy() end) end
 local oldAuraAmbient = workspace:FindFirstChild("AuraAmbientFX")
 if oldAuraAmbient then pcall(function() oldAuraAmbient:Destroy() end) end
 
-local WIN_W, WIN_H, TOP, SB = 420, 270, 36, 96
+local WIN_W, WIN_H, TOP, SB = 420, 270, 36, 104
 local EASE, DIR = Enum.EasingStyle, Enum.EasingDirection
 local WHITE = Color3.new(1,
     1,
@@ -773,14 +773,8 @@ EN["Всё меняется"] = "Keeps shifting"; ES["Всё меняется"] 
     EN["Не удалось сохранить файл"] = "Could not save the file"; ES["Не удалось сохранить файл"] = "No se pudo guardar el archivo"
     EN["Исполнитель не поддерживает HTTP-запросы"] = "This executor has no HTTP request support"; ES["Исполнитель не поддерживает HTTP-запросы"] = "Este ejecutor no admite solicitudes HTTP"
     EN["Ошибка поиска"] = "Search error"; ES["Ошибка поиска"] = "Error de búsqueda"
-    EN["SoundCloud: не удалось найти Client ID"] = "SoundCloud: could not find a Client ID"; ES["SoundCloud: не удалось найти Client ID"] = "SoundCloud: no se pudo encontrar el Client ID"
-    EN["SoundCloud недоступен"] = "SoundCloud is unavailable"; ES["SoundCloud недоступен"] = "SoundCloud no disponible"
-    EN["SoundCloud: ссылка не распознана или трек закрыт"] = "SoundCloud: link not recognised or track is blocked"; ES["SoundCloud: ссылка не распознана или трек закрыт"] = "SoundCloud: enlace no reconocido o pista bloqueada"
     EN["Deezer недоступен"] = "Deezer is unavailable"; ES["Deezer недоступен"] = "Deezer no disponible"
     EN["YouTube: публичные серверы поиска не отвечают, попробуйте позже или вставьте ссылку"] = "YouTube: public search servers are not responding, try later or paste a link"; ES["YouTube: публичные серверы поиска не отвечают, попробуйте позже или вставьте ссылку"] = "YouTube: los servidores de búsqueda no responden, prueba luego o pega un enlace"
-    EN["YouTube: Cobalt-сервер не ответил. Укажите свой Cobalt ниже или выберите другой источник"] = "YouTube: the Cobalt server did not respond. Set your own Cobalt below or pick another source"; ES["YouTube: Cobalt-сервер не ответил. Укажите свой Cobalt ниже или выберите другой источник"] = "YouTube: el servidor Cobalt no respondió. Indica tu Cobalt abajo o elige otra fuente"
-    EN["Cobalt API (для YouTube), например https://cobalt.example.com"] = "Cobalt API (for YouTube), e.g. https://cobalt.example.com"; ES["Cobalt API (для YouTube), например https://cobalt.example.com"] = "Cobalt API (para YouTube), p. ej. https://cobalt.example.com"
-    EN["Ключ Cobalt (необязательно)"] = "Cobalt key (optional)"; ES["Ключ Cobalt (необязательно)"] = "Clave de Cobalt (opcional)"
     EN["Бас+"] = "Bass+"; ES["Бас+"] = "Graves+"
     EN["Slow + Space"] = "Slow + Space"; ES["Slow + Space"] = "Lento + Espacio"
     EN["Кино"] = "Cinematic"; ES["Кино"] = "Cine"
@@ -1015,6 +1009,29 @@ do
         if ES[ru] == nil then ES[ru] = es end
     end
     add("ПРЕСЕТЫ", "PRESETS", "PREAJUSTES")
+    add("ПОИСК", "SEARCH", "BUSCAR")
+    add("ТЕКСТ", "LYRICS", "LETRA")
+    add("Ищем текст песни...", "Looking for lyrics...", "Buscando la letra...")
+    add("Неизвестный исполнитель", "Unknown artist", "Artista desconocido")
+    add("Текст песни не найден", "Lyrics not found", "No se encontró la letra")
+    add("Попробуйте другую версию трека", "Try another version of the track", "Prueba otra versión de la canción")
+    add("Текст готов", "Lyrics ready", "Letra lista")
+    add("Аврора", "Aurora", "Aurora")
+    add("Сакура", "Sakura", "Sakura")
+    add("Деменция", "Dementia", "Demencia")
+    add("Шизофрения", "Schizophrenia", "Esquizofrenia")
+    add("Лиминал", "Liminal", "Liminal")
+    add("Активен эффект: ", "Active effect: ", "Efecto activo: ")
+    add("Dreamcore / Backrooms / Liminal", "Dreamcore / Backrooms / Liminal", "Dreamcore / Backrooms / Liminal")
+    add("Кино: оптика, автофокус, боке и мягкие блики.", "Cinematic: optics, autofocus, bokeh and soft flares.", "Cine: óptica, enfoque automático, bokeh y destellos suaves.")
+    add("Неон: дождь, мокрые отражения и цветные контуры.", "Neon: rain, wet reflections and colored outlines.", "Neón: lluvia, reflejos húmedos y contornos de color.")
+    add("Закат: тёплые лучи, облака и парящие искры.", "Sunset: warm rays, clouds and floating sparks.", "Atardecer: rayos cálidos, nubes y chispas flotantes.")
+    add("Аврора: реальные 3D-ленты света в небе и звёздная глубина.", "Aurora: real 3D light ribbons in the sky and deep stars.", "Aurora: cintas de luz 3D en el cielo y estrellas profundas.")
+    add("Сакура: 3D-деревья в мире, ветви, цветы и падающие лепестки вокруг игрока.", "Sakura: in-world 3D trees, branches, blossoms and falling petals around the player.", "Sakura: árboles 3D en el mundo, ramas, flores y pétalos cayendo alrededor del jugador.")
+    add("Деменция: тяжёлая поздняя стадия — распадающиеся воспоминания, потеря ориентиров и ошибочное узнавание объектов.", "Dementia: severe late-stage disorientation, fading memory traces and misidentified objects.", "Demencia: desorientación grave, recuerdos que se desvanecen e identificación errónea de objetos.")
+    add("Шизофрения: тяжёлый психотический эпизод — навязчивые ложные образы, распад связей и ощущение чужого присутствия.", "Schizophrenia: severe psychotic episode — intrusive false perceptions, broken associations and a sensed presence.", "Esquizofrenia: episodio psicótico grave — percepciones falsas intrusivas, asociaciones rotas y sensación de presencia.")
+    add("Лиминал: три 3D-порога — backrooms, dreamcore и пустое лиминальное пространство.", "Liminal: three 3D thresholds — backrooms, dreamcore and an empty liminal space.", "Liminal: tres umbrales 3D: backrooms, dreamcore y un espacio liminal vacío.")
+    add("Лёгкая оптимизация RTX", "Light RTX optimization", "Optimización ligera de RTX")
     add("ЭКВАЛАЙЗЕР", "EQUALIZER", "ECUALIZADOR")
     add("ДИНАМИКА", "DYNAMICS", "DINÁMICA")
     add("РЕВЕРБЕРАЦИЯ", "REVERB", "REVERBERACIÓN")
@@ -1117,24 +1134,35 @@ do
     add("Сброс", "Reset", "Restablecer")
     add("Пресет: ", "Preset: ", "Preajuste: ")
     add("Всё сброшено", "Everything reset", "Todo restablecido")
-    add("Ключ Cobalt (необязательно)", "Cobalt key (optional)", "Clave de Cobalt (opcional)")
     add("YouTube: конвертация...", "YouTube: converting...", "YouTube: convirtiendo...")
     add("YouTube: поиск не отвечает, попробуйте позже или вставьте ссылку", "YouTube: search is not responding, try later or paste a link", "YouTube: la búsqueda no responde, prueba luego o pega un enlace")
-    add("SoundCloud: не удалось найти Client ID", "SoundCloud: could not find a Client ID", "SoundCloud: no se pudo encontrar el Client ID")
-    add("SoundCloud недоступен", "SoundCloud is unavailable", "SoundCloud no disponible")
-    add("SoundCloud: ссылка не распознана или трек закрыт", "SoundCloud: link not recognised or track is blocked", "SoundCloud: enlace no reconocido o pista bloqueada")
     add("Deezer недоступен", "Deezer is unavailable", "Deezer no disponible")
     add("Источники ищут музыку отдельно; полные версии сверяются по длительности", "Each source works on its own, with no substitution from other sites", "Cada fuente funciona por separado, sin sustitución por otros sitios")
-    add("YouTube: конвертер не ответил. Укажите свой Cobalt ниже", "YouTube: the converter did not respond. Set your own Cobalt below", "YouTube: el conversor no respondió. Indica tu Cobalt abajo")
     add("Ошибка поиска", "Search error", "Error de búsqueda")
     add("YouTube: ищу трек в других источниках...", "YouTube: looking for the track in other sources...", "YouTube: buscando la pista en otras fuentes...")
-    add("SoundCloud: ищу трек в других источниках...", "SoundCloud: looking for the track in other sources...", "SoundCloud: buscando la pista en otras fuentes...")
-    add("YouTube: не удалось получить аудио, попробуйте другой трек или свой Cobalt", "YouTube: could not get the audio, try another track or your own Cobalt", "YouTube: no se pudo obtener el audio, prueba otra pista o tu propio Cobalt")
-    add("Audius недоступен", "Audius is unavailable", "Audius no disponible")
     add("Ничего не найдено", "Nothing found", "No se encontró nada")
     add("Очистить кэш скачанных треков", "Clear downloaded track cache", "Borrar caché de pistas descargadas")
     add("Метаданные не найдены", "Metadata not found", "Metadatos no encontrados")
+    add("Deezer: загружаю превью...", "Deezer: downloading preview...", "Deezer: descargando vista previa...")
+    add("Deezer: полная версия не найдена, запускаю превью", "Deezer: full version not found; playing the preview", "Deezer: no se encontró la versión completa; se reproduce la vista previa")
+    add("Deezer: превью не загрузилось, попробуйте ещё раз", "Deezer: preview failed to load; try again", "Deezer: no se pudo cargar la vista previa; inténtalo de nuevo")
+    add("Deezer: HTTP ", "Deezer: HTTP ", "Deezer: HTTP ")
+    add("YT Music: публичные конвертеры сейчас недоступны", "YT Music: public converters are currently unavailable", "YT Music: los convertidores públicos no están disponibles")
+    add("YT Music: поиск временно недоступен", "YT Music: search is temporarily unavailable", "YT Music: la búsqueda no está disponible temporalmente")
+    add("YT Music: конвертация...", "YT Music: converting...", "YT Music: convirtiendo...")
+    add("Deezer: обновляю ссылку и загружаю аудио...", "Deezer: refreshing the preview link and downloading audio...", "Deezer: actualizando el enlace de vista previa y descargando audio...")
+    add("Deezer: ищу полную версию через YT Music...", "Deezer: looking for a full-length match on YT Music...", "Deezer: buscando una versión completa en YT Music...")
+    add("Deezer: превью не загрузилось, попробуйте повторить поиск", "Deezer: preview could not be loaded; try searching again", "Deezer: no se pudo cargar la vista previa; vuelve a buscar")
+    add("Deezer HTTP error: ", "Deezer HTTP error: ", "Error HTTP de Deezer: ")
+    add("Ищем текст песни...", "Looking for lyrics...", "Buscando la letra...")
+    add("Деменция: тяжёлая дезориентация, бледные копии знакомых объектов, сбитая глубина и провалы ясности восприятия.", "Dementia: severe disorientation, faded copies of familiar objects, distorted depth and lapses in perceptual clarity.", "Demencia: desorientación grave, copias desvaídas de objetos familiares, profundidad alterada y lapsos de claridad perceptiva.")
+    add("Шизофрения: острый психотический эпизод, смещённые копии мира, нарушенные контуры и далёкие фигуры-присутствия.", "Schizophrenia: acute psychosis, displaced copies of the world, broken contours and distant sensed presences.", "Esquizofrenia: psicosis aguda, copias desplazadas del mundo, contornos alterados y presencias lejanas.")
+    add("Лиминал: три закреплённые в мире зоны — жёлтый backrooms, пастельный dreamcore и пустой бетонный коридор.", "Liminal: three world-anchored spaces — yellow Backrooms, pastel Dreamcore and an empty concrete corridor.", "Liminal: tres espacios anclados al mundo: Backrooms amarillos, Dreamcore pastel y un pasillo de hormigón vacío.")
+    add("Сакура: большая 3D-роща с ветвями, объёмными цветочными кронами и лепестками в игровом мире.", "Sakura: a large in-world 3D grove with branching trees, layered blossom canopies and falling petals.", "Sakura: un gran bosque 3D dentro del mundo, con ramas, copas floridas en capas y pétalos cayendo.")
 end
+
+EN["LYRICS"] = "LYRICS"; RU["LYRICS"] = "ТЕКСТ"; ES["LYRICS"] = "LETRA"
+EN["SEARCH"] = "SEARCH"; RU["SEARCH"] = "ПОИСК"; ES["SEARCH"] = "BUSCAR"
 
 local function T(s)
     if lang == "English" then return EN[s] or s end
@@ -1408,7 +1436,6 @@ function __AuraFixUtil.saveCfg()
 	    HttpService:JSONEncode(cfg)) end)
 end
 __AuraFixUtil.loadCfg()
-cfg.scAccessToken, cfg.scClientId, cfg.cobaltKey, cfg.cobaltUrl = nil, nil, nil, nil
 if type(cfg.widgets) ~= "table" then cfg.widgets = {} end
 if type(cfg.widgetOrder) ~= "table" then cfg.widgetOrder = {} end
 themeId = "aura"
@@ -3079,8 +3106,8 @@ function __AuraFixUtil.segment(p,
 	return obj
 end
 
-__AuraFixUtil.TAB_STEP, __AuraFixUtil.TAB_H = 23, 21
-local pages, order = {}, {"Музыка", "Онлайн", "Эффекты", "Визуал", "Графика", "Игрок", "Бой", "Настройки"}
+__AuraFixUtil.TAB_STEP, __AuraFixUtil.TAB_H = 25, 22
+local pages, order = {}, {"Музыка", "Онлайн", "Визуал", "Графика", "Эффекты", "Игрок", "Бой", "Настройки"}
 __AuraFixUtil.PAGE_ALIAS = {["Система"] = "Настройки"}
 function __AuraFixUtil.page(name)
 	local real = __AuraFixUtil.PAGE_ALIAS[name] or name
@@ -3767,7 +3794,15 @@ function play(raw, mode, suppliedTitle, suppliedArtist, info)
 	__AuraFixUtil.setStatus(T("Загрузка..."))
 	if mode == "file" then
 		if info and info.online == true then
-			task.spawn(lookupTrackMetadata, title, artist, my, {cover = info.cover, duration = info.dur, keepTitle = true, getDuration = function() return sound.TimeLength end})
+			task.spawn(lookupTrackMetadata, title, artist, my, {
+                cover = info.cover,
+                duration = (tonumber(info.full) and tonumber(info.full) > 0) and info.full or info.dur,
+                keepTitle = true,
+                getDuration = function()
+                    local fullDuration = tonumber(info.full) or 0
+                    return fullDuration > 0 and fullDuration or sound.TimeLength
+                end,
+            })
 		else
 			setTrackMeta(title, artist, nil, my)
 		end
@@ -4688,8 +4723,8 @@ artL = __AuraFixUtil.new("ImageLabel",
 __AuraFixUtil.round(artL,
     8)
 
--- Compact, top-centre lyrics widget. It is part of AuraMenu's ScreenGui so it
--- survives closing the menu and is automatically removed by AuraUnload.
+
+
 local lyricWidget = __AuraFixUtil.new("Frame", {
     Name = "AuraLyricsWidget",
     AnchorPoint = Vector2.new(.5, 0),
@@ -4772,7 +4807,7 @@ local lyricPrev = __AuraFixUtil.lbl(lyricWidget, "", 8, C.sub, {
     TextTransparency = .38,
     ZIndex = 92,
 })
-local lyricCurrent = __AuraFixUtil.lbl(lyricWidget, "Ищем синхронизацию...", 11, C.text, {
+local lyricCurrent = __AuraFixUtil.lbl(lyricWidget, "Ищем текст песни...", 11, C.text, {
     Position = UDim2.fromOffset(78, 60),
     Size = UDim2.new(1, -96, 0, 17),
     Font = Enum.Font.GothamSemibold,
@@ -4875,8 +4910,8 @@ local function decodeLyricsYamlText(value)
     return value:gsub("%s+#.*$", "")
 end
 
--- Parse the small, documented Lyricsfile subset used by LRCLIB. This is not a
--- general YAML parser; it reads only lines[].text/start_ms/words[].text/start_ms.
+
+
 local function parseWordSyncedLyrics(raw)
     local out = {}
     if type(raw) ~= "string" or raw == "" then return out end
@@ -4954,27 +4989,41 @@ local function makeEstimatedLyrics(raw, duration)
     return out
 end
 
-local function getLyricsRecord(title, artist, duration)
-    local cacheKey = (tostring(title):lower() .. "|" .. tostring(artist or ""):lower())
+local function getLyricsRecord(title, artist, duration, album)
+    local numericDuration = tonumber(duration) or 0
+    local cacheDuration = numericDuration > 0 and tostring(math.floor(numericDuration + .5)) or "unknown"
+    local cacheKey = (tostring(title):lower() .. "|" .. tostring(artist or ""):lower() .. "|" .. tostring(album or ""):lower() .. "|" .. cacheDuration)
     if lyricsCache[cacheKey] then return lyricsCache[cacheKey] end
     local headers = {
         ["Accept"] = "application/json",
         ["User-Agent"] = "AuraMenu-Lyrics/1.0 (https://github.com/goostyor-png/AuraMenu)",
     }
-    local query = "https://lrclib.net/api/get?track_name=" .. HttpService:UrlEncode(title)
-        .. "&artist_name=" .. HttpService:UrlEncode(artist or "")
-    local numericDuration = tonumber(duration) or 0
-    if numericDuration >= 60 then query = query .. "&duration=" .. tostring(math.floor(numericDuration + .5)) end
-    local record = requestJson(query, headers)
-    if type(record) ~= "table" or not record.syncedLyrics then
-        local searchTerm = title .. (artist and artist ~= "" and (" " .. artist) or "")
-        local list = requestJson("https://lrclib.net/api/search?q=" .. HttpService:UrlEncode(searchTerm), headers)
-        if type(list) == "table" then
+    local query = nil
+    if artist and tostring(artist) ~= "" then
+        query = "https://lrclib.net/api/get?track_name=" .. HttpService:UrlEncode(title)
+            .. "&artist_name=" .. HttpService:UrlEncode(artist)
+        if album and tostring(album) ~= "" then query = query .. "&album_name=" .. HttpService:UrlEncode(album) end
+        if numericDuration >= 1 and numericDuration <= 3600 then query = query .. "&duration=" .. tostring(math.floor(numericDuration + .5)) end
+    end
+    local function hasLyrics(item)
+        return type(item) == "table" and not item.instrumental and (
+            (type(item.lyricsfile) == "string" and item.lyricsfile ~= "") or
+            (type(item.syncedLyrics) == "string" and item.syncedLyrics ~= "") or
+            (type(item.plainLyrics) == "string" and item.plainLyrics ~= ""))
+    end
+    local record = query and requestJson(query, headers) or nil
+    if not hasLyrics(record) then
+        local structured = "https://lrclib.net/api/search?track_name=" .. HttpService:UrlEncode(title)
+        if artist and artist ~= "" then structured = structured .. "&artist_name=" .. HttpService:UrlEncode(artist) end
+        if album and album ~= "" then structured = structured .. "&album_name=" .. HttpService:UrlEncode(album) end
+
+        local matcher = __AuraFixUtil.txt
+        local function chooseBest(list)
+            if type(list) ~= "table" then return nil, -1 end
             local best, bestScore = nil, -1
-            local matcher = __AuraFixUtil.txt
             for _, candidate in ipairs(list) do
-                if type(candidate) == "table" then
-                    local titleScore, artistScore = 0, 0
+                if hasLyrics(candidate) then
+                    local titleScore, artistScore, albumScore = 0, 0, 0
                     if matcher and type(matcher.sim) == "function" then
                         local okTitle, scoreTitle = pcall(matcher.sim, candidate.trackName or candidate.name or "", title)
                         if okTitle then titleScore = tonumber(scoreTitle) or 0 end
@@ -4982,26 +5031,49 @@ local function getLyricsRecord(title, artist, duration)
                             local okArtist, scoreArtist = pcall(matcher.sim, candidate.artistName or "", artist)
                             if okArtist then artistScore = tonumber(scoreArtist) or 0 end
                         else
-                            artistScore = .65
+                            artistScore = .62
+                        end
+                        if album and album ~= "" and candidate.albumName and candidate.albumName ~= "" then
+                            local okAlbum, scoreAlbum = pcall(matcher.sim, candidate.albumName, album)
+                            if okAlbum then albumScore = tonumber(scoreAlbum) or 0 end
                         end
                     else
-                        titleScore = (tostring(candidate.trackName or ""):lower() == title:lower()) and 1 or 0
-                        artistScore = (not artist or tostring(candidate.artistName or ""):lower() == artist:lower()) and .8 or 0
+                        titleScore = (tostring(candidate.trackName or candidate.name or ""):lower() == tostring(title):lower()) and 1 or 0
+                        artistScore = (not artist or tostring(candidate.artistName or ""):lower() == tostring(artist):lower()) and .8 or 0
+                        albumScore = (not album or tostring(candidate.albumName or ""):lower() == tostring(album):lower()) and .7 or 0
                     end
-                    local score = titleScore * .7 + artistScore * .3 + (candidate.syncedLyrics and .08 or 0)
-                    if (candidate.syncedLyrics or candidate.plainLyrics) and score > bestScore then
-                        best, bestScore = candidate, score
+                    local durationScore = 0
+                    local candidateDuration = tonumber(candidate.duration) or 0
+                    if numericDuration > 0 and candidateDuration > 0 then
+                        durationScore = math.max(0, 1 - math.abs(candidateDuration - numericDuration) / math.max(18, numericDuration * .12)) * .09
                     end
+                    local qualityScore = candidate.hasWordSync and .13 or (candidate.syncedLyrics and .085 or (candidate.lyricsfile and .04 or 0))
+                    local albumWeight = (album and album ~= "") and .08 or 0
+                    local score = titleScore * .57 + artistScore * .23 + albumScore * albumWeight
+                        + durationScore + qualityScore
+                    if score > bestScore then best, bestScore = candidate, score end
                 end
             end
-            if best and bestScore >= .62 then record = best end
+            return best, bestScore
         end
+
+        local list = requestJson(structured, headers)
+        local best, bestScore = chooseBest(list)
+        
+        
+        if not best or bestScore < .57 then
+            local searchTerm = tostring(title) .. (artist and artist ~= "" and (" " .. artist) or "")
+            local broad = requestJson("https://lrclib.net/api/search?q=" .. HttpService:UrlEncode(searchTerm), headers)
+            local broadBest, broadScore = chooseBest(broad)
+            if broadBest and broadScore > bestScore then best, bestScore = broadBest, broadScore end
+        end
+        if best and bestScore >= .57 then record = best end
     end
-    if type(record) == "table" and (record.syncedLyrics or record.plainLyrics) then
+    if hasLyrics(record) then
         lyricsCache[cacheKey] = record
         return record
     end
-    -- Last lightweight fallback: Lyrics.ovh returns unsynchronised plain text.
+    
     if artist and artist ~= "" then
         local fallbackUrl = "https://api.lyrics.ovh/v1/" .. HttpService:UrlEncode(artist) .. "/" .. HttpService:UrlEncode(title)
         local fallback = requestJson(fallbackUrl, headers)
@@ -5038,37 +5110,35 @@ prepareLyricsWidget = function(title, artist, info, token)
         }):Play()
     end
     lyricTitle.Text = tostring(title)
-    lyricArtist.Text = (artist and artist ~= "" and tostring(artist)) or "Unknown artist"
-    lyricCurrent.Text = "Ищем текст песни..."
+    lyricArtist.Text = (artist and artist ~= "" and tostring(artist)) or T("Неизвестный исполнитель")
+    lyricCurrent.Text = T("Ищем текст песни...")
     lyricCurrent.TextTransparency = .03
-    lyricStatus.Text = "SEARCH"
+    lyricStatus.Text = T("ПОИСК")
     lyricSwapToken += 1
-    local duration = tonumber(info and info.dur) or 0
+    local duration = tonumber(info and info.full) or 0
+    if duration <= 0 then duration = tonumber(info and info.dur) or 0 end
     local myToken = token
     task.spawn(function()
-        local record = getLyricsRecord(tostring(title), artist, duration)
+        local record = getLyricsRecord(tostring(title), artist, duration, info and info.album)
         if myToken ~= playTok or myToken ~= lyricTrackToken or not lyricWidget.Parent then return end
         local wordSynced = record and parseWordSyncedLyrics(record.lyricsfile) or {}
         local synced = record and parseSyncedLyrics(record.syncedLyrics) or {}
         local lines = #wordSynced > 0 and wordSynced or synced
-        local hasWordSync = #wordSynced > 0
-        local estimated = false
         if #lines == 0 and record and record.plainLyrics then
             lines = makeEstimatedLyrics(record.plainLyrics, duration > 0 and duration or sound.TimeLength)
-            estimated = #lines > 0
         end
         if #lines == 0 then
-            lyricCurrent.Text = "Синхронный текст не найден"
-            lyricPrev.Text = "Можно попробовать другую версию трека"
-            lyricStatus.Text = "NO LYRICS"
+            lyricCurrent.Text = T("Текст песни не найден")
+            lyricPrev.Text = T("Попробуйте другую версию трека")
+            lyricStatus.Text = T("ТЕКСТ")
             return
         end
         lyricLines = lines
         lyricCurrentIndex = 0
         lyricCurrentWord = -1
-        lyricCurrent.Text = "Синхронизация готова"
+        lyricCurrent.Text = T("Текст готов")
         lyricPrev.Text = #lines > 0 and (lines[1].text or "") or ""
-        lyricStatus.Text = hasWordSync and "WORD SYNC" or (estimated and "AUTO SYNC" or "SYNC")
+        lyricStatus.Text = T("ТЕКСТ")
     end)
 end
 
@@ -5090,8 +5160,8 @@ artL:GetPropertyChangedSignal("Visible"):Connect(function()
     end
 end)
 
--- A low-frequency clock is enough for lyric synchronization and avoids another
--- per-frame workload on mobile devices.
+
+
 task.spawn(function()
     while lyricWidget.Parent do
         if lyricWidget.Visible and lyricTrackToken == playTok then
@@ -5249,7 +5319,7 @@ function __AuraFix_renderQueue()
 			    index)
 			__AuraFix_renderQueue()
 			if item.path then
-				play(item.path, "file", item.title, item.artist)
+				play(item.path, "file", item.title, item.artist, item.info)
 			else
 				box.Text = item.id
 				play(item.id)
@@ -5353,7 +5423,8 @@ do
     local page = __AuraFix_po
     local CACHE = "AuraMusicCache"
     local UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    local sourceIdx, busy, token = math.clamp(math.floor(tonumber(cfg.onlineSource) or 1), 1, 4), false, 0
+    local savedOnlineSource = tonumber(cfg.onlineSource)
+    local sourceIdx, busy, token = (savedOnlineSource == 2 and 2 or (savedOnlineSource == 4 and 1 or 1)), false, 0
     local results = {}
     local statusLbl, listFrame, searchBox
     local hintActive = true
@@ -5449,303 +5520,40 @@ do
         return total
     end
 
-    local scClient = nil
-    local scDiag = ""
-    local scBad = {}
-    local function scHeaders()
-        return { ["Accept"] = "application/json, text/javascript, */*; q=0.01", ["Origin"] = "https://soundcloud.com", ["Referer"] = "https://soundcloud.com/", ["Accept-Language"] = "en-US,en;q=0.9" }
-    end
-    local function scValidClientId(value)
-        value = trim(value)
-        return #value >= 20 and #value <= 80 and value:match("^[%w_%-]+$") ~= nil
-    end
-    local function scCandidates(text, out, seen)
-        if type(text) ~= "string" or text == "" then return end
-        local normalized = text:gsub("\\/", "/"):gsub("&amp;", "&")
-        local function push(id)
-            if id and not seen[id] and not scBad[id] and scValidClientId(id) then
-                seen[id] = true
-                out[#out + 1] = id
-            end
-        end
-        for id in normalized:gmatch('"hydratable"%s*:%s*"apiClient"%s*,%s*"data"%s*:%s*{%s*"id"%s*:%s*"([%w_%-]+)"') do push(id) end
-        for id in normalized:gmatch('"apiClient"%s*:%s*{.-"id"%s*:%s*"([%w_%-]+)"') do push(id) end
-        for id in normalized:gmatch('client_id%s*:%s*"([%w_%-]+)"') do push(id) end
-        for id in normalized:gmatch('"client_id"%s*:%s*"([%w_%-]+)"') do push(id) end
-        for id in normalized:gmatch("client_id%s*:%s*'([%w_%-]+)'") do push(id) end
-        for id in normalized:gmatch('client_id%s*=%s*"([%w_%-]+)"') do push(id) end
-        for id in normalized:gmatch('client_id=([%w_%-]+)') do push(id) end
-    end
-    local function scTestClient(id)
-        local d, code = getJson("https://api-v2.soundcloud.com/search/tracks?q=a&client_id=" .. id .. "&limit=1&offset=0&linked_partitioning=1&app_locale=en", scHeaders())
-        if type(d) == "table" and type(d.collection) == "table" then return true end
-        if code == 401 or code == 403 then scBad[id] = true end
-        return false
-    end
-    local function scScriptUrls(html)
-        local normalized = html:gsub("\\/", "/"):gsub("&amp;", "&")
-        local urls, seen = {}, {}
-        local function add(raw)
-            if type(raw) ~= "string" or raw == "" then return end
-            raw = raw:gsub("\\/", "/"):gsub("&amp;", "&")
-            if raw:sub(1, 2) == "//" then
-                raw = "https:" .. raw
-            elseif raw:sub(1, 1) == "/" then
-                raw = "https://soundcloud.com" .. raw
-            end
-            local host = raw:match("^https?://([^/]+)") or ""
-            local allowedHost = host:find("sndcdn%.com$") or host:find("soundcloud%.com$")
-            if allowedHost and raw:find("%.js") and not seen[raw] then
-                seen[raw] = true
-                urls[#urls + 1] = raw
-            end
-        end
-        for raw in normalized:gmatch('[Ss][Rr][Cc]%s*=%s*"([^"]+)"') do add(raw) end
-        for raw in normalized:gmatch("[Ss][Rr][Cc]%s*=%s*'([^']+)'") do add(raw) end
-        for raw in normalized:gmatch('"(https?://[^"%s<>]+%.js[^"%s<>]*)"') do add(raw) end
-        for raw in normalized:gmatch("'(https?://[^'%s<>]+%.js[^'%s<>]*)'") do add(raw) end
-        for raw in normalized:gmatch('(https://a%-v2%.sndcdn%.com/assets/[%w%._%-]+%.js)') do add(raw) end
-        return urls
-    end
-    local function scGetClient(force)
-        local cached = trim(genv.AuraSCClient or "")
-        if scValidClientId(cached) and not force then
-            scClient = cached
-            return cached
-        end
-        if scClient and not force then return scClient end
-        if force and scClient then scBad[scClient] = true end
-        scClient = nil
-        scDiag = ""
-        local seen, tried = {}, 0
-        local function check(list)
-            for _, id in ipairs(list) do
-                tried += 1
-                if scTestClient(id) then
-                    scClient = id
-                    genv.AuraSCClient = id
-                    return id
-                end
-            end
-            return nil
-        end
-        for _, pageUrl in ipairs({"https://soundcloud.com/", "https://soundcloud.com/discover", "https://soundcloud.com/charts/top"}) do
-            local html, code = get(pageUrl, { ["Accept"] = "text/html,application/xhtml+xml,*/*", ["Accept-Language"] = "en-US,en;q=0.9" })
-            if type(html) ~= "string" or html == "" then
-                scDiag = " [HTTP " .. tostring(code) .. "]"
-            else
-                local list = {}
-                scCandidates(html, list, seen)
-                local found = check(list)
-                if found then return found end
-                local urls = scScriptUrls(html)
-                local inspected = 0
-                for i = #urls, 1, -1 do
-                    inspected += 1
-                    if inspected > 18 then break end
-                    local js, jsCode = get(urls[i], { ["Accept"] = "*/*", ["Referer"] = "https://soundcloud.com/" })
-                    if type(js) == "string" then
-                        local jl = {}
-                        scCandidates(js, jl, seen)
-                        local f = check(jl)
-                        if f then return f end
-                    elseif jsCode and jsCode ~= 0 then
-                        scDiag = " [bundle HTTP " .. tostring(jsCode) .. "]"
-                    end
-                end
-                scDiag = " [" .. tostring(#urls) .. " bundles, " .. tostring(tried) .. " ids]"
-            end
-        end
-        return nil
-    end
-    local function scReset()
-        if scClient then scBad[scClient] = true end
-        scClient = nil
-        genv.AuraSCClient = nil
-    end
-    local function scToResult(t)
-        if type(t) ~= "table" then return nil end
-        if t.kind and t.kind ~= "track" then return nil end
-        if t.policy == "BLOCK" or not t.id then return nil end
-        if type(t.title) ~= "string" or t.title == "" then return nil end
-        local progressive, hls, selectedMime
-        if t.media and type(t.media.transcodings) == "table" then
-            for _, tc in ipairs(t.media.transcodings) do
-                local f = tc.format
-                local mime = type(f) == "table" and tostring(f.mime_type or ""):lower() or ""
-                local supported = mime:find("mpeg", 1, true) or mime:find("ogg", 1, true)
-                if type(f) == "table" and supported and type(tc.url) == "string" then
-                    if f.protocol == "progressive" then
-                        if not progressive or mime:find("mpeg", 1, true) then progressive, selectedMime = tc.url, mime end
-                    elseif f.protocol == "hls" then hls = hls or tc.url end
-                end
-            end
-        end
-        local art = t.artwork_url or (t.user and t.user.avatar_url)
-        if type(art) == "string" and art ~= "" then art = art:gsub("%-large%.", "-t500x500.") else art = nil end
-        local artist = (t.publisher_metadata and t.publisher_metadata.artist) or (t.user and t.user.username) or ""
-        return {src = "sc", id = tostring(t.id), title = t.title or "?", artist = artist,
-            dur = (tonumber(t.duration) or 0) / 1000, tc = progressive or hls, hls = progressive == nil and hls ~= nil,
-            auth = t.track_authorization, snip = t.policy == "SNIP", cover = art, permalink = t.permalink_url,
-            ext = (selectedMime and selectedMime:find("ogg", 1, true) and "ogg") or "mp3"}
-    end
-    local function searchSC(q)
-        q = trim(q)
-        if q == "" then return {}, nil end
-        local answered, code = false, 0
-        for attempt = 1, 3 do
-            local cid = scGetClient(attempt > 1)
-            if not cid then return nil, T("SoundCloud: не удалось найти Client ID") .. scDiag end
-            for _, endpoint in ipairs({"search/tracks", "search"}) do
-                local data
-                data, code = getJson("https://api-v2.soundcloud.com/" .. endpoint .. "?q=" .. enc(q) .. "&client_id=" .. cid .. "&limit=30&offset=0&linked_partitioning=1&app_locale=en", scHeaders())
-                local collection = data and (data.collection or data.data)
-                if type(collection) == "table" then
-                    answered = true
-                    local out = {}
-                    for _, t in ipairs(collection) do
-                        local r = scToResult(t)
-                        if r then out[#out + 1] = r end
-                    end
-                    if #out > 0 then return out end
-                end
-            end
-            if answered then return {} end
-            scReset()
-        end
-        return nil, T("SoundCloud недоступен") .. " [HTTP " .. tostring(code) .. "]"
-    end
-
-    local function downloadHls(playlistUrl, depth, headers, playlistBody)
-        depth = depth or 0
-        headers = headers or {["Accept"] = "*/*"}
-        if depth > 2 then return nil end
-        local m3u = playlistBody or get(playlistUrl, headers)
-        if type(m3u) ~= "string" then return nil end
-        local base = playlistUrl:match("^(.*/)") or ""
-        local segments, bestVariant, bestBandwidth, mapUrl = {}, nil, -1, nil
-        local pendingBandwidth
-        for line in m3u:gmatch("[^\r\n]+") do
-            if line:find("#EXT%-X%-STREAM%-INF") then
-                pendingBandwidth = tonumber(line:match("BANDWIDTH=(%d+)")) or 0
-            elseif pendingBandwidth and line:sub(1, 1) ~= "#" and line ~= "" then
-                if pendingBandwidth >= bestBandwidth then
-                    bestBandwidth = pendingBandwidth
-                    bestVariant = line:find("^https?://") and line or (base .. line)
-                end
-                pendingBandwidth = nil
-            elseif line:find("#EXT%-X%-MAP:") then
-                local uri = line:match('URI="([^"]+)"')
-                if uri then mapUrl = uri:find("^https?://") and uri or (base .. uri) end
-            elseif line:sub(1, 1) ~= "#" and line ~= "" then
-                segments[#segments + 1] = line:find("^https?://") and line or (base .. line)
-            end
-        end
-        if bestVariant then return downloadHls(bestVariant, depth + 1, headers) end
-        if #segments == 0 then return nil end
-        local parts, failed = {}, false
-        local BATCH = 6
-        for first = 1, #segments, BATCH do
-            local pending = 0
-            for i = first, math.min(#segments, first + BATCH - 1) do
-                pending += 1
-                task.spawn(function()
-                    local body = get(segments[i], headers)
-                    if type(body) == "string" and #body > 0 then
-                        parts[i] = i > 1 and stripId3(body) or body
-                    else
-                        failed = true
-                    end
-                    pending -= 1
-                end)
-            end
-            local startedAt = os.clock()
-            while pending > 0 and os.clock() - startedAt < 30 do task.wait(.05) end
-            if failed or pending > 0 then return nil end
-        end
-        local joined = table.concat(parts)
-        if mapUrl then
-            local init = get(mapUrl, headers)
-            if type(init) == "string" and #init > 0 then joined = init .. joined end
-        end
-        return joined
-    end
-    local scCobaltFallback
-    local function downloadSC(r)
-        for attempt = 1, 2 do
-            local cid = scGetClient(attempt == 2)
-            if not cid then break end
-            if not r.tc then
-                local full = getJson("https://api-v2.soundcloud.com/tracks/" .. r.id .. "?client_id=" .. cid, scHeaders())
-                local rr = full and scToResult(full)
-                if rr and rr.tc then r.tc, r.hls, r.auth = rr.tc, rr.hls, rr.auth end
-            end
-            if not r.tc then break end
-            local url = r.tc .. (r.tc:find("?", 1, true) and "&" or "?") .. "client_id=" .. cid
-            if r.auth then url = url .. "&track_authorization=" .. enc(r.auth) end
-            local data = getJson(url, scHeaders())
-            if data and data.url then
-                local body
-                if r.hls then body = downloadHls(data.url) else body = get(data.url, {["Accept"] = "*/*"}) end
-                if validAudio(body) then return body end
-            end
-            scReset()
-        end
-        if scCobaltFallback then
-            local fallback = scCobaltFallback(r)
-            if validAudio(fallback) then return fallback end
-        end
-        return nil
-    end
-
-    local AUDIUS_HOSTS = {"https://api.audius.co", "https://discoveryprovider.audius.co"}
-    local function searchAudius(q)
-        for _, host in ipairs(AUDIUS_HOSTS) do
-            local d = getJson(host .. "/v1/tracks/search?query=" .. enc(q) .. "&limit=30&app_name=AuraMe")
-            if type(d) == "table" and type(d.data) == "table" then
-                local out = {}
-                for _, t in ipairs(d.data) do
-                    if t.id and t.title and t.is_streamable ~= false and t.is_delete ~= true then
-                        local art = t.artwork
-                        local cover = type(art) == "table" and (art["480x480"] or art["150x150"] or art["1000x1000"]) or nil
-                        out[#out + 1] = {src = "audius", id = tostring(t.id), title = tostring(t.title), artist = t.user and t.user.name or "",
-                            dur = tonumber(t.duration) or 0, cover = cover}
-                    end
-                end
-                if #out > 0 then return out end
-                if #d.data == 0 then return {} end
-            end
-        end
-        return nil, "Audius недоступен"
-    end
-    local function downloadAudius(r)
-        for _, host in ipairs(AUDIUS_HOSTS) do
-            local d = getJson(host .. "/v1/tracks/" .. enc(r.id) .. "/stream?app_name=AuraMe&no_redirect=true")
-            local link = type(d) == "table" and type(d.data) == "string" and d.data or nil
-            if link then
-                local body = get(link, {["Accept"] = "*/*"})
-                if validAudio(body) then return body end
-            end
-            local body = get(host .. "/v1/tracks/" .. enc(r.id) .. "/stream?app_name=AuraMe", {["Accept"] = "*/*"})
-            if validAudio(body) then return body end
-        end
-        return nil
-    end
-
-
     local function searchDeezer(q)
-        local d = getJson("https://api.deezer.com/search?q=" .. enc(q) .. "&limit=30")
-        if not d or type(d.data) ~= "table" then return nil, "Deezer недоступен" end
-        local out = {}
-        for _, t in ipairs(d.data) do
-            if t.preview and t.preview ~= "" then
-                local fullDuration = tonumber(t.duration) or 0
-                out[#out + 1] = {src = "deezer", id = tostring(t.id), title = t.title or "?", artist = t.artist and t.artist.name or "",
-                    dur = 30, full = fullDuration, previewDur = 30, url = t.preview, snip = true,
-                    cover = t.album and (t.album.cover_big or t.album.cover_medium)}
+        q = trim(tostring(q or ""))
+        if q == "" then return {}, nil end
+        
+        
+        local endpoints = {
+            "https://api.deezer.com/search?q=" .. enc(q) .. "&limit=30",
+            "https://api.deezer.com/search/track?q=" .. enc(q) .. "&limit=30",
+        }
+        local d, code
+        for _, endpoint in ipairs(endpoints) do
+            local candidate, status = getJson(endpoint, { ["Accept"] = "application/json" })
+            if type(candidate) == "table" and type(candidate.data) == "table" then
+                d, code = candidate, status
+                if #candidate.data > 0 then break end
+            else
+                code = status or code
             end
         end
-        return out
+        if type(d) ~= "table" or type(d.data) ~= "table" then
+            return nil, code and code > 0 and ("Deezer HTTP error: " .. tostring(code)) or "Deezer недоступен"
+        end
+        local out, seen = {}, {}
+        for _, t in ipairs(d.data) do
+            local id = tostring(t.id or "")
+            local preview = tostring(t.preview or "")
+            if id ~= "" and preview ~= "" and not seen[id] then
+                seen[id] = true
+                out[#out + 1] = {src = "deezer", id = id, title = t.title or "?", artist = t.artist and t.artist.name or "",
+                    album = t.album and t.album.title or "", dur = 30, full = tonumber(t.duration) or 0, url = preview, snip = true,
+                    cover = t.album and (t.album.cover_big or t.album.cover_medium or t.album.cover)}
+            end
+        end
+        return #out > 0 and out or nil, #out == 0 and "Ничего не найдено" or nil
     end
 
     local YT_KEY_WEB = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8"
@@ -5806,7 +5614,7 @@ do
                         local c1 = cols[1].musicResponsiveListItemFlexColumnRenderer
                         local c2 = cols[2] and cols[2].musicResponsiveListItemFlexColumnRenderer
                         local title = c1 and ytText(c1.text) or ""
-                        local artist, dur = "", 0
+                        local artist, album, dur = "", "", 0
                         if c2 and c2.text and type(c2.text.runs) == "table" then
                             local fields = {}
                             for _, run in ipairs(c2.text.runs) do
@@ -5815,8 +5623,12 @@ do
                             end
                             if fields[1] == "Song" or fields[1] == "Video" then table.remove(fields, 1) end
                             artist = fields[1] or ""
+                            album = fields[2] or ""
                             for _, f in ipairs(fields) do
-                                if f:find("^%d+:%d+") then dur = parseClock(f) end
+                                if f:find("^%d+:%d+") then
+                                    dur = parseClock(f)
+                                    if album == f then album = "" end
+                                end
                             end
                         end
                         local cover
@@ -5825,7 +5637,8 @@ do
                             cover = thumb.thumbnails[#thumb.thumbnails].url
                         end
                         if title ~= "" then
-                            out[#out + 1] = {src = "yt", id = vid, title = title, artist = artist, dur = dur, cover = cover or ("https://i.ytimg.com/vi/" .. vid .. "/hqdefault.jpg")}
+                            out[#out + 1] = {src = "yt", id = vid, title = title, artist = artist, album = album, dur = dur,
+                                full = dur, cover = cover or ("https://i.ytimg.com/vi/" .. vid .. "/hqdefault.jpg")}
                         end
                     end
                 end
@@ -5866,7 +5679,7 @@ do
         return race(jobs, 20)
     end
     local function searchYT(q)
-        -- Query the Music and YouTube-backed endpoints together; keep Music results first.
+        
         local music, web = nil, nil
         local musicDone, webDone = false, false
         task.spawn(function()
@@ -5922,11 +5735,11 @@ do
                         local services = it.services
                         local mediaOk = true
                         if type(services) == "table" then
-                            mediaOk = services.youtube == true or services.soundcloud == true
+                            mediaOk = services.youtube == true
                             if not mediaOk then
                                 for _, service in ipairs(services) do
                                     local name = tostring(service):lower()
-                                    if name == "youtube" or name == "soundcloud" then mediaOk = true break end
+                                    if name == "youtube" then mediaOk = true break end
                                 end
                             end
                         end
@@ -5950,7 +5763,6 @@ do
         if key ~= "" then headers["Authorization"] = "Api-Key " .. key end
         local payloads = {
             {path = "/", data = {url = videoUrl, downloadMode = "audio", audioFormat = "mp3", audioBitrate = "192"}},
-            {path = "/api/json", data = {url = videoUrl, isAudioOnly = true, aFormat = "mp3"}},
         }
         for _, pl in ipairs(payloads) do
             local raw = rawRequest({Url = base .. pl.path, Method = "POST", Headers = headers, Body = HttpService:JSONEncode(pl.data)})
@@ -5981,22 +5793,6 @@ do
                     if validAudio(audio) then return audio end
                 end
             end
-        end
-        return nil
-    end
-    scCobaltFallback = function(track)
-        local url = track and track.permalink
-        if type(url) ~= "string" or not url:find("^https?://soundcloud%.com/") then return nil end
-        local bases, seen = {}, {}
-        local function add(base)
-            base = trim(tostring(base or "")):gsub("/+$", "")
-            if base ~= "" and base:find("^https?://") and not seen[base] then seen[base] = true; bases[#bases + 1] = base end
-        end
-        for _, base in ipairs(COBALT_STATIC) do add(base) end
-        for _, base in ipairs(discoverCobalt()) do add(base) end
-        for i = 1, math.min(#bases, 8) do
-            local body = cobaltFetch(bases[i], url, "")
-            if validAudio(body) then return body end
         end
         return nil
     end
@@ -6045,38 +5841,31 @@ do
     local function matchOther(r)
         local q = trim((r.artist ~= "" and (r.artist .. " ") or "") .. r.title)
         q = q:gsub("%b()", " "):gsub("%b[]", " "):gsub("%s+", " ")
-        local function sameLength(x)
-            if not x.dur or x.dur <= 0 or not r.full or r.full <= 0 then return true end
-            return math.abs(x.dur - r.full) <= math.max(18, r.full * .09)
-        end
-        local function tryList(list, downloader)
-            if type(list) ~= "table" then return nil end
-            for i = 1, math.min(#list, 6) do
-                local candidate = list[i]
-                if sameLength(candidate) then
-                    local body = downloader(candidate)
-                    if validAudio(body) then
-                        candidate.fullResolved = true
-                        return body, candidate
-                    end
+        local okSearch, list = pcall(searchYT, q)
+        if not okSearch or type(list) ~= "table" then return nil end
+        local best, bestScore = nil, -1
+        for i = 1, math.min(#list, 8) do
+            local candidate = list[i]
+            local durationOk = not (candidate.dur and candidate.dur > 0 and r.full and r.full > 0)
+                or math.abs(candidate.dur - r.full) <= math.max(22, r.full * .11)
+            if durationOk then
+                local titleScore, artistScore = 0, 0
+                if X and type(X.sim) == "function" then
+                    local okT, st = pcall(X.sim, candidate.title or "", r.title or "")
+                    if okT then titleScore = tonumber(st) or 0 end
+                    local okA, sa = pcall(X.sim, candidate.artist or "", r.artist or "")
+                    if okA then artistScore = tonumber(sa) or 0 end
+                else
+                    titleScore = tostring(candidate.title or ""):lower() == tostring(r.title or ""):lower() and 1 or 0
+                    artistScore = tostring(candidate.artist or ""):lower() == tostring(r.artist or ""):lower() and .7 or 0
                 end
+                local score = titleScore * .7 + artistScore * .2 + (durationOk and .1 or 0) - (i - 1) * .002
+                if score > bestScore then best, bestScore = candidate, score end
             end
-            return nil
         end
-        local ok1, list = pcall(searchAudius, q)
-        if ok1 then
-            local body, match = tryList(list, downloadAudius)
-            if body then return body, match end
-        end
-        local ok2, scList = pcall(searchSC, q)
-        if ok2 then
-            local body, match = tryList(scList, downloadSC)
-            if body then return body, match end
-        end
-        local ok3, ytList = pcall(searchYT, q)
-        if ok3 and downloadYT then
-            local body, match = tryList(ytList, function(candidate) return downloadYT(candidate) end)
-            if body then return body, match end
+        if best and bestScore >= .55 and downloadYT then
+            local body = downloadYT(best)
+            if validAudio(body) then best.fullResolved = true; return body, best end
         end
         return nil
     end
@@ -6100,57 +5889,72 @@ do
         return race(jobs, 60)
     end
 
+    local function downloadDeezer(r)
+        
+        
+        local preview = tostring(r.url or "")
+        if preview == "" then return nil end
+        local body = get(preview, { ["Accept"] = "*/*", ["Referer"] = "https://www.deezer.com/" })
+        if validAudio(body) then return body end
+        
+        body = get(preview, { ["Accept"] = "*/*" })
+        if validAudio(body) then return body end
+        return nil
+    end
+
     local function fetchTrack(r, onDone, stage)
         ensureCache()
         local safe = tostring(r.id):gsub("[^%w_%-]", "")
         local ext = r.ext or "mp3"
         local path = CACHE .. "/" .. r.src .. "_" .. safe .. "." .. ext
-        if isCached(path) then onDone(path, nil, r) return end
+        if isCached(path) then
+            if type(readfile) ~= "function" then onDone(path, nil, r) return end
+            local okRead, cachedBody = pcall(readfile, path)
+            if okRead and validAudio(cachedBody) then onDone(path, nil, r) return end
+            if type(delfile) == "function" then pcall(delfile, path) end
+        end
         local body, used = nil, r
-        if r.src == "sc" then
-            body = downloadSC(r)
-            if not validAudio(body) then
-                stage("SoundCloud: ищу трек в других источниках...")
-                body = matchOther(r)
-            end
-        elseif r.src == "audius" then
-            body = downloadAudius(r)
-        elseif r.src == "yt" then
+        if r.src == "yt" then
             stage("YT Music: конвертация...")
             body = downloadYT(r, stage)
         elseif r.src == "deezer" then
-            stage("Deezer: ищу полную версию...")
-            local matched, match = matchOther(r)
-            if validAudio(matched) then
-                body, used = matched, match or r
-            else
-                stage("Deezer: загружаю доступное превью...")
-                body = get(r.url, { ["Accept"] = "*/*", ["Referer"] = "https://www.deezer.com/" })
+            stage("Deezer: загружаю превью...")
+            body = downloadDeezer(r)
+            if not validAudio(body) then
+                stage("Deezer: ищу полную версию через YT Music...")
+                local matched, match = matchOther(r)
+                if validAudio(matched) then body, used = matched, match or r end
             end
         else
-            body = get(r.url, {["Accept"] = "*/*"})
+            body = get(r.url, { ["Accept"] = "*/*" })
         end
         if not validAudio(body) then
-            onDone(nil, r.src == "yt" and "YT Music: публичные конвертеры сейчас недоступны" or "Не удалось скачать трек")
+            local message = r.src == "yt" and "YT Music: публичные конвертеры сейчас недоступны" or
+                (r.src == "deezer" and "Deezer: превью не загрузилось, попробуйте повторить поиск" or "Не удалось скачать трек")
+            onDone(nil, message)
             return
         end
         if not pcall(writefile, path, body) then onDone(nil, "Не удалось сохранить файл") return end
         onDone(path, nil, used)
     end
 
-
     local SOURCES = {
-        {name = "SoundCloud", search = searchSC},
-        {name = "YT Music", search = searchYT},
-        {name = "Audius", search = searchAudius},
         {name = "Deezer", search = searchDeezer},
+        {name = "YT Music", search = searchYT},
     }
 
 
     local function setStatus(text, col)
         if not statusLbl or not statusLbl.Parent then return end
         hintActive = false
-        statusLbl.Text = T(text)
+        local display = tostring(text or "")
+        local httpPrefix = "Deezer HTTP error: "
+        if display:sub(1, #httpPrefix) == httpPrefix then
+            display = T("Deezer HTTP error: ") .. display:sub(#httpPrefix + 1)
+        else
+            display = T(display)
+        end
+        statusLbl.Text = display
         statusLbl.TextColor3 = col or C.sub
     end
     local function fmtDur(s)
@@ -6187,7 +5991,14 @@ do
                             r.snip = false
                             r.dur = used.dur or r.full or r.dur
                         end
-                        local info = {cover = (used and used.cover) or r.cover, dur = (used and used.dur) or r.dur or r.full, keepTitle = true, online = true}
+                        local info = {
+            cover = (used and used.cover) or r.cover,
+            dur = (used and used.dur) or r.dur or r.full,
+            full = (used and tonumber(used.full)) or tonumber(r.full) or tonumber(r.dur) or 0,
+            album = (used and used.album) or r.album or "",
+            keepTitle = true,
+            online = true,
+        }
                         if kind == "play" then
                             play(path, "file", r.title, r.artist, info)
                         else
@@ -6229,16 +6040,12 @@ do
             local list, err
             local isLink = q:find("^https?://") ~= nil
             local lowered = q:lower()
-            local ytId = isLink and lowered:find("music%.youtube%.com/") and q:match("[?&]v=([%w_%-]+)")
+            local ytId = isLink and (lowered:find("music%.youtube%.com/") or lowered:find("youtube%.com/") or lowered:find("youtu%.be/")) and q:match("[?&]v=([%w_%-]+)")
+            if not ytId and isLink then ytId = q:match("youtu%.be/([%w_%-]+)") end
             local okSearch = pcall(function()
                 if ytId then
                     local d = getJson("https://www.youtube.com/oembed?format=json&url=" .. enc("https://www.youtube.com/watch?v=" .. ytId))
                     list = {{src = "yt", id = ytId, title = d and d.title or ("YouTube " .. ytId), artist = d and d.author_name or "", dur = 0, cover = "https://i.ytimg.com/vi/" .. ytId .. "/hqdefault.jpg"}}
-                elseif isLink and lowered:find("soundcloud%.com/") then
-                    local cid = scGetClient()
-                    local d = cid and getJson("https://api-v2.soundcloud.com/resolve?url=" .. enc(q) .. "&client_id=" .. cid, scHeaders())
-                    local r = d and (d.kind == "track" or d.id) and scToResult(d)
-                    if r then list = {r} else err = "SoundCloud: ссылка не распознана или трек закрыт" end
                 elseif isLink and (lowered:find("%.mp3") or lowered:find("%.ogg") or lowered:find("%.wav") or lowered:find("%.flac") or lowered:find("%.m4a")) then
                     local ext = lowered:match("%.(mp3)") or lowered:match("%.(ogg)") or lowered:match("%.(wav)") or lowered:match("%.(flac)") or lowered:match("%.(m4a)")
                     local name = q:match("([^/?#]+)%.%w+[?#]?[^/]*$") or "audio"
@@ -6257,7 +6064,7 @@ do
     end
 
     U.section(page, "ОНЛАЙН-ПОИСК")
-    local chipCard = U.card(page, 88)
+    local chipCard = U.card(page, 52)
     local chips = {}
     local function paintChips()
         for i, chip in ipairs(chips) do
@@ -6278,7 +6085,9 @@ do
             paintChips()
         end)
     end
-    if tonumber(cfg.onlineSource) and SOURCES[cfg.onlineSource] then sourceIdx = cfg.onlineSource; paintChips() else sourceIdx = 1 end
+    if savedOnlineSource == 2 then sourceIdx = 2 else sourceIdx = 1 end
+    cfg.onlineSource = sourceIdx
+    paintChips()
 
     local searchCard = U.card(page, 42)
     searchBox = U.new("TextBox", {Text = "", ClearTextOnFocus = false, Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.sub,
@@ -9627,36 +9436,22 @@ do
     end
 
     function RTX.setTech(on)
+        
+        
         if on then
-            -- Prefer the current Roblox LightingStyle API. Technology.Future is a legacy fallback.
-            if RTX.styleSnap == nil then
-                local ok, value = pcall(function() return Lighting.LightingStyle end)
-                if ok then RTX.styleSnap = value end
+            if RTX.techSnap == nil and gethiddenproperty then
+                local ok, value = pcall(gethiddenproperty, Lighting, "Technology")
+                if ok then RTX.techSnap = value end
             end
-            local styleOK = pcall(function() Lighting.LightingStyle = Enum.LightingStyle.Realistic end)
-            if not styleOK and sethiddenproperty then
-                styleOK = pcall(sethiddenproperty, Lighting, "LightingStyle", Enum.LightingStyle.Realistic)
-            end
-            RTX.styleChanged = styleOK or RTX.styleChanged == true
-            if not RTX.styleChanged and sethiddenproperty then
-                if RTX.techSnap == nil and gethiddenproperty then
-                    local ok, value = pcall(gethiddenproperty, Lighting, "Technology")
-                    if ok then RTX.techSnap = value end
-                end
-                pcall(sethiddenproperty, Lighting, "Technology", Enum.Technology.Future)
+            if sethiddenproperty then
+                local ok = pcall(sethiddenproperty, Lighting, "Technology", Enum.Technology.Future)
+                RTX.techChanged = ok or RTX.techChanged == true
             end
         else
-            if RTX.styleChanged and RTX.styleSnap ~= nil then
-                local restored = pcall(function() Lighting.LightingStyle = RTX.styleSnap end)
-                if not restored and sethiddenproperty then
-                    pcall(sethiddenproperty, Lighting, "LightingStyle", RTX.styleSnap)
-                end
-            end
-            RTX.styleSnap, RTX.styleChanged = nil, false
-            if RTX.techSnap ~= nil and sethiddenproperty then
+            if RTX.techChanged and RTX.techSnap ~= nil and sethiddenproperty then
                 pcall(sethiddenproperty, Lighting, "Technology", RTX.techSnap)
-                RTX.techSnap = nil
             end
+            RTX.techSnap, RTX.techChanged = nil, false
         end
     end
 
@@ -9692,9 +9487,14 @@ do
         if not fx.flash then return end
         fx.flash.Brightness = amount
         tweenTo(fx.flash, {Brightness = 0}, dur)
+        local mode = RTX.modes[RTX.mode]
         if RTX.flashF then
-            RTX.flashF.BackgroundTransparency = 1 - amount * .8
-            TS:Create(RTX.flashF, TweenInfo.new(dur, EASE.Quad, DIR.Out), {BackgroundTransparency = 1}):Play()
+            if mode and mode.worldOnly then
+                RTX.flashF.BackgroundTransparency = 1
+            else
+                RTX.flashF.BackgroundTransparency = 1 - amount * .8
+                TS:Create(RTX.flashF, TweenInfo.new(dur, EASE.Quad, DIR.Out), {BackgroundTransparency = 1}):Play()
+            end
         end
     end
 
@@ -9710,9 +9510,10 @@ do
         local t = os.clock() - RTX.t0
         local ka = 1 - math.exp(-dt * 2.2)
         RTX.vig += (RTX.vigTarget - RTX.vig) * ka
-        local vTot = math.clamp(RTX.vig + (RTX.musicVig or 0), 0, 1)
+        local worldOnly = m.worldOnly == true
+        local vTot = worldOnly and 0 or math.clamp(RTX.vig + (RTX.musicVig or 0), 0, 1)
         for _, f in ipairs(RTX.vigs) do f.BackgroundTransparency = 1 - vTot end
-        local bTarget = RTX.barsTarget
+        local bTarget = worldOnly and 0 or RTX.barsTarget
         if bTarget > 0 then bTarget = math.min(.2, bTarget + (RTX.musicBars or 0)) end
         RTX.bars += ((RTX.opt.letterbox and bTarget or 0) - RTX.bars) * ka
         RTX.barTop.Size = UDim2.fromScale(1, RTX.bars)
@@ -9720,7 +9521,7 @@ do
         RTX.clockCur += (RTX.clockTarget - RTX.clockCur) * (1 - math.exp(-dt * 1.2))
         RTX.clockPh = (RTX.clockPh or 0) + dt * RTX.clockSpeed * (1 + (RTX.musicSpeed or 0))
         Lighting.ClockTime = (RTX.clockCur + math.sin(RTX.clockPh) * RTX.clockAmp) % 24
-        RTX.layer.Visible = RTX.opt.overlay
+        RTX.layer.Visible = (not worldOnly) and RTX.opt.overlay
         local runModeUpdate, modeDt = true, dt
         if RTX.opt.performance then
             RTX.updateAccum += dt
@@ -9751,7 +9552,7 @@ do
         if RTX.folder then RTX.folder:Destroy() RTX.folder = nil end
         snapshot()
         ensureFx()
-        if RTX.opt.future or idx == 9 then RTX.setTech(true) end
+        if RTX.opt.future then RTX.setTech(true) end
         buildOverlay()
         RTX.folder = Instance.new("Folder")
         RTX.folder.Name = "AuraRTXFX"
@@ -9773,7 +9574,7 @@ do
         for _, l in pairs(RTX.lights) do pcall(function() l:Destroy() end) end
         table.clear(RTX.lights)
         RTX.mode = idx
-        if RTX.opt.future or idx == 9 then RTX.setTech(true) else RTX.setTech(false) end
+        if RTX.opt.future then RTX.setTech(true) else RTX.setTech(false) end
         initMode()
         applyProfile(1.8)
     end
@@ -10331,555 +10132,1028 @@ do
     }
     local function nowT() return os.clock() - RTX.t0 end
 
+    
+    
+    function RTX.worldFolder(name)
+        local folder = Instance.new("Folder")
+        folder.Name = "AuraRTX_" .. tostring(name or "World")
+        folder.Parent = RTX.folder
+        return folder
+    end
+
+    function RTX.worldPart(parent, name, size, cf, color, material, transparency, shape)
+        local part = Instance.new("Part")
+        part.Name = name or "AuraWorldPart"
+        part.Anchored = true
+        part.CanCollide = false
+        part.CanTouch = false
+        part.CanQuery = false
+        part.CastShadow = false
+        part.Massless = true
+        part.Locked = true
+        part.Size = size or Vector3.new(1, 1, 1)
+        part.CFrame = cf or CFrame.new()
+        part.Color = color or WHITE
+        part.Material = material or Enum.Material.SmoothPlastic
+        part.Transparency = transparency or 0
+        if shape then part.Shape = shape end
+        part.Parent = parent
+        return part
+    end
+
+    function RTX.worldSegment(parent, name, a, b, width, color, material, transparency)
+        local delta = b - a
+        if delta.Magnitude < .01 then return nil end
+        local part = RTX.worldPart(parent, name, Vector3.new(width, width, delta.Magnitude), CFrame.lookAt((a + b) * .5, b), color, material, transparency)
+        return part
+    end
+
+    function RTX.groundAt(position)
+        local params = RaycastParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        local exclude = {RTX.folder}
+        if lp.Character then exclude[#exclude + 1] = lp.Character end
+        params.FilterDescendantsInstances = exclude
+        local result = workspace:Raycast(position + Vector3.new(0, 80, 0), Vector3.new(0, -280, 0), params)
+        return result and result.Position or nil
+    end
+
+    function RTX.worldEchoBurst(parent, cam, options)
+        options = options or {}
+        if not parent or not parent.Parent or not cam then return 0 end
+        local radius = options.radius or 72
+        local params = OverlapParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        local exclude = {RTX.folder}
+        if lp.Character then exclude[#exclude + 1] = lp.Character end
+        params.FilterDescendantsInstances = exclude
+        params.MaxParts = 180
+        local center = cam.CFrame.Position + cam.CFrame.LookVector * 18
+        local ok, found = pcall(function() return workspace:GetPartBoundsInRadius(center, radius, params) end)
+        if not ok or type(found) ~= "table" then return 0 end
+        local candidates = {}
+        for _, source in ipairs(found) do
+            if source and source.Parent and source:IsA("BasePart") and source.Anchored
+                and source.Transparency < .72 and source.Size.Magnitude > (options.minSize or 3)
+                and source.Size.Magnitude < 95 and not (lp.Character and source:IsDescendantOf(lp.Character)) then
+                local offset = source.Position - cam.CFrame.Position
+                local distance = offset.Magnitude
+                if distance > 10 and distance < radius and offset.Unit:Dot(cam.CFrame.LookVector) > .08 then
+                    candidates[#candidates + 1] = source
+                end
+            end
+        end
+        for i = #candidates, 2, -1 do
+            local j = math.random(1, i)
+            candidates[i], candidates[j] = candidates[j], candidates[i]
+        end
+        local made = 0
+        for i = 1, math.min(#candidates, options.count or 3) do
+            local source = candidates[i]
+            local okClone, clone = pcall(function() return source:Clone() end)
+            if okClone and clone and clone:IsA("BasePart") then
+                clone.Name = options.name or "AuraPerceptionEcho"
+                for _, child in ipairs(clone:GetDescendants()) do
+                    if not (child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture") or child:IsA("SurfaceAppearance")) then
+                        pcall(function() child:Destroy() end)
+                    end
+                end
+                clone.Anchored = true
+                clone.CanCollide, clone.CanTouch, clone.CanQuery = false, false, false
+                clone.CastShadow = false
+                clone.Massless = true
+                clone.Material = options.material or Enum.Material.SmoothPlastic
+                clone.Color = source.Color:Lerp(options.tint or Color3.fromRGB(176, 181, 191), options.tintMix or .62)
+                clone.Transparency = options.alpha or .72
+                local scaleMin = options.scaleMin or 1
+                local scaleMax = options.scaleMax or scaleMin
+                local scale = scaleMin + math.random() * math.max(0, scaleMax - scaleMin)
+                if math.abs(scale - 1) > .001 then pcall(function() clone.Size = source.Size * scale end) end
+                local offset = options.offset or 1.8
+                local rotation = options.rotation or 0
+                local randomRotation = CFrame.Angles((math.random() - .5) * rotation, (math.random() - .5) * rotation, (math.random() - .5) * rotation)
+                clone.CFrame = source.CFrame * CFrame.new(
+                    (math.random() - .5) * offset,
+                    (math.random() - .5) * offset,
+                    (math.random() - .5) * offset) * randomRotation
+                clone.Parent = parent
+                if options.outline then
+                    local h = Instance.new("Highlight")
+                    h.Name = "AuraPerceptionOutline"
+                    h.Adornee = clone
+                    h.DepthMode = Enum.HighlightDepthMode.Occluded
+                    h.FillColor = options.outline
+                    h.OutlineColor = options.outline
+                    h.FillTransparency = .86
+                    h.OutlineTransparency = .38
+                    h.Parent = parent
+                    task.delay(options.life or 2.1, function() pcall(function() h:Destroy() end) end)
+                end
+                local duration = options.life or 2.8
+                task.delay(.08, function()
+                    if clone.Parent then
+                        local targetCFrame = clone.CFrame
+                        if options.drift and options.drift > 0 then
+                            targetCFrame = targetCFrame * CFrame.new((math.random() - .5) * options.drift,
+                                (math.random() - .5) * options.drift * .35, (math.random() - .5) * options.drift)
+                        end
+                        local okTween, tween = pcall(function()
+                            return TS:Create(clone, TweenInfo.new(duration, EASE.Sine, DIR.Out), {Transparency = 1, CFrame = targetCFrame})
+                        end)
+                        if okTween and tween then tween:Play() end
+                    end
+                end)
+                task.delay(duration + .18, function() pcall(function() clone:Destroy() end) end)
+                made += 1
+            end
+        end
+        return made
+    end
+
+    function RTX.worldPerceptionBurst(parent, cam, options)
+        options = options or {}
+        if not parent or not parent.Parent or not cam then return 0 end
+        local params = OverlapParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        local exclude = {RTX.folder}
+        if lp.Character then exclude[#exclude + 1] = lp.Character end
+        params.FilterDescendantsInstances = exclude
+        params.MaxParts = 150
+        local center = cam.CFrame.Position + cam.CFrame.LookVector * 17
+        local ok, found = pcall(function()
+            return workspace:GetPartBoundsInRadius(center, options.radius or 66, params)
+        end)
+        if not ok or type(found) ~= "table" then return 0 end
+        local candidates = {}
+        for _, part in ipairs(found) do
+            if part:IsA("BasePart") and part.Anchored and part.Transparency < .72
+                and part.Size.Magnitude > (options.minSize or 3.4) and part.Size.Magnitude < 85 then
+                local offset = part.Position - cam.CFrame.Position
+                if offset.Magnitude > 9 and offset.Magnitude < (options.radius or 66)
+                    and offset.Unit:Dot(cam.CFrame.LookVector) > .12 then
+                    candidates[#candidates + 1] = part
+                end
+            end
+        end
+        for i = #candidates, 2, -1 do
+            local j = math.random(1, i)
+            candidates[i], candidates[j] = candidates[j], candidates[i]
+        end
+        local made = 0
+        for i = 1, math.min(#candidates, options.count or 2) do
+            local source = candidates[i]
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "AuraPerceptionSplitOutline"
+            highlight.Adornee = source
+            highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+            highlight.FillTransparency = 1
+            highlight.OutlineTransparency = .18
+            highlight.OutlineColor = options.colorA or Color3.fromRGB(164, 143, 191)
+            highlight.Parent = parent
+            local life = options.life or .82
+            task.spawn(function()
+                local started = os.clock()
+                local phase = 0
+                while highlight.Parent and source.Parent and os.clock() - started < life do
+                    phase += 1
+                    local blend = .5 + .5 * math.sin(phase * .22)
+                    local colorA = options.colorA or Color3.fromRGB(164, 143, 191)
+                    local colorB = options.colorB or Color3.fromRGB(190, 197, 210)
+                    highlight.OutlineColor = colorA:Lerp(colorB, blend)
+                    highlight.OutlineTransparency = .12 + (1 - blend) * .18
+                    task.wait(.12)
+                end
+                pcall(function() highlight:Destroy() end)
+            end)
+            local base = source.CFrame
+            
+            
+            for ghostIndex = 1, 2 do
+                local okClone, ghost = pcall(function() return source:Clone() end)
+                if okClone and ghost and ghost:IsA("BasePart") then
+                    for _, child in ipairs(ghost:GetDescendants()) do
+                        if not (child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture") or child:IsA("SurfaceAppearance")) then
+                            pcall(function() child:Destroy() end)
+                        end
+                    end
+                    ghost.Name = ghostIndex == 1 and "AuraSplitSilhouette_Cyan" or "AuraSplitSilhouette_Magenta"
+                    ghost.Anchored = true
+                    ghost.CanCollide, ghost.CanTouch, ghost.CanQuery = false, false, false
+                    ghost.CastShadow, ghost.Massless = false, true
+                    ghost.Material = Enum.Material.Neon
+                    ghost.Color = ghostIndex == 1 and (options.colorA or Color3.fromRGB(145, 134, 179)) or (options.colorB or Color3.fromRGB(190, 197, 210))
+                    ghost.Transparency = ghostIndex == 1 and (options.alphaA or .79) or (options.alphaB or .84)
+                    local side = (ghostIndex == 1 and -1 or 1) * (options.offset or (1.18 + math.random() * .52))
+                    local shift = cam.CFrame.RightVector * side
+                        + cam.CFrame.UpVector * ((math.random() - .5) * .64)
+                        + cam.CFrame.LookVector * ((math.random() - .5) * .32)
+                    ghost.CFrame = base * CFrame.new(shift)
+                    ghost.Parent = parent
+                    local target = base * CFrame.new(shift * (1.55 + math.random() * .25))
+                    local okTween, tween = pcall(function()
+                        return TS:Create(ghost, TweenInfo.new(life, EASE.Quad, DIR.Out), {CFrame = target, Transparency = 1})
+                    end)
+                    if okTween and tween then tween:Play() end
+                    task.delay(life + .12, function() pcall(function() ghost:Destroy() end) end)
+                end
+            end
+            made += 1
+        end
+        return made
+    end
+
     do
-        local M = {}
+        local M = {worldOnly = true}
         function M.profile(k)
             local kc = math.min(k, 1)
             return {
-                light = {Brightness = .7, ExposureCompensation = .25 * k, EnvironmentDiffuseScale = .7, EnvironmentSpecularScale = 1,
-                    ShadowSoftness = .3, Ambient = C3(22, 46, 70), OutdoorAmbient = C3(34, 80, 104),
-                    ColorShift_Top = C3(90, 255, 180), ColorShift_Bottom = C3(40, 24, 90), GeographicLatitude = 65},
-                bloom = {Intensity = .95 * k, Size = 50, Threshold = .66},
-                cc = {Brightness = 0, Contrast = .24 * k, Saturation = .34 * k, TintColor = WHITE:Lerp(C3(205, 255, 235), .65 * kc)},
-                rays = {Intensity = .05 * k, Spread = .5},
-                dof = {FarIntensity = .12 * k, NearIntensity = 0, FocusDistance = 60, InFocusRadius = 40},
-                atmo = {Density = .3, Offset = .1, Color = C3(96, 210, 180), Decay = C3(30, 64, 120), Glare = .4, Haze = 2},
-                terrain = {WaterReflectance = 1, WaterTransparency = .55},
-                vig = math.clamp(.48 * k, 0, .8), bars = 0, clock = 1.1, clockAmp = .2, clockSpeed = .03,
-                refl = {materials = SHINY, amount = .2},
+                light = {Brightness = .82, ExposureCompensation = .18 * k, EnvironmentDiffuseScale = .76, EnvironmentSpecularScale = 1,
+                    ShadowSoftness = .23, Ambient = C3(39, 81, 94), OutdoorAmbient = C3(65, 124, 133),
+                    ColorShift_Top = C3(83, 236, 207), ColorShift_Bottom = C3(80, 61, 145), GeographicLatitude = 65},
+                bloom = {Intensity = .82 * k, Size = 52, Threshold = .72},
+                cc = {Brightness = .015 * k, Contrast = .18 * k, Saturation = .31 * k, TintColor = WHITE:Lerp(C3(205, 255, 241), .38 * kc)},
+                rays = {Intensity = .045 * k, Spread = .65},
+                dof = {FarIntensity = .08 * k, NearIntensity = 0, FocusDistance = 90, InFocusRadius = 65},
+                atmo = {Density = .21, Offset = .16, Color = C3(92, 208, 186), Decay = C3(56, 71, 143), Glare = .22 * k, Haze = 1.1},
+                terrain = {WaterReflectance = .78, WaterTransparency = .56},
+                vig = 0, bars = 0, clock = 1.2, clockAmp = .16, clockSpeed = .018,
+                refl = {materials = SHINY, amount = .12},
             }
         end
-        function M.init(layer)
-            local ctx = {rib = {}, stars = {}, t0 = nowT()}
-            local cols = {C3(80, 255, 170), C3(60, 230, 255), C3(150, 110, 255), C3(120, 255, 200)}
-            for i = 1, 10 do
-                local rib = {layers = {}, base = i / 11, ph = rnd() * 6.28, sp = .12 + rnd() * .18}
-                local w = rnd(240, 420)
-                for j = 1, 4 do
-                    local f = new("Frame", {AnchorPoint = Vector2.new(.5, 0), Position = UDim2.fromScale(rib.base, 0),
-                        Size = UDim2.new(0, w * (1 - (j - 1) * .32), .78, 0), BackgroundColor3 = WHITE, BackgroundTransparency = .86 - j * .02}, layer)
-                    new("UIGradient", {Rotation = 90,
-                        Color = ColorSequence.new({kp(0, cols[(i % 4) + 1]), kp(.55, cols[((i + 1) % 4) + 1]), kp(1, cols[((i + 2) % 4) + 1])}),
-                        Transparency = NumberSequence.new({nk(0, 1), nk(.18, .3), nk(.62, .7), nk(1, 1)})}, f)
-                    rib.layers[j] = f
+        function M.init()
+            local folder = RTX.worldFolder("Aurora")
+            local ctx = {folder = folder, ribbons = {}, stars = {}, t0 = nowT()}
+            local palettes = {
+                {C3(83, 255, 197), C3(56, 215, 255), C3(150, 116, 255)},
+                {C3(111, 255, 205), C3(88, 185, 255), C3(193, 143, 255)},
+                {C3(74, 227, 194), C3(133, 209, 255), C3(188, 151, 255)},
+            }
+            for i = 1, 7 do
+                local left = RTX.worldPart(folder, "AuroraAnchorL", Vector3.new(.2,.2,.2), CFrame.new(), WHITE, Enum.Material.SmoothPlastic, 1)
+                local right = RTX.worldPart(folder, "AuroraAnchorR", Vector3.new(.2,.2,.2), CFrame.new(), WHITE, Enum.Material.SmoothPlastic, 1)
+                local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+                a0.Parent, a1.Parent = left, right
+                for layer = 1, 2 do
+                    local beam = Instance.new("Beam")
+                    beam.Name = "AuroraRibbon"
+                    beam.Attachment0, beam.Attachment1 = a0, a1
+                    local colors = palettes[(i + layer - 2) % #palettes + 1]
+                    beam.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, colors[1]), ColorSequenceKeypoint.new(.52, colors[2]), ColorSequenceKeypoint.new(1, colors[3])})
+                    beam.Width0 = (layer == 1 and 8 or 4) + (i % 3)
+                    beam.Width1 = (layer == 1 and 13 or 6) + (i % 2)
+                    beam.CurveSize0 = 36 + i * 4
+                    beam.CurveSize1 = -31 - i * 3
+                    beam.Segments = 24
+                    beam.LightEmission = layer == 1 and .76 or .98
+                    beam.LightInfluence = 0
+                    beam.FaceCamera = false
+                    beam.Transparency = NumberSequence.new({nk(0,.78), nk(.18,.24), nk(.72,.34), nk(1,.9)})
+                    beam.Parent = folder
+                    ctx.ribbons[#ctx.ribbons + 1] = {beam = beam, left = left, right = right, idx = i, layer = layer, phase = i * .87 + layer}
                 end
-                ctx.rib[i] = rib
             end
-            local g = new("Frame", {AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, .3), BackgroundColor3 = C3(70, 255, 170), BackgroundTransparency = .84}, layer)
-            new("UIGradient", {Rotation = 270, Transparency = NumberSequence.new({nk(0, 0), nk(1, 1)})}, g)
-            ctx.ground = g
-            ctx.horizonGlow = new("Frame", {AnchorPoint = Vector2.new(.5,1), Position = UDim2.fromScale(.5,1), Size = UDim2.fromScale(1,.36), BackgroundColor3 = C3(90,255,211), BackgroundTransparency = .93}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new(C3(80,255,206), C3(120,150,255)), Transparency = NumberSequence.new({nk(0,.12),nk(1,1)})}, ctx.horizonGlow)
-            ctx.shimmers = {}
-            for i = 1, 18 do
-                local f = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(rnd(), rnd()*.7), Size = UDim2.fromOffset(1, rnd(12,30)), BackgroundColor3 = i%2==0 and C3(190,255,232) or C3(180,210,255), BackgroundTransparency = .92, Rotation = rnd(-8,8)}, layer)
-                ctx.shimmers[i] = {f=f, x=f.Position.X.Scale, y=f.Position.Y.Scale, phase=rnd()*6.28}
-            end
-            for i = 1, 112 do
-                local s = RTX.circle(layer, rnd(1, 3), UDim2.fromScale(rnd(), rnd() * .72), WHITE, .3, nil)
-                ctx.stars[i] = {f = s, ph = rnd() * 6.28, sp = .8 + rnd() * 2}
+            local starCount = UIS.TouchEnabled and 18 or 32
+            for i = 1, starCount do
+                local size = .12 + math.random() * .22
+                local star = RTX.worldPart(folder, "AuroraStar", Vector3.new(size,size,size), CFrame.new(),
+                    i % 4 == 0 and C3(190, 181, 255) or C3(208, 255, 237), Enum.Material.Neon, .12, Enum.PartType.Ball)
+                local light
+                if i % 8 == 0 then
+                    light = Instance.new("PointLight")
+                    light.Color = star.Color
+                    light.Range = 8
+                    light.Brightness = .22
+                    light.Parent = star
+                end
+                ctx.stars[i] = {part = star, x = (math.random() - .5) * 170, y = 12 + math.random() * 66,
+                    z = 78 + math.random() * 100, phase = math.random() * 6.28, light = light}
             end
             return ctx
         end
-        function M.update(ctx, t, dt, cam, vs)
+        function M.update(ctx, t, dt, cam)
             local beat, low, high = audio()
-            for _, r in ipairs(ctx.rib) do
-                local x = r.base + sin(t * r.sp + r.ph) * .1
-                local rot = sin(t * r.sp * 1.3 + r.ph) * 9
-                for j, f in ipairs(r.layers) do
-                    f.Position = UDim2.fromScale(x + (j - 2) * .012, 0)
-                    f.Rotation = rot * (1 + (j - 2) * .12)
-                    f.Size = UDim2.new(0, f.Size.X.Offset, .6 + .18 * sin(t * .4 + r.ph + j) + beat * .08, 0)
-                    f.BackgroundTransparency = clamp(.86 - j * .02 - beat * .1 - low * .06, .45, 1)
-                end
+            local cf = cam.CFrame
+            for _, item in ipairs(ctx.ribbons) do
+                local i, layer = item.idx, item.layer
+                local wave = math.sin(t * (.28 + i * .018) + item.phase) * (5 + low * 2.4)
+                local height = 28 + i * 5.7 + wave
+                local depth = 115 + math.sin(t * .11 + item.phase) * 9
+                local width = 100 + i * 3
+                item.left.CFrame = CFrame.new(cf.Position + cf.LookVector * depth - cf.RightVector * width + cf.UpVector * height)
+                item.right.CFrame = CFrame.new(cf.Position + cf.LookVector * (depth + 4) + cf.RightVector * width + cf.UpVector * (height + math.sin(t * .22 + item.phase) * 7))
+                item.beam.Width0 = (layer == 1 and 8 or 4) + beat * (layer == 1 and 1.9 or .8)
+                item.beam.Width1 = (layer == 1 and 13 or 6) + high * (layer == 1 and 2.4 or 1.2)
             end
-            ctx.ground.BackgroundTransparency = .86 - low * .1 - beat * .06
-            ctx.horizonGlow.BackgroundTransparency = .93 - low * .025 - math.sin(t*.2)*.012
-            for _, shimmer in ipairs(ctx.shimmers) do
-                shimmer.f.Position = UDim2.fromScale(shimmer.x + math.sin(t*.16+shimmer.phase)*.012, shimmer.y + math.cos(t*.11+shimmer.phase)*.018)
-                shimmer.f.BackgroundTransparency = .91 - high*.045 - math.sin(t*.7+shimmer.phase)*.018
+            for _, star in ipairs(ctx.stars) do
+                local pulse = .5 + .5 * math.sin(t * .7 + star.phase)
+                local pos = cf.Position + cf.RightVector * star.x + cf.LookVector * star.z + cf.UpVector * star.y
+                star.part.CFrame = CFrame.new(pos)
+                star.part.Transparency = .2 + (1 - pulse) * .55 - high * .025
+                if star.light then star.light.Brightness = .14 + pulse * .18 + high * .025 end
             end
-            for _, s in ipairs(ctx.stars) do
-                s.f.BackgroundTransparency = .2 + .7 * abs(sin(t * s.sp + s.ph))
-            end
-            if t - ctx.t0 > 2.4 then
-                local ph = (sin(t * .2) + 1) / 2
-                local cc, atmo, bloom = RTX.fx.cc, RTX.fx.atmo, RTX.fx.bloom
-                if cc then cc.TintColor = WHITE:Lerp(C3(200, 255, 230):Lerp(C3(225, 205, 255), ph), .65 * math.min(RTX.k, 1)) end
-                if atmo then atmo.Color = C3(96, 210, 180):Lerp(C3(160, 120, 255), ph) end
-                if bloom then bloom.Intensity = (.95 + sin(t * .7) * .08) * RTX.k end
-            end
+            if RTX.fx.bloom then RTX.fx.bloom.Intensity = (.76 + high * .045 + math.sin(t * .5) * .04) * RTX.k end
         end
+        function M.destroy(ctx) if ctx and ctx.folder then ctx.folder:Destroy() end end
         RTX.modes[4] = M
     end
 
     do
-        local M = {}
+        local M = {worldOnly = true}
+        local flowerColors = {
+            C3(255, 229, 239), C3(255, 198, 222), C3(247, 169, 205),
+            C3(255, 241, 246), C3(238, 177, 211), C3(255, 215, 228),
+        }
+        local petalColors = {C3(255, 224, 237), C3(255, 186, 214), C3(243, 150, 190), C3(255, 238, 243), C3(255, 205, 220)}
+        local bark = C3(77, 53, 61)
+        local barkLight = C3(112, 79, 86)
+        local function branch(folder, a, b, thickness, color)
+            local part = RTX.worldSegment(folder, "SakuraBranch", a, b, thickness, color or bark, Enum.Material.Wood, 0)
+            if part and thickness >= .26 then part.CastShadow = true end
+            return part
+        end
+        local function flowerCloud(folder, center, scale, seed)
+            
+            
+            
+            for i = 1, 5 do
+                local angle = (i - 1) * math.pi * 2 / 5 + seed
+                local spread = scale * .29
+                local pos = center + Vector3.new(math.cos(angle) * spread,
+                    math.sin(i * 1.43 + seed) * scale * .075, math.sin(angle) * spread)
+                local petalScale = scale * (.88 + (i % 2) * .08)
+                local color = flowerColors[(i + math.floor(seed * 13)) % #flowerColors + 1]
+                RTX.worldPart(folder, "SakuraCanopyPetal", Vector3.new(.68, .18, .43) * petalScale,
+                    CFrame.new(pos) * CFrame.Angles(math.rad(7 + i * 2), angle, math.rad(10 + i * 2)),
+                    color, Enum.Material.SmoothPlastic, .035, Enum.PartType.Ball)
+            end
+            RTX.worldPart(folder, "SakuraCanopyHeart", Vector3.new(.17,.15,.17) * scale,
+                CFrame.new(center + Vector3.new(0, scale * .055, 0)), C3(255, 221, 160), Enum.Material.Neon, .2, Enum.PartType.Ball)
+        end
+        local function tree(folder, base, height, scale, branchCount, seed)
+            local trunkTop = base + Vector3.new(math.sin(seed) * .6, height, math.cos(seed) * .4)
+            local trunkMid = base:Lerp(trunkTop, .54) + Vector3.new(.35 * scale, 0, 0)
+            branch(folder, base, trunkMid, .78 * scale, bark)
+            branch(folder, trunkMid, trunkTop, .56 * scale, barkLight)
+            
+            for i = 1, branchCount do
+                local angle = seed + (i - 1) * math.pi * 2 / branchCount
+                local level = .37 + ((i - 1) / math.max(branchCount - 1, 1)) * .46
+                local startPoint = base + Vector3.new(0, height * level, 0)
+                local reach = (8.4 + (i % 3) * 1.55) * scale
+                local rise = (3.6 + (i % 3) * .85) * scale
+                local direction = Vector3.new(math.cos(angle), .19 + (i % 2) * .055, math.sin(angle))
+                local mid = startPoint + direction * (reach * .57) + Vector3.new(0, rise * .2, 0)
+                local tip = startPoint + direction * reach + Vector3.new(0, rise, 0)
+                branch(folder, startPoint, mid, .43 * scale, bark)
+                branch(folder, mid, tip, .27 * scale, barkLight)
+                local twig = mid + direction * (reach * .42) + Vector3.new(-direction.Z, .38, direction.X) * scale * 1.65
+                branch(folder, mid, twig, .16 * scale, barkLight)
+                flowerCloud(folder, tip, 1.42 * scale, seed + i * .31)
+                flowerCloud(folder, mid:Lerp(tip, .55) + Vector3.new(0, 1.25 * scale, 0), 1.02 * scale, seed + i * .57)
+            end
+            for i = 1, 3 do
+                local angle = seed + i * math.pi * 2 / 3
+                flowerCloud(folder, trunkTop + Vector3.new(math.cos(angle) * 3.0 * scale, math.sin(i) * .85 * scale, math.sin(angle) * 3.0 * scale),
+                    1.34 * scale, seed + i * .91)
+            end
+            local bloomCore = RTX.worldPart(folder, "SakuraBloomGlow", Vector3.new(.22, .22, .22),
+                CFrame.new(trunkTop + Vector3.new(0, 1.1 * scale, 0)), C3(255, 194, 220), Enum.Material.Neon, .34, Enum.PartType.Ball)
+            local glow = Instance.new("PointLight")
+            glow.Color = C3(255, 190, 220)
+            glow.Range = 15 * scale
+            glow.Brightness = .22
+            glow.Shadows = false
+            glow.Parent = bloomCore
+        end
         function M.profile(k)
             local kc = math.min(k, 1)
             return {
-                light = {Brightness = 2.55, ExposureCompensation = .13 * k, EnvironmentDiffuseScale = .92, EnvironmentSpecularScale = 1,
-                    ShadowSoftness = .12, Ambient = C3(137, 91, 119), OutdoorAmbient = C3(194, 142, 164),
-                    ColorShift_Top = C3(255, 222, 237), ColorShift_Bottom = C3(105, 78, 121), GeographicLatitude = 28},
-                bloom = {Intensity = .88 * k, Size = 56, Threshold = .72},
-                cc = {Brightness = .025 * k, Contrast = .13 * k, Saturation = .3 * k, TintColor = WHITE:Lerp(C3(255, 224, 237), .66 * kc)},
-                rays = {Intensity = .085 * k, Spread = .82},
-                dof = {FarIntensity = .14 * k, NearIntensity = .025 * k, FocusDistance = 72, InFocusRadius = 42},
-                atmo = {Density = .17, Offset = .26, Color = C3(255, 210, 228), Decay = C3(166, 119, 155), Glare = .2 * k, Haze = .8},
-                terrain = {WaterReflectance = 1, WaterTransparency = .64},
-                vig = math.clamp(.3 * k, 0, .62), bars = 0, clock = 8.3, clockAmp = .1, clockSpeed = .018,
-                refl = {materials = SHINY, amount = .19},
+                light = {Brightness = 1.92, ExposureCompensation = .045 * k, EnvironmentDiffuseScale = .9, EnvironmentSpecularScale = 1,
+                    ShadowSoftness = .18, Ambient = C3(132, 98, 119), OutdoorAmbient = C3(193, 151, 171),
+                    ColorShift_Top = C3(255, 228, 239), ColorShift_Bottom = C3(119, 81, 117), GeographicLatitude = 28},
+                bloom = {Intensity = .72 * k, Size = 48, Threshold = .72},
+                cc = {Brightness = .01 * k, Contrast = .105 * k, Saturation = .25 * k, TintColor = WHITE:Lerp(C3(255, 226, 239), .46 * kc)},
+                rays = {Intensity = .062 * k, Spread = .76},
+                dof = {FarIntensity = .08 * k, NearIntensity = .008 * k, FocusDistance = 74, InFocusRadius = 52},
+                atmo = {Density = .135, Offset = .24, Color = C3(255, 218, 234), Decay = C3(164, 120, 156), Glare = .16 * k, Haze = .72},
+                terrain = {WaterReflectance = .88, WaterTransparency = .65},
+                vig = 0, bars = 0, clock = 8.1, clockAmp = .1, clockSpeed = .009,
+                refl = {materials = SHINY, amount = .12},
             }
         end
-        function M.init(layer)
-            local ctx = {petals = {}, pollen = {}, blossoms = {}, branches = {}, t0 = nowT(), wind = 0}
-            local sky = new("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = C3(255, 221, 237), BackgroundTransparency = .02}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new({kp(0, C3(112, 145, 180)), kp(.36, C3(255, 200, 218)), kp(.73, C3(255, 226, 232)), kp(1, C3(255, 244, 226))}), Transparency = NumberSequence.new({nk(0, .18), nk(1, .12)})}, sky)
-            local horizon = new("Frame", {AnchorPoint = Vector2.new(.5, 1), Position = UDim2.fromScale(.5, 1), Size = UDim2.fromScale(1, .48), BackgroundColor3 = C3(255, 196, 219), BackgroundTransparency = .55}, layer)
-            new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({nk(0, 1), nk(.38, .55), nk(1, .08)})}, horizon)
-            ctx.sunGlow = RTX.circle(layer, 290, UDim2.fromScale(.77, .22), C3(255, 233, 224), .965, nil)
-            ctx.sunCore = RTX.circle(layer, 74, UDim2.fromScale(.77, .22), C3(255, 246, 231), .08, 1)
-            Util.stroke(ctx.sunCore, 1, C3(255, 255, 255), .56)
-            ctx.sunHalo = RTX.circle(layer, 114, UDim2.fromScale(.77, .22), C3(255, 227, 234), 1, nil)
-            Util.stroke(ctx.sunHalo, 1.2, C3(255, 239, 241), .72)
-            local branchSpecs = {
-                {.02, .88, 390, -34, 7}, {.08, .68, 285, -15, 5}, {.19, .54, 220, 24, 4},
-                {.98, .92, 365, 207, 6}, {.92, .72, 270, 193, 4}, {.82, .57, 218, 166, 4},
-                {.12, .95, 195, -53, 3}, {.9, .96, 205, 226, 3},
-                {.02, .48, 210, -8, 4}, {.98, .48, 218, 188, 4},
-                {.28, .32, 180, 28, 3}, {.72, .3, 190, 155, 3},
+        function M.init()
+            local folder = RTX.worldFolder("SakuraGrove")
+            local cam = workspace.CurrentCamera
+            local character = lp.Character
+            local root = character and character:FindFirstChild("HumanoidRootPart")
+            local origin = root and root.Position or (cam and cam.CFrame.Position or Vector3.zero)
+            local cf = (root and root.CFrame) or (cam and cam.CFrame) or CFrame.new(origin)
+            local forward = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
+            if forward.Magnitude < .01 then forward = Vector3.new(0, 0, -1) end
+            forward = forward.Unit
+            local right = Vector3.new(forward.Z, 0, -forward.X)
+            local mobile = UIS.TouchEnabled
+            local specs = mobile and {
+                {x = -15, z = 24, height = 24, branches = 5, scale = 1.04},
+                {x = 16, z = 37, height = 27, branches = 5, scale = 1.1},
+            } or {
+                {x = -19, z = 24, height = 30, branches = 6, scale = 1.18},
+                {x = 20, z = 34, height = 28, branches = 6, scale = 1.14},
+                {x = -34, z = 54, height = 26, branches = 6, scale = 1.08},
             }
-            for i, spec in ipairs(branchSpecs) do
-                local b = new("Frame", {AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(spec[1], spec[2]), Size = UDim2.fromOffset(spec[3], spec[5]), Rotation = spec[4], BackgroundColor3 = C3(91, 66, 82), BackgroundTransparency = .28, BorderSizePixel = 0}, layer)
-                Util.round(b, spec[5])
-                ctx.branches[i] = {f = b, base = spec[4], phase = i * 1.4}
+            for i, spec in ipairs(specs) do
+                local approx = origin + right * spec.x + forward * spec.z
+                local ground = RTX.groundAt(approx) or (origin - Vector3.new(0, 3, 0))
+                tree(folder, ground, spec.height, spec.scale, spec.branches, i * 1.73)
             end
-            local flowerPositions = {
-                {.09,.64},{.18,.49},{.29,.55},{.38,.4},{.55,.52},{.68,.47},{.81,.57},{.91,.68},{.73,.75},
-                {.26,.77},{.46,.7},{.61,.82},{.12,.83},{.88,.87},
-                {.035,.56},{.145,.36},{.34,.26},{.51,.32},{.66,.28},{.86,.39},{.965,.55},
-                {.22,.9},{.39,.87},{.7,.9},{.78,.68},{.32,.62},
-            }
-            for i, pos in ipairs(flowerPositions) do
-                local holder = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(pos[1],pos[2]), Size = UDim2.fromOffset(36,36), BackgroundTransparency = 1}, layer)
-                local shade = i % 3 == 0 and C3(255, 237, 246) or (i % 2 == 0 and C3(255, 179, 211) or C3(247, 154, 193))
-                for j = 1, 5 do
-                    local a = (j - 1) * math.pi * 2 / 5 - math.pi / 2
-                    local petal = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromOffset(18 + math.cos(a) * 8, 18 + math.sin(a) * 8), Size = UDim2.fromOffset(10,15), Rotation = math.deg(a) + 90, BackgroundColor3 = shade:Lerp(WHITE, .16), BackgroundTransparency = .1, BorderSizePixel = 0}, holder)
-                    Util.round(petal, 10)
+            local groveParts = {}
+            for _, part in ipairs(folder:GetDescendants()) do
+                if part:IsA("BasePart") and part.Name ~= "FallingSakuraPetal" then
+                    groveParts[#groveParts + 1] = part
                 end
-                local center = RTX.circle(holder, 5, UDim2.fromScale(.5,.5), C3(255, 225, 175), .05, nil)
-                ctx.blossoms[i] = {f = holder, phase = i * .67, center = center}
             end
-            local petalColors = {C3(255, 235, 244), C3(255, 194, 219), C3(245, 156, 193), C3(255, 214, 228), C3(255, 246, 239)}
-            for i = 1, 92 do
-                local depth = rnd(.55, 1.55)
-                local w, h = rnd(5, 10) * depth, rnd(10, 19) * depth
-                local petal = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(rnd(), rnd()), Size = UDim2.fromOffset(w,h), Rotation = rnd(0,360), BackgroundColor3 = petalColors[rnd(1,#petalColors)], BackgroundTransparency = .12 + rnd() * .22, BorderSizePixel = 0}, layer)
-                Util.round(petal, 10)
-                new("UIGradient", {Rotation = 90, Color = ColorSequence.new(petal.BackgroundColor3:Lerp(WHITE, .34), petal.BackgroundColor3:Lerp(C3(220, 130, 170), .16)), Transparency = NumberSequence.new({nk(0, .08), nk(1, .28)})}, petal)
-                ctx.petals[i] = {f = petal, x = petal.Position.X.Scale, y = petal.Position.Y.Scale, speed = .025 + rnd() * .085, drift = .012 + rnd() * .035, spin = rnd(-72,72), phase = rnd() * 6.28, depth = depth, rot = petal.Rotation}
+            local petalCount = mobile and 15 or 30
+            local petals = {}
+            for i = 1, petalCount do
+                local size = .3 + math.random() * .28
+                local petal = RTX.worldPart(folder, "FallingSakuraPetal", Vector3.new(size, .075, size * .72), CFrame.new(),
+                    petalColors[math.random(1, #petalColors)], Enum.Material.SmoothPlastic, .12 + math.random() * .12, Enum.PartType.Ball)
+                petals[i] = {part = petal, x = (math.random() - .5) * 56, y = 2 + math.random() * 22, z = 7 + math.random() * 58,
+                    vx = (math.random() - .5) * 1.6, vy = .42 + math.random() * .85,
+                    spin = (math.random() - .5) * 2.2, phase = math.random() * 6.28}
             end
-            for i = 1, 46 do
-                local pollen = RTX.circle(layer, rnd(1,3), UDim2.fromScale(rnd(),rnd()), C3(255, 248, 226), .25, nil)
-                ctx.pollen[i] = {f = pollen, x = rnd(), y = rnd(), phase = rnd() * 6.28, speed = .008 + rnd() * .026}
-            end
-            ctx.lightVeil = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = WHITE, BackgroundTransparency = .97}, layer)
-            new("UIGradient", {Rotation = 18, Transparency = NumberSequence.new({nk(0,1),nk(.48,.7),nk(1,1)})}, ctx.lightVeil)
-            ctx.canopyGlow = new("Frame", {Size = UDim2.fromScale(1,.24), BackgroundColor3 = C3(255,190,218), BackgroundTransparency = .93}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new(C3(255,210,229), C3(255,244,233)), Transparency = NumberSequence.new({nk(0,.08),nk(1,1)})}, ctx.canopyGlow)
-            ctx.rays = {}
-            for i = 1, 5 do
-                local ray = new("Frame", {AnchorPoint = Vector2.new(.5,0), Position = UDim2.fromScale(.76 + (i-3)*.055, .16), Size = UDim2.fromScale(.012 + i*.002, .68), Rotation = (i-3)*4, BackgroundColor3 = C3(255,248,236), BackgroundTransparency = .955, BorderSizePixel = 0}, layer)
-                new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({nk(0,1),nk(.25,.65),nk(.75,.78),nk(1,1)})}, ray)
-                ctx.rays[i] = {f = ray, phase = i * .8}
-            end
-            ctx.foreground = {}
-            for i = 1, 18 do
-                local petal = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(rnd(), rnd()), Size = UDim2.fromOffset(rnd(13,22), rnd(19,30)), Rotation = rnd(0,360), BackgroundColor3 = petalColors[rnd(1,#petalColors)], BackgroundTransparency = .22, BorderSizePixel = 0}, layer)
-                Util.round(petal, 14)
-                ctx.foreground[i] = {f=petal, x=petal.Position.X.Scale, y=petal.Position.Y.Scale, phase=rnd()*6.28, speed=.055+rnd()*.07, spin=rnd(-34,34)}
-            end
-            return ctx
+            return {folder = folder, petals = petals, groveParts = groveParts, groveAnchor = origin,
+                groveClock = 0, origin = origin, baseCF = cf}
         end
-        function M.update(ctx, t, dt, cam, vs)
+        function M.update(ctx, t, dt, cam)
             local beat, low, high = audio()
-            ctx.wind += dt * (.18 + low * .12 + beat * .08)
-            local wind = math.sin(ctx.wind * .7) * .007
-            for _, b in ipairs(ctx.branches) do b.f.Rotation = b.base + math.sin(t * .23 + b.phase) * 1.1 end
-            for _, petal in ipairs(ctx.petals) do
-                petal.y += petal.speed * petal.depth * dt
-                petal.x += (wind + math.sin(t * .65 + petal.phase) * petal.drift) * dt
-                if petal.y > 1.08 then petal.y, petal.x = -.06, rnd() end
-                if petal.x < -.06 then petal.x = 1.06 elseif petal.x > 1.06 then petal.x = -.06 end
-                petal.f.Position = UDim2.fromScale(petal.x, petal.y)
-                petal.f.Rotation = (petal.rot + t * petal.spin) % 360
-                petal.f.BackgroundTransparency = math.clamp(.14 + math.sin(t * .7 + petal.phase) * .06 - low * .035, .04, .42)
+            local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+            local basis = root and root.CFrame or ctx.baseCF
+            local anchor = root and root.Position or ctx.origin
+            
+            
+            ctx.groveClock = (ctx.groveClock or 0) + dt
+            if root and ctx.groveClock >= (UIS.TouchEnabled and .55 or .38) then
+                ctx.groveClock = 0
+                local delta = Vector3.new(anchor.X - ctx.groveAnchor.X, 0, anchor.Z - ctx.groveAnchor.Z)
+                if delta.Magnitude > 9 then
+                    local shift = delta.Unit * math.min(2.1, delta.Magnitude * .22)
+                    for _, part in ipairs(ctx.groveParts) do
+                        if part and part.Parent then part.CFrame = part.CFrame + shift end
+                    end
+                    ctx.groveAnchor += shift
+                end
             end
-            for _, dust in ipairs(ctx.pollen) do
-                dust.y -= dust.speed * dt
-                dust.x += math.sin(t * .42 + dust.phase) * .009 * dt
-                if dust.y < -.03 then dust.y, dust.x = 1.03, rnd() end
-                dust.f.Position = UDim2.fromScale(dust.x, dust.y)
-                dust.f.BackgroundTransparency = .18 + (math.sin(t * 1.1 + dust.phase) + 1) * .32 - high * .025
+            for _, item in ipairs(ctx.petals) do
+                item.y -= (item.vy + beat * .07) * dt
+                local breeze = math.sin(t * .31 + item.phase) * .38 + math.sin(t * .13 + item.phase * 1.7) * .2
+                item.x += (item.vx + breeze + low * .12 + beat * .16) * dt
+                item.z += (math.sin(t * .38 + item.phase) * .15 + math.cos(t * .21 + item.phase) * .07) * dt
+                if item.y < -2 or math.abs(item.x) > 31 then
+                    item.x = (math.random() - .5) * 56
+                    item.y = 17 + math.random() * 14
+                    item.z = 6 + math.random() * 58
+                end
+                local pos = anchor + basis.RightVector * item.x + Vector3.new(0, item.y, 0) + basis.LookVector * item.z
+                item.part.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(t + item.phase) * .3, t * item.spin, math.cos(t * .8 + item.phase) * .24)
+                item.part.Transparency = math.clamp(.13 + math.sin(t * .76 + item.phase) * .075 - beat * .018, .035, .33)
             end
-            for _, petal in ipairs(ctx.foreground) do
-                petal.y += petal.speed * dt
-                petal.x += (math.sin(t * .42 + petal.phase) * .018 + wind * 1.6) * dt
-                if petal.y > 1.08 then petal.y, petal.x = -.08, rnd() end
-                petal.f.Position = UDim2.fromScale(petal.x, petal.y)
-                petal.f.Rotation = (petal.f.Rotation + petal.spin * dt) % 360
-                petal.f.BackgroundTransparency = .19 + math.sin(t * .5 + petal.phase) * .055 - low * .025
-            end
-            for i, ray in ipairs(ctx.rays) do
-                ray.f.BackgroundTransparency = .955 - high * .018 - math.sin(t * .18 + ray.phase) * .012
-                ray.f.Position = UDim2.fromScale(.76 + (i-3)*.055 + math.sin(t*.12+ray.phase)*.008, .16)
-            end
-            ctx.canopyGlow.BackgroundTransparency = .93 - math.sin(t*.16)*.014 - beat*.012
-            for _, flower in ipairs(ctx.blossoms) do
-                flower.f.Rotation = math.sin(t * .25 + flower.phase) * 1.3
-                flower.f.Size = UDim2.fromOffset(36 + beat * 1.5, 36 + beat * 1.5)
-            end
-            ctx.sunGlow.BackgroundTransparency = .963 - math.sin(t * .16) * .008 - high * .008
-            ctx.sunCore.BackgroundTransparency = .08 - beat * .025
-            local bloom = RTX.fx.bloom
-            if bloom and t > 2.4 then bloom.Intensity = (.82 + math.sin(t * .32) * .045 + high * .06) * RTX.k end
-            local cc = RTX.fx.cc
-            if cc and t > 2.4 then cc.TintColor = WHITE:Lerp(C3(255, 220, 236):Lerp(C3(218, 238, 255), (math.sin(t * .08) + 1) * .5), .64 * math.min(RTX.k,1)) end
-            local atmo = RTX.fx.atmo
-            if atmo and t > 2.4 then atmo.Color = C3(255, 213, 230):Lerp(C3(195, 211, 242), (math.sin(t * .1) + 1) * .5) end
+            if RTX.fx.bloom then RTX.fx.bloom.Intensity = (.68 + math.sin(t * .24) * .035 + high * .04) * RTX.k end
+            if RTX.fx.rays then RTX.fx.rays.Intensity = (.055 + math.sin(t * .14) * .007 + high * .008) * RTX.k end
         end
+        function M.destroy(ctx) if ctx and ctx.folder then ctx.folder:Destroy() end end
         RTX.modes[5] = M
     end
 
     do
-        local M = {}
+        local M = {worldOnly = true}
         function M.profile(k)
+            local kc = math.min(k, 1)
             return {
-                light = {Brightness = .78, ExposureCompensation = -.24 * k, EnvironmentDiffuseScale = .36, EnvironmentSpecularScale = .22,
-                    ShadowSoftness = .72, Ambient = C3(76, 83, 103), OutdoorAmbient = C3(104, 111, 130),
-                    ColorShift_Top = C3(137, 151, 170), ColorShift_Bottom = C3(48, 56, 73), GeographicLatitude = 82},
-                bloom = {Intensity = .25 * k, Size = 24, Threshold = .92},
-                cc = {Brightness = -.055 * k, Contrast = .3 * k, Saturation = -.48 * k, TintColor = WHITE:Lerp(C3(180, 192, 211), .72 * math.min(k,1))},
-                rays = {Intensity = .008 * k, Spread = .35},
-                dof = {FarIntensity = .28 * k, NearIntensity = .035 * k, FocusDistance = 28, InFocusRadius = 20},
-                atmo = {Density = .38, Offset = .04, Color = C3(138, 151, 171), Decay = C3(54, 64, 82), Glare = .015, Haze = 2.2},
-                terrain = {WaterReflectance = .12, WaterTransparency = .88},
-                vig = math.clamp(.58 * k, 0, .82), bars = .035, clock = 5.1, clockAmp = .04, clockSpeed = .008,
-                refl = {materials = SHINY, amount = .035},
+                light = {Brightness = .68, ExposureCompensation = -.24*k, EnvironmentDiffuseScale = .34, EnvironmentSpecularScale = .2,
+                    ShadowSoftness = .92, Ambient = C3(89, 85, 82), OutdoorAmbient = C3(112, 108, 102),
+                    ColorShift_Top = C3(157, 151, 137), ColorShift_Bottom = C3(73, 79, 78), GeographicLatitude = 82},
+                bloom = {Intensity = .075*k, Size = 18, Threshold = 1.12},
+                cc = {Brightness = -.075*k, Contrast = -.12*k, Saturation = -.58*k, TintColor = WHITE:Lerp(C3(204, 198, 180), .68*kc)},
+                rays = {Intensity = .002*k, Spread = .25},
+                dof = {FarIntensity = .34*k, NearIntensity = .055*k, FocusDistance = 25, InFocusRadius = 8},
+                atmo = {Density = .39, Offset = .03, Color = C3(153, 151, 140), Decay = C3(91, 99, 99), Glare = 0, Haze = 2.55},
+                terrain = {WaterReflectance = .035, WaterTransparency = .96},
+                vig = 0, bars = 0, clock = 7.2, clockAmp = .12, clockSpeed = .004,
+                refl = {materials = SHINY, amount = .008},
             }
         end
-        function M.init(layer)
-            local ctx = {frames = {}, echoes = {}, labels = {}, smears = {}, t0 = nowT(), nextSlip = 8 + rnd() * 5, slip = 0, slipDir = 1}
-            local wash = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = C3(34, 43, 60), BackgroundTransparency = .77}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new({kp(0,C3(15,22,34)),kp(.55,C3(100,111,131)),kp(1,C3(29,37,52))}), Transparency = NumberSequence.new({nk(0,.3),nk(.55,.78),nk(1,.15)})}, wash)
-            ctx.vapor = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5,.52), Size = UDim2.fromScale(1.25,.32), BackgroundColor3 = C3(194,202,211), BackgroundTransparency = .95}, layer)
-            new("UIGradient", {Rotation = 0, Transparency = NumberSequence.new({nk(0,1),nk(.5,.12),nk(1,1)})}, ctx.vapor)
-            for i = 1, 4 do
-                local f = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5 + (i - 2.5) * .022,.5 + (i % 2 == 0 and .012 or -.012)), Size = UDim2.fromScale(.55 + i * .055,.52 + i * .035), BackgroundTransparency = 1, Rotation = (i - 2.5) * .45}, layer)
-                Util.round(f, 4)
-                Util.stroke(f, 1, i % 2 == 0 and C3(180,210,220) or C3(206,190,170), .82 + i * .025)
-                ctx.frames[i] = {f = f, phase = i * 1.7, base = f.Position}
+        local function spawnMemoryFigure(folder, cam)
+            local character = lp.Character
+            local root = character and character:FindFirstChild("HumanoidRootPart")
+            local origin = root and root.Position or cam.CFrame.Position
+            local forward = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+            if forward.Magnitude < .01 then forward = Vector3.new(0, 0, -1) end
+            forward = forward.Unit
+            local right = Vector3.new(forward.Z, 0, -forward.X)
+            local angle = math.rad(math.random(-29, 29))
+            local direction = (forward * math.cos(angle) + right * math.sin(angle)).Unit
+            local candidate = origin + direction * math.random(34, 58)
+            local ground = RTX.groundAt(candidate)
+            local floorPos = ground or Vector3.new(candidate.X, origin.Y - 3, candidate.Z)
+            local center = floorPos + Vector3.new(0, 1.18, 0)
+            local face = Vector3.new(cam.CFrame.Position.X - center.X, 0, cam.CFrame.Position.Z - center.Z)
+            if face.Magnitude < .01 then face = -forward end
+            local base = CFrame.lookAt(center, center + face.Unit)
+            local model = Instance.new("Model")
+            model.Name = "AuraMisidentifiedFamiliarFigure"
+            model.Parent = folder
+            local pale = C3(157, 160, 153)
+            local torso = RTX.worldPart(model, "MemoryFigureBody", Vector3.new(.68, 1.18, .34), base, pale, Enum.Material.SmoothPlastic, .42)
+            model.PrimaryPart = torso
+            local function segment(name, a, b, width)
+                local delta = b - a
+                if delta.Magnitude < .01 then return end
+                return RTX.worldPart(model, name, Vector3.new(width, width, delta.Magnitude), CFrame.lookAt((a + b) * .5, b), pale, Enum.Material.SmoothPlastic, .46)
             end
-            local phrases = {"08:17", "FRAME 04", "Я УЖЕ БЫЛ", "RECALL / 02", "НЕ СОВПАЛО"}
-            for i, value in ipairs(phrases) do
-                local label = new("TextLabel", {BackgroundTransparency = 1, Text = value, Font = Enum.Font.Code, TextSize = i == 3 and 10 or 9,
-                    TextColor3 = i % 2 == 0 and C3(191,211,220) or C3(220,211,190), TextTransparency = .78 + (i % 2) * .045,
-                    Position = UDim2.fromScale((i * .173) % .82 + .06, (i * .197) % .82 + .06), Size = UDim2.fromOffset(100,16), TextXAlignment = Enum.TextXAlignment.Center}, layer)
-                ctx.labels[i] = {f = label, phase = i * 1.2, base = label.Position}
+            RTX.worldPart(model, "MemoryFigureHead", Vector3.new(.48, .53, .45), base * CFrame.new(0, .96, 0), pale, Enum.Material.SmoothPlastic, .4, Enum.PartType.Ball)
+            segment("MemoryFigureArmL", base:PointToWorldSpace(Vector3.new(-.38,.35,0)), base:PointToWorldSpace(Vector3.new(-.48,-.48,0)), .14)
+            segment("MemoryFigureArmR", base:PointToWorldSpace(Vector3.new(.38,.35,0)), base:PointToWorldSpace(Vector3.new(.47,-.43,0)), .14)
+            segment("MemoryFigureLegL", base:PointToWorldSpace(Vector3.new(-.18,-.55,0)), base:PointToWorldSpace(Vector3.new(-.2,-1.32,.015)), .17)
+            segment("MemoryFigureLegR", base:PointToWorldSpace(Vector3.new(.18,-.55,0)), base:PointToWorldSpace(Vector3.new(.2,-1.32,-.015)), .17)
+            local parts = {}
+            for _, child in ipairs(model:GetChildren()) do
+                if child:IsA("BasePart") then parts[#parts + 1] = {part = child, base = child.Transparency} end
             end
-            for i = 1, 6 do
-                local echo = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale((i % 2 == 0) and .08 or .92, .16 + i * .12), Size = UDim2.fromScale(.16,.31), BackgroundColor3 = i % 2 == 0 and C3(145,161,181) or C3(157,142,133), BackgroundTransparency = .965}, layer)
-                Util.round(echo, 60)
-                new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({nk(0,1),nk(.5,.08),nk(1,1)})}, echo)
-                ctx.echoes[i] = {f = echo, phase = i * 1.6, x = echo.Position.X.Scale, y = echo.Position.Y.Scale}
-            end
-            for i = 1, 3 do
-                local smear = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5, .2 + i * .21), Size = UDim2.new(.88,0,0,1), BackgroundColor3 = C3(206,216,224), BackgroundTransparency = .94}, layer)
-                ctx.smears[i] = {f = smear, phase = i * 1.8}
-            end
-            return ctx
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "MemoryFigureEdge"
+            highlight.Adornee = model
+            highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+            highlight.FillColor = pale
+            highlight.OutlineColor = C3(203, 201, 185)
+            highlight.FillTransparency = .9
+            highlight.OutlineTransparency = .78
+            highlight.Parent = model
+            return {model = model, parts = parts, highlight = highlight, base = base,
+                born = os.clock(), life = 7.2 + math.random() * 2.8}
         end
-        function M.update(ctx, t, dt, cam, vs)
-            local beat, low = audio()
-            for _, item in ipairs(ctx.frames) do
-                local drift = math.sin(t * .075 + item.phase) * .007
-                item.f.Position = item.base + UDim2.fromScale(drift, math.sin(t * .06 + item.phase) * .004)
-                item.f.Rotation = math.sin(t * .11 + item.phase) * .7
+        function M.init()
+            local folder = RTX.worldFolder("AdvancedMemoryFailure")
+            return {
+                folder = folder,
+                nextEcho = 2.2 + math.random() * 1.4,
+                nextLandmark = 7 + math.random() * 3,
+                nextClarity = 2.5 + math.random() * 2,
+                nextClock = 12 + math.random() * 5,
+                nextFigure = 8 + math.random() * 5,
+                clarity = .16,
+                clarityTarget = .12,
+                pulse = 0,
+                figures = {},
+            }
+        end
+        function M.update(ctx, t, dt, cam)
+            local beat, low, high = audio()
+            local mobile = UIS.TouchEnabled
+            if t >= ctx.nextEcho then
+                local created = RTX.worldEchoBurst(ctx.folder, cam, {
+                    count = mobile and 4 or 7,
+                    radius = 112,
+                    minSize = 2.2,
+                    tint = C3(177, 174, 159),
+                    outline = C3(204, 199, 180),
+                    tintMix = .73,
+                    alpha = .56,
+                    offset = 7.2,
+                    rotation = .2,
+                    scaleMin = .94,
+                    scaleMax = 1.06,
+                    drift = 2.1,
+                    life = 8.2,
+                    name = "AdvancedMemoryEcho",
+                })
+                ctx.pulse = math.max(ctx.pulse, created > 0 and .95 or .25)
+                ctx.nextEcho = t + (mobile and 4.2 or 3.5) + math.random() * 2.1
             end
-            for _, item in ipairs(ctx.labels) do
-                local shift = math.sin(t * .13 + item.phase) * .012
-                item.f.Position = item.base + UDim2.fromScale(shift, math.sin(t * .09 + item.phase) * .006)
-                item.f.TextTransparency = .78 + (math.sin(t * .21 + item.phase) + 1) * .045
+            if t >= ctx.nextLandmark then
+                RTX.worldEchoBurst(ctx.folder, cam, {
+                    count = mobile and 2 or 4,
+                    radius = 128,
+                    minSize = 7.5,
+                    tint = C3(194, 187, 166),
+                    outline = C3(213, 205, 184),
+                    tintMix = .48,
+                    alpha = .69,
+                    offset = 12.5,
+                    rotation = .32,
+                    scaleMin = .96,
+                    scaleMax = 1.04,
+                    drift = 1.15,
+                    life = 10.5,
+                    name = "MisidentifiedLandmark",
+                })
+                ctx.nextLandmark = t + 8.5 + math.random() * 5.5
             end
-            for _, item in ipairs(ctx.echoes) do
-                item.f.Position = UDim2.fromScale(item.x + math.sin(t * .12 + item.phase) * .012, item.y + math.cos(t * .08 + item.phase) * .01)
-                item.f.BackgroundTransparency = .963 + math.sin(t * .18 + item.phase) * .008
+            local activeFigures = 0
+            for i = #ctx.figures, 1, -1 do
+                local item = ctx.figures[i]
+                local age = os.clock() - item.born
+                if not item.model.Parent or age >= item.life then
+                    if item.model then pcall(function() item.model:Destroy() end) end
+                    table.remove(ctx.figures, i)
+                else
+                    activeFigures += 1
+                    local fadeIn = math.clamp(age / 1.15, 0, 1)
+                    local fadeOut = math.clamp((item.life - age) / 2.25, 0, 1)
+                    local envelope = math.min(fadeIn, fadeOut)
+                    for _, data in ipairs(item.parts) do
+                        if data.part and data.part.Parent then data.part.Transparency = 1 - (1 - data.base) * envelope end
+                    end
+                    if item.highlight then
+                        item.highlight.FillTransparency = 1 - .1 * envelope
+                        item.highlight.OutlineTransparency = 1 - .22 * envelope
+                    end
+                end
             end
-            for _, item in ipairs(ctx.smears) do item.f.BackgroundTransparency = .935 + math.sin(t * .16 + item.phase) * .012 - low * .008 end
-            ctx.vapor.Position = UDim2.fromScale(.5 + math.sin(t * .045) * .018, .52 + math.sin(t * .07) * .012)
-            ctx.slip -= dt
-            if ctx.slip <= 0 and t >= ctx.nextSlip then
-                ctx.slip = .14
-                ctx.slipDir = rnd(0,1) == 0 and -1 or 1
-                ctx.nextSlip = t + 11 + rnd() * 9
+            if t >= ctx.nextFigure then
+                if activeFigures < (mobile and 1 or 2) then
+                    local figure = spawnMemoryFigure(ctx.folder, cam)
+                    if figure then ctx.figures[#ctx.figures + 1] = figure end
+                end
+                ctx.nextFigure = t + 13 + math.random() * 9
             end
-            if ctx.slip > 0 then
-                for i, item in ipairs(ctx.frames) do item.f.Position = item.base + UDim2.fromOffset(ctx.slipDir * (i % 2 == 0 and 5 or -3), 0) end
+            if t >= ctx.nextClarity then
+                ctx.clarityTarget = math.random(5, 32) / 100
+                if math.random() < .22 then ctx.clarityTarget = math.random(48, 68) / 100 end
+                ctx.nextClarity = t + 4.5 + math.random() * 6.5
             end
-            local cc = RTX.fx.cc
-            if cc and t > 2.4 then cc.TintColor = WHITE:Lerp(C3(179,193,210):Lerp(C3(197,181,162),(math.sin(t * .055)+1)*.5), .78 * math.min(RTX.k,1)) end
-            local atmo = RTX.fx.atmo
-            if atmo and t > 2.4 then atmo.Haze = 2.05 + math.sin(t * .08) * .12 + beat * .025 end
+            if t >= ctx.nextClock then
+                local clockChoices = {1.8, 4.6, 6.1, 13.4, 17.9, 21.2}
+                RTX.clockTarget = clockChoices[math.random(1, #clockChoices)]
+                RTX.clockAmp = .08 + math.random() * .1
+                ctx.nextClock = t + 15 + math.random() * 10
+            end
+            ctx.clarity += (ctx.clarityTarget - ctx.clarity) * (1 - math.exp(-dt * .22))
+            ctx.pulse = math.max(0, ctx.pulse - dt * .12)
+            local loss = 1 - ctx.clarity
+            local fluctuation = .5 + .5 * math.sin(t * .19 + .7)
+            local focus = 9 + ctx.clarity * 73 + fluctuation * 7
+            if RTX.fx.dof then
+                RTX.fx.dof.FocusDistance = focus
+                RTX.fx.dof.InFocusRadius = 4.5 + ctx.clarity * 11
+                RTX.fx.dof.FarIntensity = (.2 + loss * .34 + ctx.pulse * .045) * RTX.k
+                RTX.fx.dof.NearIntensity = (.025 + loss * .06) * RTX.k
+            end
+            if RTX.fx.atmo then
+                RTX.fx.atmo.Haze = 2.25 + loss * 1.55 + math.sin(t * .11) * .12 + low * .012
+                RTX.fx.atmo.Density = .34 + loss * .09
+            end
+            if RTX.fx.cc then
+                RTX.fx.cc.Saturation = (-.47 - loss * .2) * RTX.k
+                RTX.fx.cc.Contrast = (-.045 + ctx.clarity * .105) * RTX.k
+                RTX.fx.cc.Brightness = (-.055 - loss * .025) * RTX.k
+                RTX.fx.cc.TintColor = WHITE:Lerp(C3(199, 190, 169), .43 + loss * .22)
+            end
+            if RTX.fx.bloom then RTX.fx.bloom.Intensity = (.055 + beat * .008 + ctx.pulse * .018) * RTX.k end
+        end
+        function M.destroy(ctx)
+            if ctx and ctx.folder then ctx.folder:Destroy() end
+            if ctx then table.clear(ctx.figures or {}) end
         end
         RTX.modes[6] = M
     end
 
     do
-        local M = {}
+        local M = {worldOnly = true}
+        local ink = C3(13, 15, 23)
+        local edge = C3(115, 111, 142)
+        local function point(cf, x, y, z)
+            return cf:PointToWorldSpace(Vector3.new(x, y, z))
+        end
+        local function makeSegment(model, name, a, b, width, color, transparency)
+            local delta = b - a
+            if delta.Magnitude < .01 then return nil end
+            return RTX.worldPart(model, name, Vector3.new(width, width, delta.Magnitude),
+                CFrame.lookAt((a + b) * .5, b), color, Enum.Material.SmoothPlastic, transparency)
+        end
+        local function spawnPresence(folder, cam)
+            local character = lp.Character
+            local root = character and character:FindFirstChild("HumanoidRootPart")
+            local origin = root and root.Position or cam.CFrame.Position
+            local forward = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+            if forward.Magnitude < .01 then forward = Vector3.new(0, 0, -1) end
+            forward = forward.Unit
+            local right = Vector3.new(forward.Z, 0, -forward.X)
+            local angle = math.rad(math.random(-34, 34))
+            local direction = (forward * math.cos(angle) + right * math.sin(angle)).Unit
+            local distance = math.random(27, 48)
+            local candidate = origin + direction * distance
+            local ground = RTX.groundAt(candidate)
+            local floorPos = ground or Vector3.new(candidate.X, origin.Y - 3, candidate.Z)
+            local center = floorPos + Vector3.new(0, 3.1, 0)
+            local face = Vector3.new(cam.CFrame.Position.X - center.X, 0, cam.CFrame.Position.Z - center.Z)
+            if face.Magnitude < .01 then face = -forward end
+            local base = CFrame.lookAt(center, center + face.Unit)
+            local model = Instance.new("Model")
+            model.Name = "AuraPerceivedPresence"
+            model.Parent = folder
+            local torso = RTX.worldPart(model, "PresenceCore", Vector3.new(1.05, 2.05, .48), base, ink, Enum.Material.SmoothPlastic, .28)
+            model.PrimaryPart = torso
+            local parts = {}
+            local function addPart(name, size, cf, color, transparency, shape)
+                local part = RTX.worldPart(model, name, size, cf, color or ink, Enum.Material.SmoothPlastic, transparency or .32, shape)
+                part.CastShadow = true
+                return part
+            end
+            addPart("PresenceHead", Vector3.new(.76, .82, .72), base * CFrame.new(0, 1.58, 0), ink, .23, Enum.PartType.Ball)
+            addPart("PresenceNeck", Vector3.new(.3, .32, .3), base * CFrame.new(0, 1.08, 0), ink, .28)
+            makeSegment(model, "PresenceArmL_Upper", point(base,-.56,.72,0), point(base,-.84,.02,0), .22, ink, .3)
+            makeSegment(model, "PresenceArmL_Lower", point(base,-.84,.02,0), point(base,-.72,-.68,.02), .19, ink, .32)
+            makeSegment(model, "PresenceArmR_Upper", point(base,.56,.72,0), point(base,.82,.08,0), .22, ink, .3)
+            makeSegment(model, "PresenceArmR_Lower", point(base,.82,.08,0), point(base,.74,-.62,-.02), .19, ink, .32)
+            makeSegment(model, "PresenceLegL", point(base,-.27,-.94,0), point(base,-.32,-1.98,.02), .29, ink, .3)
+            makeSegment(model, "PresenceLegR", point(base,.27,-.94,0), point(base,.34,-1.96,-.02), .29, ink, .3)
+            for _, child in ipairs(model:GetChildren()) do
+                if child:IsA("BasePart") then
+                    parts[#parts + 1] = {part = child, base = child.Transparency}
+                end
+            end
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "PresenceEdge"
+            highlight.Adornee = model
+            highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+            highlight.FillColor = ink
+            highlight.OutlineColor = edge
+            highlight.FillTransparency = .78
+            highlight.OutlineTransparency = .58
+            highlight.Parent = model
+            return {model = model, base = base, parts = parts, highlight = highlight,
+                born = os.clock(), life = 5.4 + math.random() * 2.2, phase = math.random() * 6.28,
+                drift = (math.random() - .5) * 1.4}
+        end
         function M.profile(k)
+            local kc = math.min(k, 1)
             return {
-                light = {Brightness = .68, ExposureCompensation = -.18 * k, EnvironmentDiffuseScale = .42, EnvironmentSpecularScale = .48,
-                    ShadowSoftness = .62, Ambient = C3(54,49,82), OutdoorAmbient = C3(81,67,112),
-                    ColorShift_Top = C3(99,103,165), ColorShift_Bottom = C3(85,35,68), GeographicLatitude = -116},
-                bloom = {Intensity = .34 * k, Size = 30, Threshold = .82},
-                cc = {Brightness = -.025 * k, Contrast = .34 * k, Saturation = .18 * k, TintColor = WHITE:Lerp(C3(166,157,207), .72 * math.min(k,1))},
-                rays = {Intensity = .012 * k, Spread = .42},
-                dof = {FarIntensity = .17 * k, NearIntensity = .018 * k, FocusDistance = 37, InFocusRadius = 23},
-                atmo = {Density = .34, Offset = .06, Color = C3(123,114,172), Decay = C3(34,39,72), Glare = .025, Haze = 1.9},
-                terrain = {WaterReflectance = .2, WaterTransparency = .84},
-                vig = math.clamp(.62 * k,0,.86), bars = .025, clock = .7, clockAmp = .03, clockSpeed = .01,
-                refl = {materials = SHINY, amount = .055},
+                light = {Brightness = .72, ExposureCompensation = -.12*k, EnvironmentDiffuseScale = .43, EnvironmentSpecularScale = .35,
+                    ShadowSoftness = .62, Ambient = C3(61, 59, 78), OutdoorAmbient = C3(91, 84, 111),
+                    ColorShift_Top = C3(111, 103, 145), ColorShift_Bottom = C3(48, 42, 75), GeographicLatitude = 102},
+                bloom = {Intensity = .19*k, Size = 25, Threshold = .94},
+                cc = {Brightness = -.025*k, Contrast = .36*k, Saturation = -.22*k, TintColor = WHITE:Lerp(C3(180, 171, 210), .48*kc)},
+                rays = {Intensity = .002*k, Spread = .28},
+                dof = {FarIntensity = .11*k, NearIntensity = .015*k, FocusDistance = 40, InFocusRadius = 18},
+                atmo = {Density = .22, Offset = .04, Color = C3(123, 119, 149), Decay = C3(54, 50, 76), Glare = .008, Haze = 1.35},
+                terrain = {WaterReflectance = .1, WaterTransparency = .91},
+                vig = 0, bars = 0, clock = .85, clockAmp = .035, clockSpeed = .006,
+                refl = {materials = SHINY, amount = .012},
             }
         end
-        function M.init(layer)
-            local ctx = {echoes = {}, silhouettes = {}, rings = {}, scans = {}, t0 = nowT(), nextShift = 5 + rnd() * 4, shift = 0, shiftX = 0}
-            local wash = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = C3(18,18,39), BackgroundTransparency = .64}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new({kp(0,C3(17,17,41)),kp(.5,C3(73,57,112)),kp(1,C3(24,25,48))}), Transparency = NumberSequence.new({nk(0,.12),nk(.48,.68),nk(1,.15)})}, wash)
-            for i = 1, 3 do
-                local echo = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = i == 1 and C3(35,205,230) or (i == 2 and C3(239,48,111) or C3(167,124,255)), BackgroundTransparency = .982, BorderSizePixel = 0}, layer)
-                ctx.echoes[i] = {f = echo, phase = i * 2.1, sx = i == 1 and -1 or 1}
-            end
-            for i = 1, 7 do
-                local ring = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(i % 2 == 0 and .04 or .96, .08 + i * .115), Size = UDim2.fromOffset(48 + i * 9, 48 + i * 9), BackgroundTransparency = 1, Rotation = i * 17}, layer)
-                Util.round(ring, 90)
-                Util.stroke(ring, 1, i % 2 == 0 and C3(114,214,238) or C3(207,105,165), .84)
-                ctx.rings[i] = {f = ring, phase = i * 1.5, base = ring.Position}
-            end
-            for i = 1, 4 do
-                local x = i % 2 == 0 and .025 or .975
-                local head = RTX.circle(layer, 18 + i % 2 * 5, UDim2.fromScale(x, .35 + i * .095), C3(19,18,34), .78, nil)
-                local body = new("Frame", {AnchorPoint = Vector2.new(.5,0), Position = UDim2.fromScale(x, .39 + i * .095), Size = UDim2.fromScale(.07,.32), BackgroundColor3 = C3(17,16,31), BackgroundTransparency = .82, Rotation = i % 2 == 0 and 3 or -3}, layer)
-                Util.round(body, 60)
-                ctx.silhouettes[i] = {head = head, body = body, phase = i * 2.3, x = x}
-            end
-            for i = 1, 11 do
-                local line = new("Frame", {Position = UDim2.fromScale(0, i / 12), Size = UDim2.new(1,0,0,1), BackgroundColor3 = C3(190,187,226), BackgroundTransparency = .965}, layer)
-                ctx.scans[i] = {f = line, phase = i * .63}
-            end
-            ctx.centerMark = new("TextLabel", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5,.5), Size = UDim2.fromOffset(140,20), BackgroundTransparency = 1, Font = Enum.Font.Code, Text = "SIGNAL / ???", TextSize = 9, TextColor3 = C3(207,198,226), TextTransparency = .76}, layer)
-            return ctx
+        function M.init()
+            local folder = RTX.worldFolder("AcutePerceptualEpisode")
+            return {folder = folder, nextEcho = 1.1 + math.random() * 1.2,
+                nextPresence = 6 + math.random() * 4, pulse = 0, phase = 0, presences = {}, nextShift = 3}
         end
-        function M.update(ctx, t, dt, cam, vs)
+        function M.update(ctx, t, dt, cam)
             local beat, low, high = audio()
-            for _, item in ipairs(ctx.echoes) do
-                local pulse = .982 - math.sin(t * .27 + item.phase) * .003 - beat * .002
-                item.f.BackgroundTransparency = math.clamp(pulse,.972,.99)
-                local dx = math.sin(t * .19 + item.phase) * .003 + (ctx.shift > 0 and ctx.shiftX or 0)
-                item.f.Position = UDim2.fromScale(item.sx * dx, 0)
+            local mobile = UIS.TouchEnabled
+            if t >= ctx.nextEcho then
+                RTX.worldEchoBurst(ctx.folder, cam, {
+                    count = mobile and 3 or 5,
+                    radius = 102,
+                    minSize = 2.5,
+                    tint = C3(143, 137, 167),
+                    outline = C3(172, 160, 199),
+                    tintMix = .58,
+                    alpha = .48,
+                    offset = 4.2,
+                    rotation = .38,
+                    scaleMin = .91,
+                    scaleMax = 1.09,
+                    drift = 2.8,
+                    life = 2.15 + math.random() * .75,
+                    name = "DisorderedPerceptionEcho",
+                })
+                local created = RTX.worldPerceptionBurst(ctx.folder, cam, {
+                    count = mobile and 1 or 2,
+                    radius = 88,
+                    minSize = 3.2,
+                    life = .9 + math.random() * .35,
+                    offset = 1.5 + math.random() * 1.2,
+                    colorA = C3(142, 133, 176),
+                    colorB = C3(189, 192, 205),
+                    alphaA = .78,
+                    alphaB = .83,
+                })
+                if created > 0 then ctx.pulse = 1 end
+                ctx.nextEcho = t + (mobile and 2.6 or 2.05) + math.random() * 2.1
+                ctx.phase += 1
             end
-            for _, item in ipairs(ctx.rings) do
-                item.f.Position = item.base + UDim2.fromScale(math.sin(t * .16 + item.phase) * .012, math.cos(t * .12 + item.phase) * .009)
-                item.f.Rotation = math.sin(t * .18 + item.phase) * 2.8
+            local active = 0
+            for i = #ctx.presences, 1, -1 do
+                local item = ctx.presences[i]
+                local age = os.clock() - item.born
+                if not item.model.Parent or age >= item.life then
+                    if item.model then pcall(function() item.model:Destroy() end) end
+                    table.remove(ctx.presences, i)
+                else
+                    active += 1
+                    local fadeIn = math.clamp(age / .65, 0, 1)
+                    local fadeOut = math.clamp((item.life - age) / 1.35, 0, 1)
+                    local envelope = math.min(fadeIn, fadeOut)
+                    local sway = math.sin(age * 1.1 + item.phase) * .22
+                    local step = math.sin(age * 1.7 + item.phase) * .08
+                    local drift = age * item.drift * .07
+                    item.model:PivotTo(item.base * CFrame.new(sway, step, -drift) * CFrame.Angles(0, math.sin(age * .6 + item.phase) * .045, 0))
+                    for _, data in ipairs(item.parts) do
+                        if data.part and data.part.Parent then data.part.Transparency = 1 - (1 - data.base) * envelope end
+                    end
+                    if item.highlight then
+                        item.highlight.FillTransparency = 1 - .22 * envelope
+                        item.highlight.OutlineTransparency = 1 - .38 * envelope
+                    end
+                end
             end
-            for _, item in ipairs(ctx.silhouettes) do
-                local drift = math.sin(t * .1 + item.phase) * .006
-                item.head.Position = UDim2.fromScale(item.x + drift, .35 + item.phase / 26)
-                item.body.Position = UDim2.fromScale(item.x + drift, .39 + item.phase / 26)
-                item.head.BackgroundTransparency = .78 + math.sin(t * .16 + item.phase) * .025
-                item.body.BackgroundTransparency = .82 + math.sin(t * .13 + item.phase) * .022
+            if t >= ctx.nextPresence and active < (mobile and 1 or 2) then
+                local item = spawnPresence(ctx.folder, cam)
+                if item then ctx.presences[#ctx.presences + 1] = item end
+                ctx.nextPresence = t + 7.5 + math.random() * 7
+            elseif t >= ctx.nextPresence then
+                ctx.nextPresence = t + 2.2
             end
-            for _, item in ipairs(ctx.scans) do item.f.BackgroundTransparency = .965 + math.sin(t * .22 + item.phase) * .008 end
-            ctx.shift -= dt
-            if ctx.shift <= 0 and t >= ctx.nextShift then
-                ctx.shift = .12
-                ctx.shiftX = (rnd() - .5) * .018
-                ctx.nextShift = t + 7 + rnd() * 7
+            ctx.pulse = math.max(0, ctx.pulse - dt * 1.9)
+            local disarray = .5 + .5 * math.sin(t * 1.35 + ctx.phase * 1.7)
+            if RTX.fx.dof then
+                RTX.fx.dof.FocusDistance = 27 + disarray * 27
+                RTX.fx.dof.InFocusRadius = 13 + disarray * 9
+                RTX.fx.dof.FarIntensity = (.09 + ctx.pulse * .065) * RTX.k
             end
-            if ctx.shift > 0 then
-                ctx.shiftX *= .92
-            else
-                ctx.shiftX *= .82
+            if RTX.fx.atmo then RTX.fx.atmo.Haze = 1.15 + disarray * .38 + high * .012 end
+            if RTX.fx.cc then
+                local tintA = C3(161, 151, 190)
+                local tintB = C3(129, 159, 174)
+                RTX.fx.cc.TintColor = WHITE:Lerp(tintA:Lerp(tintB, disarray), .38 * math.min(RTX.k, 1))
+                RTX.fx.cc.Contrast = (.24 + disarray * .1 + ctx.pulse * .06) * RTX.k
+                RTX.fx.cc.Saturation = (-.16 + low * .012) * RTX.k
             end
-            ctx.centerMark.TextTransparency = .78 + (math.sin(t * .12) + 1) * .025
-            local cc = RTX.fx.cc
-            if cc and t > 2.4 then cc.TintColor = WHITE:Lerp(C3(157,154,205):Lerp(C3(194,129,157),(math.sin(t * .09)+1)*.5), .7 * math.min(RTX.k,1)) end
-            local bloom = RTX.fx.bloom
-            if bloom and t > 2.4 then bloom.Intensity = (.28 + beat * .025 + high * .018) * RTX.k end
+            if RTX.fx.bloom then RTX.fx.bloom.Intensity = (.14 + beat * .012 + ctx.pulse * .045) * RTX.k end
+        end
+        function M.destroy(ctx)
+            if ctx and ctx.folder then ctx.folder:Destroy() end
+            if ctx then table.clear(ctx.presences or {}) end
         end
         RTX.modes[7] = M
     end
 
-
     do
-        local M = {}
+        local M = {worldOnly = true}
         function M.profile(k)
             local kc = math.min(k, 1)
             return {
-                light = {Brightness = 1.35, ExposureCompensation = -.08 * k, EnvironmentDiffuseScale = .78, EnvironmentSpecularScale = .72,
-                    ShadowSoftness = .42, Ambient = C3(125, 126, 111), OutdoorAmbient = C3(154, 151, 130),
-                    ColorShift_Top = C3(226, 211, 191), ColorShift_Bottom = C3(117, 124, 112), GeographicLatitude = 42},
-                bloom = {Intensity = .42 * k, Size = 48, Threshold = .82},
-                cc = {Brightness = .005 * k, Contrast = .16 * k, Saturation = -.08 * k, TintColor = WHITE:Lerp(C3(221, 211, 193), .32 * kc)},
-                rays = {Intensity = .018 * k, Spread = .66},
-                dof = {FarIntensity = .08 * k, NearIntensity = .01 * k, FocusDistance = 62, InFocusRadius = 56},
-                atmo = {Density = .26, Offset = .18, Color = C3(191, 190, 164), Decay = C3(117, 133, 131), Glare = .035 * k, Haze = 1.8},
-                terrain = {WaterReflectance = .35, WaterTransparency = .76},
-                vig = math.clamp(.34 * k, 0, .55), bars = .012, clock = 12.8, clockAmp = .08, clockSpeed = .008,
-                refl = {materials = {[MAT.Glass] = true, [MAT.SmoothPlastic] = true, [MAT.Marble] = true}, amount = .035},
+                light = {Brightness = 1.02, ExposureCompensation = -.035*k, EnvironmentDiffuseScale = .7, EnvironmentSpecularScale = .62,
+                    ShadowSoftness = .5, Ambient = C3(119,119,109), OutdoorAmbient = C3(145,147,132),
+                    ColorShift_Top = C3(201,199,180), ColorShift_Bottom = C3(117,130,126), GeographicLatitude = 39},
+                bloom = {Intensity = .25*k, Size = 33, Threshold = .9},
+                cc = {Brightness = 0, Contrast = .12*k, Saturation = -.13*k, TintColor = WHITE:Lerp(C3(217,216,198), .22*kc)},
+                rays = {Intensity = .01*k, Spread = .5},
+                dof = {FarIntensity = .055*k, NearIntensity = 0, FocusDistance = 66, InFocusRadius = 58},
+                atmo = {Density = .19, Offset = .16, Color = C3(185,188,169), Decay = C3(111,126,119), Glare = .018, Haze = 1.22},
+                terrain = {WaterReflectance = .22, WaterTransparency = .82},
+                vig = 0, bars = 0, clock = 12.25, clockAmp = .025, clockSpeed = .0025,
+                refl = {materials = {[MAT.Glass]=true,[MAT.SmoothPlastic]=true,[MAT.Marble]=true}, amount = .018},
             }
         end
-        function M.init(layer)
-            local ctx = {doors = {}, floor = {}, lamps = {}, dust = {}, orbs = {}, rings = {}, born = nowT(), parallax = Vector2.zero}
-            local wash = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = C3(225,218,197), BackgroundTransparency = .91, BorderSizePixel = 0}, layer)
-            new("UIGradient", {Rotation = 32, Color = ColorSequence.new({kp(0,C3(204,219,206)),kp(.36,C3(234,214,205)),kp(.7,C3(201,194,222)),kp(1,C3(232,225,203))}), Transparency = NumberSequence.new({nk(0,.22),nk(.5,.58),nk(1,.2)})}, wash)
-            ctx.veil = new("Frame", {Size = UDim2.fromScale(1,1), BackgroundColor3 = C3(247,235,215), BackgroundTransparency = .965, BorderSizePixel = 0}, layer)
-            new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({nk(0,.12),nk(.45,.86),nk(1,.15)})}, ctx.veil)
-            ctx.horizon = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5,.48), Size = UDim2.fromScale(1,.3), BackgroundColor3 = C3(234,222,204), BackgroundTransparency = .965, BorderSizePixel = 0}, layer)
-            new("UIGradient", {Rotation = 90, Color = ColorSequence.new(C3(248,235,215),C3(177,187,178)), Transparency = NumberSequence.new({nk(0,1),nk(.5,.55),nk(1,1)})}, ctx.horizon)
-            -- Nested door frames create a receding corridor without adding or replacing world geometry.
-            for i = 1, 5 do
-                local w, h = .12 + i*.105, .12 + i*.12
-                local frame = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5,.43), Size = UDim2.fromScale(w,h), BackgroundTransparency = 1, Rotation = (i-3)*.18}, layer)
-                local color = ({C3(229,218,190),C3(197,207,196),C3(213,197,212),C3(226,218,199),C3(191,205,198)})[i]
-                Util.stroke(frame, i == 5 and 1.5 or 1, color, .86 + i*.018)
-                ctx.doors[i] = {f=frame, phase=i*1.17, base=frame.Position, size=frame.Size}
+        local function orientPart(part, position, forward)
+            part.CFrame = CFrame.lookAt(position, position + forward)
+            return part
+        end
+        local function buildZone(folder, origin, forward, right, spec)
+            local approximate = origin + forward * spec.distance
+            local ground = RTX.groundAt(approximate) or (origin - Vector3.new(0, 3, 0))
+            local center = ground + Vector3.new(0, spec.height * .5, 0)
+            local zoneCF = CFrame.lookAt(center, center + forward)
+            local depth = spec.depth
+            local width = spec.width
+            local wallTransparency = spec.wallTransparency or .48
+            local wallL = RTX.worldPart(folder, spec.name .. "WallL", Vector3.new(.28, spec.height, depth),
+                zoneCF * CFrame.new(-width*.5, 0, 0), spec.wallColor, spec.wallMaterial or Enum.Material.SmoothPlastic, wallTransparency)
+            local wallR = RTX.worldPart(folder, spec.name .. "WallR", Vector3.new(.28, spec.height, depth),
+                zoneCF * CFrame.new(width*.5, 0, 0), spec.wallColor, spec.wallMaterial or Enum.Material.SmoothPlastic, wallTransparency)
+            local ceiling = RTX.worldPart(folder, spec.name .. "Ceiling", Vector3.new(width, .22, depth),
+                zoneCF * CFrame.new(0, spec.height*.5, 0), spec.ceilingColor or spec.wallColor, Enum.Material.SmoothPlastic, .58)
+            local floor = RTX.worldPart(folder, spec.name .. "Floor", Vector3.new(width + 1, .12, depth + 1),
+                zoneCF * CFrame.new(0, -spec.height*.5 + .03, 0), spec.floorColor, Enum.Material.Concrete, .56)
+            local leftTrim = RTX.worldPart(folder, spec.name .. "TrimL", Vector3.new(.12, spec.height, .16),
+                zoneCF * CFrame.new(-width*.5 + .2, 0, -depth*.5), spec.trimColor, Enum.Material.Neon, .18)
+            local rightTrim = RTX.worldPart(folder, spec.name .. "TrimR", Vector3.new(.12, spec.height, .16),
+                zoneCF * CFrame.new(width*.5 - .2, 0, -depth*.5), spec.trimColor, Enum.Material.Neon, .18)
+            local frameParts = {}
+            local frameCenter = center + forward * (depth*.5 - .25)
+            local frameWidth, frameHeight = width * .63, spec.height * .78
+            local lb = frameCenter - right*(frameWidth*.5) - Vector3.new(0,frameHeight*.5,0)
+            local lt = frameCenter - right*(frameWidth*.5) + Vector3.new(0,frameHeight*.5,0)
+            local rt = frameCenter + right*(frameWidth*.5) + Vector3.new(0,frameHeight*.5,0)
+            local rb = frameCenter + right*(frameWidth*.5) - Vector3.new(0,frameHeight*.5,0)
+            local edges = {{lb,lt},{lt,rt},{rt,rb},{rb,lb}}
+            for i, edge in ipairs(edges) do
+                frameParts[i] = RTX.worldSegment(folder, spec.name .. "ThresholdFrame", edge[1], edge[2], spec.frameWidth or .3, spec.trimColor, Enum.Material.SmoothPlastic, .08)
             end
-            -- Perspective floor seams and ceiling panels suggest a familiar but subtly impossible hallway.
-            for side = 1, 2 do
-                for i = 1, 7 do
-                    local line = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5 + (side==1 and -1 or 1)*(.025+i*.012), .57+i*.055), Size = UDim2.new(.22+i*.105,0,0,1), Rotation = side==1 and -13 or 13, BackgroundColor3 = C3(214,207,185), BackgroundTransparency = .93, BorderSizePixel = 0}, layer)
-                    ctx.floor[#ctx.floor+1] = {f=line, phase=i*.55+side}
+            local glass = RTX.worldPart(folder, spec.name .. "GlassPlane", Vector3.new(frameWidth*.82, frameHeight*.82, .08),
+                CFrame.lookAt(frameCenter, frameCenter + forward), spec.glassColor or spec.trimColor, Enum.Material.Glass, .92)
+            local lamp = RTX.worldPart(folder, spec.name .. "CeilingLight", Vector3.new(width*.34, .11, math.max(1.2, depth*.12)),
+                zoneCF * CFrame.new(0, spec.height*.5 - .18, -depth*.2), spec.lampColor, Enum.Material.Neon, .1)
+            local light = Instance.new("PointLight")
+            light.Color, light.Range, light.Brightness, light.Shadows = spec.lampColor, spec.lightRange or 24, .48, false
+            light.Parent = lamp
+            local floorLineL = RTX.worldPart(folder, spec.name .. "FloorLineL", Vector3.new(.055,.035,depth*.84),
+                zoneCF * CFrame.new(-width*.36, -spec.height*.5 + .12, 0), spec.trimColor, Enum.Material.Neon, .22)
+            local floorLineR = RTX.worldPart(folder, spec.name .. "FloorLineR", Vector3.new(.055,.035,depth*.84),
+                zoneCF * CFrame.new(width*.36, -spec.height*.5 + .12, 0), spec.trimColor, Enum.Material.Neon, .22)
+            local runner = RTX.worldPart(folder, spec.name .. "FloorRunner", Vector3.new(width*.23,.025,depth*.72),
+                zoneCF * CFrame.new(0, -spec.height*.5 + .105, 0), spec.runnerColor or spec.trimColor, Enum.Material.SmoothPlastic, .48)
+            local floorSeams = {}
+            for i = 1, 3 do
+                floorSeams[i] = RTX.worldPart(folder, spec.name .. "FloorSeam", Vector3.new(width*.74,.025,.035),
+                    zoneCF * CFrame.new(0, -spec.height*.5 + .12, (i-2)*depth*.22), spec.trimColor, Enum.Material.Neon, .72)
+            end
+            local ceilingRails = {}
+            for i = 1, 2 do
+                ceilingRails[i] = RTX.worldPart(folder, spec.name .. "CeilingRail", Vector3.new(.08,.07,depth*.88),
+                    zoneCF * CFrame.new((i == 1 and -1 or 1)*width*.31, spec.height*.5-.22, 0), spec.trimColor, Enum.Material.Neon, .34)
+            end
+            local secondaryLamp = RTX.worldPart(folder, spec.name .. "SecondaryLamp", Vector3.new(width*.22,.09,math.max(1,depth*.085)),
+                zoneCF * CFrame.new(0, spec.height*.5-.18, depth*.25), spec.lampColor, Enum.Material.Neon, .18)
+            local secondaryLight = Instance.new("PointLight")
+            secondaryLight.Color, secondaryLight.Range, secondaryLight.Brightness, secondaryLight.Shadows = spec.lampColor, (spec.lightRange or 24)*.72, .28, false
+            secondaryLight.Parent = secondaryLamp
+            return {lamp = lamp, light = light, glass = glass, secondaryLamp = secondaryLamp, secondaryLight = secondaryLight,
+                floorRunner = runner, floorSeams = floorSeams, ceilingRails = ceilingRails,
+                walls = {wallL, wallR, ceiling, floor, leftTrim, rightTrim, floorLineL, floorLineR}, phase = spec.phase, base = .48}
+        end
+        function M.init()
+            local folder = RTX.worldFolder("LiminalArchitecture")
+            local cam = workspace.CurrentCamera
+            local character = lp.Character
+            local root = character and character:FindFirstChild("HumanoidRootPart")
+            local origin = root and root.Position or (cam and cam.CFrame.Position) or Vector3.zero
+            local cf = (root and root.CFrame) or (cam and cam.CFrame) or CFrame.new(origin)
+            local forward = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
+            if forward.Magnitude < .01 then forward = Vector3.new(0, 0, -1) end
+            forward = forward.Unit
+            local right = Vector3.new(forward.Z, 0, -forward.X)
+            local specs = {
+                {name="Backrooms",distance=19,width=18,height=12.5,depth=21,wallColor=C3(190,179,123),floorColor=C3(119,111,79),trimColor=C3(226,203,124),lampColor=C3(255,238,185),wallMaterial=Enum.Material.SmoothPlastic,wallTransparency=.34,phase=.2,lightRange=27},
+                {name="Dreamcore",distance=45,width=14.5,height=10.8,depth=20,wallColor=C3(183,168,204),floorColor=C3(119,111,142),trimColor=C3(210,181,242),glassColor=C3(215,197,238),lampColor=C3(225,211,255),wallTransparency=.48,phase=1.9,frameWidth=.38,lightRange=23},
+                {name="Liminal",distance=72,width=11.5,height=9.6,depth=18,wallColor=C3(127,139,139),floorColor=C3(77,87,86),trimColor=C3(155,187,178),glassColor=C3(161,187,179),lampColor=C3(201,230,217),wallTransparency=.56,phase=3.4,frameWidth=.28,lightRange=20},
+            }
+            local zones = {}
+            for _, spec in ipairs(specs) do zones[#zones + 1] = buildZone(folder, origin, forward, right, spec) end
+            local architectureParts = {}
+            for _, part in ipairs(folder:GetDescendants()) do
+                if part:IsA("BasePart") and part.Name ~= "LiminalDust" then
+                    architectureParts[#architectureParts + 1] = part
                 end
             end
-            for i = 1, 6 do
-                local lamp = new("Frame", {AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromScale(.5, .13+i*.055), Size = UDim2.fromScale(.23-i*.019,.012), BackgroundColor3 = C3(255,249,224), BackgroundTransparency = .87, BorderSizePixel = 0}, layer)
-                Util.round(lamp, 8)
-                new("UIGradient", {Rotation = 90, Transparency = NumberSequence.new({nk(0,1),nk(.5,.12),nk(1,1)})}, lamp)
-                ctx.lamps[i] = {f=lamp, phase=i*2.3, base=lamp.BackgroundTransparency}
+            local dust = {}
+            for i = 1, (UIS.TouchEnabled and 8 or 15) do
+                local size = .055 + math.random() * .09
+                local part = RTX.worldPart(folder, "LiminalDust", Vector3.new(size,size,size), CFrame.new(),
+                    i % 3 == 0 and C3(224,217,195) or C3(194,211,203), Enum.Material.Neon, .38, Enum.PartType.Ball)
+                dust[i] = {part = part, x = (math.random()-.5)*16, y = 1 + math.random()*8, z = 10 + math.random()*76, phase = math.random()*6.28}
             end
-            for i = 1, 10 do
-                local size = rnd(20,54)
-                local orb = RTX.circle(layer, size, UDim2.fromScale(rnd(),rnd()), i%3==0 and C3(211,193,222) or C3(241,224,197), .965, .8)
-                ctx.orbs[i] = {f=orb,x=orb.Position.X.Scale,y=orb.Position.Y.Scale,phase=rnd()*6.28,speed=.008+rnd()*.018}
-            end
-            for i = 1, 44 do
-                local dot = RTX.circle(layer, rnd(1,3), UDim2.fromScale(rnd(),rnd()), i%3==0 and C3(246,239,222) or C3(214,219,199), .32, nil)
-                ctx.dust[i] = {f=dot,x=dot.Position.X.Scale,y=dot.Position.Y.Scale,phase=rnd()*6.28,speed=.012+rnd()*.035,drift=(rnd()-.5)*.012}
-            end
-            for i = 1, 4 do
-                local ring = new("Frame", {AnchorPoint=Vector2.new(.5,.5), Position=UDim2.fromScale(i%2==0 and .08 or .92,.24+i*.14), Size=UDim2.fromOffset(34+i*12,34+i*12), BackgroundTransparency=1}, layer)
-                Util.round(ring, 60)
-                Util.stroke(ring, 1, i%2==0 and C3(207,204,226) or C3(220,211,185), .91)
-                ctx.rings[i] = {f=ring,phase=i*1.8,base=ring.Position}
-            end
-            return ctx
+            return {folder = folder, zones = zones, dust = dust, architectureParts = architectureParts,
+                origin = origin, followClock = 0, forward = forward, right = right}
         end
-        function M.update(ctx, t, dt, cam, vs)
+        function M.update(ctx, t, dt, cam)
             local beat, low, high = audio()
-            local look = cam and cam.CFrame.LookVector or Vector3.zero
-            local target = Vector2.new(-look.X*.012, look.Y*.008)
-            ctx.parallax = ctx.parallax:Lerp(target, 1-math.exp(-dt*2.4))
-            for _, door in ipairs(ctx.doors) do
-                door.f.Position = door.base + UDim2.fromScale(ctx.parallax.X*(door.size.X.Scale*1.8),ctx.parallax.Y*(door.size.Y.Scale*1.6))
-                door.f.Rotation = math.sin(t*.09+door.phase)*.32
+            local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+            ctx.followClock = (ctx.followClock or 0) + dt
+            if root and ctx.followClock >= (UIS.TouchEnabled and .6 or .42) then
+                ctx.followClock = 0
+                local pos = root.Position
+                local delta = Vector3.new(pos.X - ctx.origin.X, 0, pos.Z - ctx.origin.Z)
+                if delta.Magnitude > 10 then
+                    local shift = delta.Unit * math.min(2.4, delta.Magnitude * .2)
+                    for _, part in ipairs(ctx.architectureParts) do
+                        if part and part.Parent then part.CFrame = part.CFrame + shift end
+                    end
+                    ctx.origin += shift
+                end
             end
-            for _, line in ipairs(ctx.floor) do line.f.BackgroundTransparency = .93 - low*.025 - math.sin(t*.13+line.phase)*.012 end
-            for _, lamp in ipairs(ctx.lamps) do
-                local breathe = (math.sin(t*.34+lamp.phase)+1)*.5
-                lamp.f.BackgroundTransparency = clamp(lamp.base - breathe*.035 - high*.025 - beat*.012,.78,.94)
+            
+            
+            for _, zone in ipairs(ctx.zones) do
+                local wave = .5 + .5 * math.sin(t * .42 + zone.phase)
+                zone.light.Brightness = .34 + wave * .23 + beat * .035
+                zone.secondaryLight.Brightness = .17 + wave * .13 + beat * .018
+                zone.lamp.Transparency = .12 + wave * .07
+                zone.secondaryLamp.Transparency = .16 + wave * .08
+                zone.glass.Transparency = .925 - wave * .018
             end
-            for _, orb in ipairs(ctx.orbs) do
-                orb.f.Position = UDim2.fromScale(orb.x+math.sin(t*.12+orb.phase)*.014+ctx.parallax.X,orb.y+math.cos(t*.1+orb.phase)*.012+ctx.parallax.Y)
-                orb.f.BackgroundTransparency = .966 - math.sin(t*.24+orb.phase)*.012 - low*.008
+            for _, item in ipairs(ctx.dust) do
+                local pos = ctx.origin + ctx.right * (item.x + math.sin(t*.17+item.phase)*.18)
+                    + Vector3.new(0, item.y + math.sin(t*.28+item.phase)*.16, 0) + ctx.forward * item.z
+                item.part.CFrame = CFrame.new(pos)
+                item.part.Transparency = .32 + math.sin(t*.61+item.phase)*.11 + high*.012
             end
-            for _, d in ipairs(ctx.dust) do
-                d.y -= d.speed*dt
-                d.x += (d.drift+math.sin(t*.22+d.phase)*.004)*dt
-                if d.y < -.035 then d.y,d.x=1.035,rnd() end
-                d.f.Position=UDim2.fromScale(d.x+ctx.parallax.X,d.y+ctx.parallax.Y)
-                d.f.BackgroundTransparency=.32+math.sin(t*.8+d.phase)*.16-high*.025
-            end
-            for _, ring in ipairs(ctx.rings) do
-                ring.f.Position=ring.base+UDim2.fromScale(math.sin(t*.1+ring.phase)*.008,math.cos(t*.08+ring.phase)*.012)
-                ring.f.Rotation=math.sin(t*.12+ring.phase)*2
-            end
-            local cc=RTX.fx.cc
-            if cc and t>2.2 then cc.TintColor=WHITE:Lerp(C3(222,211,197):Lerp(C3(202,203,224),(math.sin(t*.07)+1)*.5),.3*math.min(RTX.k,1)) end
-            local bloom=RTX.fx.bloom
-            if bloom and t>2.2 then bloom.Intensity=(.4+low*.05+high*.025+math.sin(t*.19)*.025)*RTX.k end
+            if RTX.fx.atmo then RTX.fx.atmo.Haze = 1.2 + math.sin(t * .095) * .06 + low * .015 end
+            if RTX.fx.bloom then RTX.fx.bloom.Intensity = (.23 + low * .018 + beat * .012) * RTX.k end
         end
+        function M.destroy(ctx) if ctx and ctx.folder then ctx.folder:Destroy() end end
         RTX.modes[8] = M
-    end
-
-    do
-        local M = {}
-        local REAL_MAT = {[MAT.Glass]=true,[MAT.Metal]=true,[MAT.Marble]=true,[MAT.Granite]=true,[MAT.Ice]=true,[MAT.SmoothPlastic]=true,[MAT.DiamondPlate]=true}
-        function M.profile(k)
-            local kc=math.min(k,1)
-            return {
-                light = {Brightness=2.1, ExposureCompensation=.06*k, EnvironmentDiffuseScale=1, EnvironmentSpecularScale=1,
-                    ShadowSoftness=.08, Ambient=C3(112,119,132), OutdoorAmbient=C3(159,169,181),
-                    ColorShift_Top=C3(255,250,237), ColorShift_Bottom=C3(92,109,131), GeographicLatitude=36},
-                bloom = {Intensity=.22*k, Size=32, Threshold=1.05},
-                cc = {Brightness=.012*k, Contrast=.085*k, Saturation=.045*k, TintColor=WHITE:Lerp(C3(237,243,250),.18*kc)},
-                rays = {Intensity=.055*k, Spread=.72},
-                dof = {FarIntensity=.045*k, NearIntensity=0, FocusDistance=90, InFocusRadius=72},
-                atmo = {Density=.12, Offset=.22, Color=C3(207,219,232), Decay=C3(129,146,166), Glare=.09*k, Haze=.45},
-                terrain = {WaterReflectance=1, WaterTransparency=.58},
-                vig=math.clamp(.19*k,0,.32), bars=0, clock=14.4, clockAmp=.045, clockSpeed=.006,
-                refl={materials=REAL_MAT,amount=.075,maxParts=UIS.TouchEnabled and 900 or 2800},
-            }
-        end
-        function M.init(layer)
-            local ctx={motes={},glints={},born=nowT(),parallax=0}
-            ctx.haze=new("Frame",{Size=UDim2.fromScale(1,.42),Position=UDim2.fromScale(0,.58),BackgroundColor3=C3(220,230,241),BackgroundTransparency=.965,BorderSizePixel=0},layer)
-            new("UIGradient",{Rotation=90,Color=ColorSequence.new(C3(232,239,246),C3(147,168,192)),Transparency=NumberSequence.new({nk(0,1),nk(.55,.6),nk(1,.05)})},ctx.haze)
-            ctx.sun=new("Frame",{AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.78,.19),Size=UDim2.fromOffset(230,230),BackgroundColor3=C3(255,249,232),BackgroundTransparency=.982,BorderSizePixel=0},layer)
-            Util.round(ctx.sun,200)
-            new("UIGradient",{Transparency=NumberSequence.new({nk(0,.15),nk(1,1)})},ctx.sun)
-            for i=1,5 do
-                local g=RTX.circle(layer,8+i*5,UDim2.fromScale(.78,.19),C3(250,246,235),1,nil)
-                Util.stroke(g,1,C3(255,255,250),.86+i*.018)
-                ctx.glints[i]={f=g,phase=i*1.4,base=g.Size.X.Offset}
-            end
-            for i=1,20 do
-                local m=RTX.circle(layer,rnd(1,3),UDim2.fromScale(rnd(),rnd()),C3(238,244,250),.35,nil)
-                ctx.motes[i]={f=m,x=m.Position.X.Scale,y=m.Position.Y.Scale,phase=rnd()*6.28,speed=.006+rnd()*.018}
-            end
-            return ctx
-        end
-        function M.update(ctx,t,dt,cam,vs)
-            local beat,low,high=audio()
-            local look=cam and cam.CFrame.LookVector or Vector3.zero
-            ctx.parallax+=(look.X*.006-ctx.parallax)*(1-math.exp(-dt*2.2))
-            ctx.sun.Position=UDim2.fromScale(.78+ctx.parallax,.19)
-            ctx.sun.BackgroundTransparency=.982-low*.006
-            for _,g in ipairs(ctx.glints) do
-                local pulse=(math.sin(t*.18+g.phase)+1)*.5
-                g.f.Size=UDim2.fromOffset(g.base*(1+pulse*.045+high*.018),g.base*(1+pulse*.045+high*.018))
-                g.f.BackgroundTransparency=.99-pulse*.006
-            end
-            for _,m in ipairs(ctx.motes) do
-                m.y-=m.speed*dt
-                if m.y<-.03 then m.y=1.03;m.x=rnd() end
-                m.f.Position=UDim2.fromScale(m.x+ctx.parallax,m.y+math.sin(t*.12+m.phase)*.006)
-                m.f.BackgroundTransparency=.38+math.sin(t*.5+m.phase)*.18
-            end
-            local bloom=RTX.fx.bloom
-            if bloom and t>2.4 then bloom.Intensity=(.22+high*.025+low*.012)*RTX.k end
-        end
-        RTX.modes[9]=M
     end
 
     local ENH = {}
@@ -11159,8 +11433,8 @@ do
 
     local pr = Util.page("Графика")
     Util.section(pr, "RTX РЕЖИМЫ")
-    local rtxLabels = {"Кино", "Неон", "Закат", "Аврора", "Сакура", "Деменция", "Шизофрения", "Лиминал", "Realistic"}
-    local rtxFull = {"Кино RTX", "Неон RTX", "Закат RTX", "Аврора RTX", "Сакура RTX", "Деменция RTX", "Шизофрения RTX", "Dreamcore / Backrooms / Liminal", "Realistic RTX"}
+    local rtxLabels = {"Кино", "Неон", "Закат", "Аврора", "Сакура", "Деменция", "Шизофрения", "Лиминал"}
+    local rtxFull = {"Кино RTX", "Неон RTX", "Закат RTX", "Аврора RTX", "Сакура RTX", "Деменция RTX", "Шизофрения RTX", "Dreamcore / Backrooms / Liminal"}
     local rtxBtns, rtxCur = {}, 0
     local function rtxPaint()
         for i = 0, #rtxLabels do
@@ -11200,7 +11474,7 @@ do
     Util.toggle(pr, "Покачивание камеры", true, function(v) RTX.opt.sway = v end, "rtxSway")
     Util.toggle(pr, "Оверлей эффектов", true, function(v) RTX.opt.overlay = v end, "rtxOverlay")
     Util.toggle(pr, "Реакция на музыку", true, function(v) RTX.opt.music = v end, "rtxMusic")
-    Util.toggle(pr, "Лёгкая оптимизация RTX-оверлея", false, function(v) RTX.opt.performance = v; RTX.updateAccum = 0 end, "rtxPerf")
+    Util.toggle(pr, "Лёгкая оптимизация RTX", false, function(v) RTX.opt.performance = v; RTX.updateAccum = 0 end, "rtxPerf")
     Util.toggle(pr, "Отражения материалов", true, function(v)
         RTX.opt.reflect = v
         if RTX.mode ~= 0 then RTX.applyProfile(.1) end
@@ -11224,10 +11498,10 @@ do
     Util.toggle(pr, "Объёмная дымка", true, rtxOpt("haze"), "rtxHaze")
     Util.toggle(pr, "Глубина резкости", true, rtxOpt("dof"), "rtxDof")
     Util.section(pr, "О РЕЖИМАХ")
-    local infoLines = {"Кино: оптика, автофокус, боке и мягкие блики.", "Неон: дождь, мокрые отражения и цветные контуры.", "Закат: тёплые лучи, облака и парящие искры.", "Аврора: многослойные ленты сияния и звёздная пыль.", "Сакура: цветущая перспектива, световые лучи и сотни лепестков.", "Деменция: стёртые воспоминания и эхо кадров.", "Шизофрения: смещённые контуры и периферийные тени.", "Лиминал: dreamcore, backrooms и бесконечный коридор.", "Realistic: нейтральный свет, стеклянные блики и отражения."}
-    local info = Util.card(pr, 12 + #infoLines * 18)
+    local infoLines = {"Кино: оптика, автофокус, боке и мягкие блики.", "Неон: дождь, мокрые отражения и цветные контуры.", "Закат: тёплые лучи, облака и парящие искры.", "Аврора: реальные 3D-ленты света в небе и звёздная глубина.", "Сакура: большая 3D-роща с ветвями, объёмными цветочными кронами и лепестками в игровом мире.", "Деменция: тяжёлая дезориентация, бледные копии знакомых объектов, сбитая глубина и провалы ясности восприятия.", "Шизофрения: острый психотический эпизод, смещённые копии мира, нарушенные контуры и далёкие фигуры-присутствия.", "Лиминал: три закреплённые в мире зоны — жёлтый backrooms, пастельный dreamcore и пустой бетонный коридор."}
+    local info = Util.card(pr, 12 + #infoLines * 31)
     for i, line in ipairs(infoLines) do
-        Util.lbl(info, line, 11, C.sub, {Position = UDim2.fromOffset(10, 6 + (i - 1) * 18), Size = UDim2.new(1, -20, 0, 18)})
+        Util.lbl(info, line, 11, C.sub, {Position = UDim2.fromOffset(10, 6 + (i - 1) * 31), Size = UDim2.new(1, -20, 0, 29), TextWrapped = true})
     end
 
     Util.section(pr, "ЭФФЕКТЫ ОКРУЖЕНИЯ")
@@ -11620,38 +11894,43 @@ end
 
 for i, name in ipairs(order) do
 	local b = __AuraFixUtil.new("TextButton",
-	    {Font = Enum.Font.GothamBold,
-	    TextSize = 12,
-	    TextColor3 = C.sub,
-	    TextXAlignment = Enum.TextXAlignment.Left,
+	    {Text = "",
 	    BackgroundTransparency = 1,
 	    AutoButtonColor = false,
-	    Position = UDim2.fromOffset(0,
-	    (i - 1) * __AuraFixUtil.TAB_STEP),
+	    Position = UDim2.fromOffset(0, (i - 1) * __AuraFixUtil.TAB_STEP),
 	    Size = UDim2.new(1, 0, 0, __AuraFixUtil.TAB_H)},
 	    side)
-	bind(b,
-	    name)
-	__AuraFixUtil.new("UIPadding",
-	    {PaddingLeft = UDim.new(0,
-	    31)},
-	    b)
+    local label = __AuraFixUtil.new("TextLabel", {
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 10,
+        TextColor3 = C.sub,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Center,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        TextWrapped = false,
+        Position = UDim2.fromOffset(40, 0),
+        Size = UDim2.new(1, -44, 1, 0),
+        ZIndex = 3,
+    }, b)
+    bind(label, name)
 	local glyph = __AuraFixUtil.new("TextLabel",
 	    {BackgroundTransparency = 1,
 	    Font = Enum.Font.GothamBold,
-	    TextSize = 16,
+	    TextSize = 15,
 	    TextColor3 = C.sub,
 	    Text = "",
 	    AnchorPoint = Vector2.new(0, .5),
 	    Position = UDim2.new(0, 8, .5, 0),
 	    Size = UDim2.fromOffset(18, 18),
 	    TextXAlignment = Enum.TextXAlignment.Center,
-	    TextYAlignment = Enum.TextYAlignment.Center},
+	    TextYAlignment = Enum.TextYAlignment.Center,
+        ZIndex = 4},
 	    b)
 	__AuraFixUtil.acc(glyph,
 	    "TextColor3",
 	    function() return __AuraFix_cur == name and accent or C.sub end)
-	__AuraFix_tabBtns[name] = b
+	__AuraFix_tabBtns[name] = label
     __AuraFix_tabGlyphObjects[name] = glyph
     __AuraFix_tabIconScale[name] = __AuraFixUtil.buildIcon(glyph, name)
 	cn(b.Activated,
@@ -11663,7 +11942,7 @@ for i, name in ipairs(order) do
 	    function()
         if __AuraFixUtil.playUiSound then __AuraFixUtil.playUiSound("hover") end
 		if __AuraFix_cur ~= name then
-			tw(b,
+			tw(label,
 			    {TextColor3 = C.text:Lerp(C.sub,
 			    .45)},
 			    .2)
@@ -11674,7 +11953,7 @@ for i, name in ipairs(order) do
 	end)
 	cn(b.MouseLeave,
 	    function()
-		tw(b,
+		tw(label,
 		    {TextColor3 = __AuraFix_cur == name and C.text or C.sub},
 		    .25)
 		tw(glyph,
